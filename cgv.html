@@ -21,9 +21,8 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+  <link rel="preload" href="assets/fonts/lora-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
@@ -49,12 +48,13 @@
         <ul class="site-nav__list">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="creations.html">Mes créations</a></li>
+          <li><a href="atelier.html">Atelier</a></li>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="site-nav__foot">
           <a class="btn btn--small" href="contact.html">Demander un devis</a>
-          <p class="site-nav__info">Sur commande uniquement · Retrait à Betchat (09)</p>
+          <p class="site-nav__info">Sur commande · Retrait à Betchat (09) · Livraison gratuite jusqu'à 40&nbsp;km</p>
         </div>
       </nav>
     </div>
@@ -66,7 +66,7 @@
       <div class="container page-hero__inner">
         <p class="eyebrow"><span class="eyebrow__num">Légal</span> Commandes</p>
         <h1 id="page-title">Conditions générales <em>de vente</em></h1>
-        <p class="page-hero__date">En vigueur au <span class="todo">[JJ/MM/AAAA]</span></p>
+        <p class="page-hero__date">En vigueur au 14/12/2026</p>
       </div>
     </section>
 
@@ -84,71 +84,70 @@
           <li><a href="#art8">8. Conservation</a></li>
           <li><a href="#art9">9. Droit de rétractation</a></li>
           <li><a href="#art10">10. Modification &amp; annulation</a></li>
-          <li><a href="#art11">11. Réclamations &amp; garanties</a></li>
-          <li><a href="#art12">12. Responsabilité</a></li>
-          <li><a href="#art13">13. Propriété intellectuelle</a></li>
-          <li><a href="#art14">14. Données personnelles</a></li>
-          <li><a href="#art15">15. Médiation</a></li>
-          <li><a href="#art16">16. Droit applicable</a></li>
+          <li><a href="#art11">11. Ateliers de pâtisserie</a></li>
+          <li><a href="#art12">12. Réclamations &amp; garanties</a></li>
+          <li><a href="#art13">13. Responsabilité</a></li>
+          <li><a href="#art14">14. Propriété intellectuelle</a></li>
+          <li><a href="#art15">15. Données personnelles</a></li>
+          <li><a href="#art16">16. Médiation</a></li>
+          <li><a href="#art17">17. Droit applicable</a></li>
         </ol>
       </nav>
 
-      <!-- À FAIRE RELIRE : ces CGV sont une base de travail. Les valeurs entre crochets
-           (délais, acompte, conditions d'annulation) sont des propositions à adapter. -->
+      <!-- À FAIRE RELIRE : ces CGV sont une base de travail. Les délais,
+           l'acompte et les conditions d'annulation sont des propositions à faire valider par Laurie. -->
       <article class="prose">
-        <p class="prose__intro">Les présentes conditions générales de vente s'appliquent à toutes les commandes de pâtisseries passées auprès de Ju&amp;Jum's. Merci de les lire attentivement avant de valider votre commande.</p>
+        <p class="prose__intro">Les présentes conditions générales de vente s'appliquent à toutes les commandes de pâtisseries et à toutes les réservations d'ateliers passées auprès de Ju&amp;Jum's. Merci de les lire attentivement avant de valider votre commande ou votre réservation.</p>
 
         <h2 id="art1">Article 1 — Objet et champ d'application</h2>
-        <p>Les présentes conditions générales de vente (ci-après «&nbsp;CGV&nbsp;») régissent les ventes de pâtisseries et de produits réalisés sur commande par Ju&amp;Jum's (ci-après «&nbsp;le Vendeur&nbsp;») auprès de toute personne physique ou morale (ci-après «&nbsp;le Client&nbsp;»).</p>
+        <p>Les présentes conditions générales de vente (ci-après «&nbsp;CGV&nbsp;») régissent les ventes de pâtisseries et de produits réalisés sur commande, ainsi que les ateliers de pâtisserie, proposés par Ju&amp;Jum's (ci-après «&nbsp;le Vendeur&nbsp;») auprès de toute personne physique ou morale (ci-après «&nbsp;le Client&nbsp;»).</p>
         <p>Toute commande implique l'acceptation sans réserve des présentes CGV, qui prévalent sur tout autre document. Elles sont accessibles à tout moment sur le site et communiquées avec chaque devis. Le Vendeur peut les modifier à tout moment&nbsp;; les CGV applicables sont celles en vigueur à la date de la commande.</p>
 
         <h2 id="art2">Article 2 — Identification du Vendeur</h2>
         <dl>
           <div><dt>Nom commercial</dt><dd>Ju&amp;Jum's</dd></div>
-          <div><dt>Raison sociale / entrepreneur</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
-          <div><dt>Forme juridique</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
-          <div><dt>Adresse</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
-          <div><dt>SIRET</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
+          <div><dt>Raison sociale / entrepreneur</dt><dd>Laurie Salaneuve</dd></div>
+          <div><dt>Forme juridique</dt><dd>Entreprise individuelle</dd></div>
+          <div><dt>Adresse</dt><dd>175 rue du Pujoou, 09160 Betchat</dd></div>
+          <div><dt>SIRET</dt><dd>811 217 959 00030</dd></div>
           <div><dt>TVA</dt><dd><span class="todo">[À COMPLÉTER : numéro de TVA intracommunautaire ou « TVA non applicable, article 293 B du CGI »]</span></dd></div>
-          <div><dt>Contact</dt><dd><span class="todo">[TÉLÉPHONE]</span> · <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a></dd></div>
+          <div><dt>Contact</dt><dd><a href="tel:+33671606707">06 71 60 67 07</a> · <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a></dd></div>
         </dl>
 
         <h2 id="art3">Article 3 — Produits et allergènes</h2>
-        <p>Les produits proposés sont des pâtisseries artisanales fabriquées à la demande. Les photographies et descriptions présentées sur le site sont fournies à titre indicatif&nbsp;: s'agissant de créations faites à la main, de légères variations de forme, de couleur ou de décor peuvent exister et ne sauraient engager la responsabilité du Vendeur. Certaines créations ne sont proposées qu'en saison, selon la disponibilité des fruits.</p>
+        <p>Les produits proposés sont des pâtisseries artisanales fabriquées à la demande du Client&nbsp;: il n'existe pas de liste de produits prédéfinie. Le Vendeur s'adapte à la demande du Client, dans la limite du possible. Les photographies et descriptions présentées sur le site sont fournies à titre indicatif&nbsp;: s'agissant de créations faites à la main, de légères variations de forme, de couleur ou de décor peuvent exister et ne sauraient engager la responsabilité du Vendeur. Certaines créations ne sont proposées qu'en saison, selon la disponibilité des fruits.</p>
         <p>Conformément au règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires et au décret n° 2015-447 du 17 avril 2015, la liste des allergènes présents dans chaque produit est communiquée au Client avec le devis et disponible sur simple demande.</p>
-        <p>Le laboratoire du Vendeur manipule notamment du gluten, des œufs, du lait, des fruits à coque et du soja <span class="todo">[À ADAPTER]</span>&nbsp;: malgré toutes les précautions prises, la présence de traces ne peut être exclue. Il appartient au Client de signaler toute allergie ou intolérance au moment de la commande, y compris pour les personnes à qui les produits sont destinés.</p>
+        <p>Les produits sont préparés dans un atelier où peuvent être utilisés du gluten, des œufs, du lait, des fruits à coque, des arachides, du soja, du sésame, du lupin et des sulfites&nbsp;: malgré toutes les précautions prises, la présence de traces ne peut être exclue. Le Vendeur ne propose pas de recettes adaptées à un régime alimentaire particulier. Il appartient au Client de signaler toute allergie ou intolérance au moment de la commande, y compris pour les personnes à qui les produits sont destinés.</p>
 
         <h2 id="art4">Article 4 — Commande</h2>
         <h3>4.1 Demande et devis</h3>
-        <p>Le Client formule sa demande via le formulaire de contact du site, par e-mail, par téléphone ou au laboratoire. Le Vendeur lui adresse en retour un devis précisant la composition, le nombre de parts, le prix, la date ainsi que les modalités de retrait ou de livraison. Sauf mention contraire, le devis est valable <span class="todo">[15]</span> jours.</p>
+        <p>Le Client formule sa demande via le formulaire de contact du site, par e-mail, par téléphone ou à l'atelier. Le Vendeur lui adresse en retour un devis précisant la composition, le nombre de parts, le prix, la date ainsi que les modalités de retrait ou de livraison. Sauf mention contraire, le devis est valable 15 jours.</p>
         <h3>4.2 Validation</h3>
-        <p>La commande devient ferme et définitive après acceptation écrite du devis par le Client (e-mail, message ou signature) et versement de l'acompte prévu à l'article 6. Le Vendeur se réserve le droit de refuser une commande, notamment en cas d'indisponibilité à la date demandée ou de demande anormale.</p>
+        <p>La commande devient ferme et définitive après acceptation écrite du devis par le Client (e-mail, message ou signature) et versement de l'acompte prévu à l'article 6. Le Vendeur se réserve le droit de refuser une commande, notamment en cas d'indisponibilité à la date demandée, de demande irréalisable ou anormale.</p>
         <h3>4.3 Délais de commande</h3>
-        <p>Afin de garantir la qualité des produits, les commandes doivent être passées au moins&nbsp;:</p>
+        <p>Afin de garantir la qualité des produits, les commandes doivent être passées&nbsp;:</p>
         <ul>
-          <li><span class="todo">[3]</span> jours à l'avance pour les tartes et petites douceurs&nbsp;;</li>
-          <li><span class="todo">[5]</span> jours à l'avance pour les entremets&nbsp;;</li>
-          <li><span class="todo">[7]</span> jours à l'avance pour les gâteaux de fête personnalisés&nbsp;;</li>
-          <li><span class="todo">[3]</span> semaines à l'avance pour les pièces montées et les événements.</li>
+          <li>3 à 4 semaines à l'avance pour les grands événements (mariage, baptême, anniversaire…)&nbsp;;</li>
+          <li>1 à 2 semaines à l'avance pour les desserts à la carte.</li>
         </ul>
-        <p>Les demandes formulées hors de ces délais sont acceptées selon les disponibilités du laboratoire.</p>
+        <p>Les demandes formulées hors de ces délais sont acceptées selon les disponibilités de l'atelier.</p>
 
         <h2 id="art5">Article 5 — Prix</h2>
-        <p>Les prix sont indiqués en euros, toutes taxes comprises (TTC) <span class="todo">[ou : « TVA non applicable, article 293 B du CGI »]</span>. Le prix applicable est celui figurant sur le devis accepté par le Client.</p>
-        <p>Les éventuels frais de livraison, de location de support (présentoir, socle) ou de décor spécifique sont précisés sur le devis. Les supports prêtés doivent être restitués dans un délai de <span class="todo">[7]</span> jours&nbsp;; à défaut, ils pourront être facturés.</p>
+        <p>Les produits étant réalisés à la demande, aucun tarif n'est affiché sur le site&nbsp;: le prix est établi sur devis, en euros. Il s'agit du prix total à payer, taxes éventuelles comprises. Le prix applicable est celui figurant sur le devis accepté par le Client.</p>
+        <p>Les éventuels frais de location de support (présentoir, socle) ou de décor spécifique sont précisés sur le devis. Les supports prêtés doivent être restitués dans un délai de 14 jours&nbsp;; à défaut, ils pourront être facturés.</p>
 
         <h2 id="art6">Article 6 — Paiement</h2>
-        <p>Un acompte de <span class="todo">[30]&nbsp;%</span> du montant total est demandé à la validation de la commande. Les sommes versées à la commande constituent un acompte et non des arrhes. Le solde est réglé au plus tard au moment du retrait ou de la livraison.</p>
-        <p>Moyens de paiement acceptés&nbsp;: <span class="todo">[À COMPLÉTER : espèces, carte bancaire, virement, chèque…]</span>.</p>
-        <p>Pour les Clients professionnels, le paiement est dû à la date indiquée sur la facture. Tout retard entraîne de plein droit des pénalités au taux de <span class="todo">[trois fois le taux d'intérêt légal]</span> ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40&nbsp;€ (articles L441-10 et D441-5 du Code de commerce).</p>
+        <p>Un acompte de 30&nbsp;% du montant total est demandé à la validation de la commande. Les sommes versées à la commande constituent un acompte et non des arrhes. Le solde est réglé au plus tard au moment du retrait ou de la livraison.</p>
+        <p>Les moyens de paiement acceptés sont indiqués sur le devis.</p>
+        <p>Pour les Clients professionnels, le paiement est dû à la date indiquée sur la facture. Tout retard entraîne de plein droit des pénalités au taux de trois fois le taux d'intérêt légal, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40&nbsp;€ (articles L441-10 et D441-5 du Code de commerce).</p>
 
         <h2 id="art7">Article 7 — Retrait et livraison</h2>
-        <h3>7.1 Retrait au laboratoire</h3>
-        <p>Les commandes sont à retirer au laboratoire, <span class="todo">[ADRESSE]</span>, à la date et dans le créneau horaire convenus. En cas de retard important ou d'absence non signalée, le Vendeur ne peut garantir la conservation optimale du produit&nbsp;; la commande reste due.</p>
+        <h3>7.1 Retrait à l'atelier</h3>
+        <p>Sauf livraison prévue sur le devis, les commandes sont à retirer à l'atelier, 175 rue du Pujoou, 09160 Betchat, à la date et dans le créneau horaire convenus. En cas de retard important ou d'absence non signalée, le Vendeur ne peut garantir la conservation optimale du produit&nbsp;; la commande reste due.</p>
         <h3>7.2 Livraison</h3>
-        <p>Une livraison peut être proposée dans un rayon de <span class="todo">[X] km</span> autour de Betchat, aux conditions et tarifs précisés sur le devis. Le Client s'assure de la présence d'une personne pour réceptionner la commande à l'adresse et à l'heure convenues, ainsi que de l'accessibilité du lieu.</p>
+        <p>Le Vendeur livre gratuitement dans un rayon de 40&nbsp;km autour de Betchat (09160). La date, l'heure et le lieu de livraison sont précisés sur le devis. Au-delà de ce secteur, les commandes sont à retirer à l'atelier. Le Client s'assure de la présence d'une personne pour réceptionner la commande à l'adresse et à l'heure convenues, ainsi que de l'accessibilité du lieu.</p>
         <h3>7.3 Transfert des risques</h3>
-        <p>Conformément à l'article L216-4 du Code de la consommation, le transfert des risques intervient au moment où le Client, ou un tiers désigné par lui, prend physiquement possession des produits. En cas de retrait au laboratoire, le transport (à plat, au frais, à l'abri de la chaleur et du soleil) relève donc de la responsabilité du Client.</p>
+        <p>Conformément à l'article L216-4 du Code de la consommation, le transfert des risques intervient au moment où le Client, ou un tiers désigné par lui, prend physiquement possession des produits. En cas de retrait à l'atelier, le transport (à plat, au frais, à l'abri de la chaleur et du soleil) relève donc de la responsabilité du Client.</p>
 
         <h2 id="art8">Article 8 — Conservation</h2>
         <p>Les pâtisseries sont des produits frais. Elles doivent être conservées au réfrigérateur, entre 0 et 4&nbsp;°C, et consommées dans le délai indiqué lors du retrait, en général sous 24 à 48&nbsp;heures. Le Vendeur décline toute responsabilité en cas de non-respect de ces conditions de conservation après la remise du produit.</p>
@@ -159,17 +158,43 @@
 
         <h2 id="art10">Article 10 — Modification et annulation</h2>
         <h3>10.1 À l'initiative du Client</h3>
-        <p>Toute demande de modification (nombre de parts, parfum, décor, date) doit être formulée par écrit au moins <span class="todo">[5]</span> jours avant la date prévue. Elle est acceptée selon faisabilité et peut entraîner une révision du prix.</p>
-        <p>En cas d'annulation par le Client <span class="todo">[conditions proposées, à adapter]</span>&nbsp;:</p>
+        <p>Toute demande de modification (nombre de parts, parfum, décor, date) doit être formulée par écrit au moins 7 jours avant la date prévue. Elle est acceptée selon faisabilité et peut entraîner une révision du prix.</p>
+        <p>En cas d'annulation par le Client, demandée par écrit&nbsp;:</p>
         <ul>
-          <li>plus de <span class="todo">[7]</span> jours avant la date prévue&nbsp;: l'acompte est remboursé&nbsp;;</li>
-          <li>entre <span class="todo">[7]</span> jours et <span class="todo">[48]</span> heures avant&nbsp;: l'acompte reste acquis au Vendeur&nbsp;;</li>
-          <li>moins de <span class="todo">[48]</span> heures avant&nbsp;: la totalité du prix est due, les matières premières ayant été achetées et la fabrication engagée.</li>
+          <li>plus de 14 jours avant la date prévue pour un grand événement (voir l'article 4.3), ou plus de 7 jours avant pour toute autre commande&nbsp;: l'acompte est remboursé&nbsp;;</li>
+          <li>passé ce délai et jusqu'à 48 heures avant la date prévue&nbsp;: l'acompte reste acquis au Vendeur&nbsp;;</li>
+          <li>moins de 48 heures avant&nbsp;: l'acompte reste acquis au Vendeur, qui peut aussi demander le paiement des matières premières achetées et du travail déjà réalisé, dans la limite du prix total.</li>
         </ul>
         <h3>10.2 À l'initiative du Vendeur</h3>
         <p>En cas d'empêchement majeur (maladie, panne d'équipement, événement de force majeure au sens de l'article 1218 du Code civil), le Vendeur en informe le Client dans les meilleurs délais et lui rembourse l'intégralité des sommes versées, sans autre indemnité.</p>
+        <p>Si le Vendeur annule la commande pour une autre raison, il rembourse au Client l'intégralité des sommes versées et lui verse en plus une indemnité égale au montant de l'acompte.</p>
 
-        <h2 id="art11">Article 11 — Réclamations et garanties</h2>
+        <h2 id="art11">Article 11 — Ateliers de pâtisserie</h2>
+        <h3>11.1 Réservation et paiement</h3>
+        <p>La demande de réservation se fait via le formulaire de contact du site, par e-mail ou par téléphone. La place est réservée après confirmation écrite du Vendeur et versement d'un acompte de 30&nbsp;% du prix. Le solde est réglé au plus tard le jour de l'atelier.</p>
+        <p>Les ateliers privés font l'objet d'un devis, qui précise la date, la recette, le nombre de participants et le prix.</p>
+        <h3>11.2 Annulation par le Client</h3>
+        <p>L'annulation est demandée par écrit&nbsp;:</p>
+        <ul>
+          <li>jusqu'à 7 jours avant l'atelier, ou 14 jours pour un atelier privé&nbsp;: l'acompte est remboursé ou reporté sur une autre date, au choix du Client&nbsp;;</li>
+          <li>passé ce délai&nbsp;: l'acompte reste acquis au Vendeur, sauf si la place est reprise par une autre personne&nbsp;;</li>
+          <li>moins de 48 heures avant, ou en cas d'absence&nbsp;: le Vendeur peut aussi demander le solde si la place n'a pas été reprise.</li>
+        </ul>
+        <p>Le Client peut se faire remplacer gratuitement par la personne de son choix, à condition d'en informer le Vendeur avant l'atelier.</p>
+        <h3>11.3 Annulation par le Vendeur</h3>
+        <p>Le Vendeur peut annuler un atelier en cas d'empêchement majeur (voir l'article 10.2) ou, au plus tard 48 heures avant, si trop peu de personnes sont inscrites. Le Client choisit alors entre une autre date et le remboursement intégral des sommes versées. Pour toute autre raison, l'indemnité prévue à l'article 10.2 s'applique également.</p>
+        <h3>11.4 Droit de rétractation</h3>
+        <p>Un atelier est une activité de loisirs fournie à une date déterminée&nbsp;: conformément à l'article L221-28 (12°) du Code de la consommation, sa réservation n'ouvre pas droit à rétractation.</p>
+        <h3>11.5 Déroulement</h3>
+        <ul>
+          <li>Toute allergie ou intolérance doit être signalée à la réservation. Les recettes ne sont pas adaptées à un régime alimentaire particulier et des traces d'allergènes restent possibles (voir l'article 3).</li>
+          <li>Tout mineur est accompagné d'un adulte, qui en reste responsable pendant l'atelier.</li>
+          <li>Les participants respectent les consignes d'hygiène et de sécurité données sur place.</li>
+          <li>L'atelier commence à l'heure annoncée. Un retard du Client ne donne pas droit à une réduction de prix.</li>
+          <li>Aucune photographie sur laquelle un participant est reconnaissable n'est publiée sans son accord.</li>
+        </ul>
+
+        <h2 id="art12">Article 12 — Réclamations et garanties</h2>
         <p>Le Client est invité à vérifier sa commande au moment du retrait ou de la livraison. Toute non-conformité doit être signalée dans les plus brefs délais, idéalement dans les 24&nbsp;heures, par e-mail accompagné d'une photographie, afin de permettre au Vendeur de constater le problème et d'y apporter une solution.</p>
         <p>Ces dispositions s'appliquent sans préjudice des garanties légales dont bénéficie le Client consommateur&nbsp;: garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et garantie des vices cachés (articles 1641 et suivants du Code civil).</p>
         <!-- Encadré d'information prévu à l'article D211-2 du Code de la consommation.
@@ -182,25 +207,28 @@
           <p>Le consommateur bénéficie également de la garantie légale des vices cachés en application des articles 1641 à 1649 du Code civil, pendant une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le bien est conservé ou à un remboursement intégral contre restitution du bien.</p>
         </div>
 
-        <h2 id="art12">Article 12 — Responsabilité</h2>
+        <h2 id="art13">Article 13 — Responsabilité</h2>
         <p>Le Vendeur ne saurait être tenu responsable de l'inexécution de ses obligations en cas de force majeure, de fait d'un tiers ou de faute du Client, notamment en cas d'informations erronées ou incomplètes (allergie non signalée, adresse inexacte), de mauvaise conservation ou de transport inadapté après la remise du produit.</p>
 
-        <h2 id="art13">Article 13 — Propriété intellectuelle et photographies</h2>
+        <h2 id="art14">Article 14 — Propriété intellectuelle et photographies</h2>
         <p>Les créations, recettes, croquis et photographies du Vendeur restent sa propriété exclusive. Le Vendeur peut photographier les pâtisseries réalisées afin de les présenter sur son site et ses réseaux sociaux, sans faire apparaître d'information personnelle relative au Client. Le Client qui ne le souhaite pas peut le signaler au moment de la commande.</p>
 
-        <h2 id="art14">Article 14 — Données personnelles</h2>
+        <h2 id="art15">Article 15 — Données personnelles</h2>
         <p>Les données collectées lors de la commande sont nécessaires à son traitement. Leur utilisation et vos droits sont décrits dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
 
-        <h2 id="art15">Article 15 — Médiation de la consommation</h2>
+        <h2 id="art16">Article 16 — Médiation de la consommation</h2>
         <p>Conformément aux articles L611-1 et suivants du Code de la consommation, en cas de litige non résolu par une réclamation écrite préalable auprès du Vendeur, le Client consommateur peut recourir gratuitement au médiateur de la consommation suivant&nbsp;:</p>
         <dl>
-          <div><dt>Médiateur</dt><dd><span class="todo">[À COMPLÉTER : nom du médiateur auquel vous adhérez]</span></dd></div>
-          <div><dt>Adresse</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
-          <div><dt>Site internet</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
+          <!-- CM2C est PROPOSÉ : Laurie doit d'abord y adhérer (48 € pour 3 ans, https://www.cm2c.net/tarifs.php).
+               Une fois l'adhésion confirmée, supprimer la mention surlignée ci-dessous. -->
+          <div><dt>Médiateur</dt><dd>CM2C, Centre de la Médiation de la Consommation de Conciliateurs de Justice <span class="todo">[À CONFIRMER : adhésion à faire avant la mise en ligne]</span></dd></div>
+          <div><dt>Adresse</dt><dd>49 rue de Ponthieu, 75008 Paris</dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+33189470014">01 89 47 00 14</a></dd></div>
+          <div><dt>Site internet</dt><dd><a href="https://www.cm2c.net/" rel="noopener">www.cm2c.net</a></dd></div>
         </dl>
         <p>Le médiateur doit être saisi dans un délai d'un an à compter de la réclamation écrite adressée au Vendeur.</p>
 
-        <h2 id="art16">Article 16 — Droit applicable et litiges</h2>
+        <h2 id="art17">Article 17 — Droit applicable et litiges</h2>
         <p>Les présentes CGV sont soumises au droit français. À défaut de résolution amiable, tout litige relève des juridictions compétentes dans les conditions de droit commun. Le Client consommateur peut saisir, à son choix, la juridiction du lieu où il demeurait au moment de la conclusion du contrat ou de la survenance du fait dommageable (article R631-3 du Code de la consommation).</p>
       </article>
     </div>
@@ -222,19 +250,24 @@
         <div>
           <h2 class="footer-title">Contact</h2>
           <address>
-            Betchat (09)<br>
-            <a href="tel:+33000000000"><span class="todo">[TÉLÉPHONE]</span></a><br>
+            175 rue du Pujoou<br>
+            09160 Betchat<br>
+            <a href="tel:+33671606707">06 71 60 67 07</a><br>
             <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a>
           </address>
         </div>
         <div>
-          <h2 class="footer-title">Retraits</h2>
-          <p>Sur rendez-vous<br>Du mercredi au samedi<br><span class="todo">[HORAIRES]</span></p>
+          <h2 class="footer-title">Horaires</h2>
+          <ul class="hours">
+            <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+            <li>Mercredi et samedi<br>de 9h à 12h30</li>
+            <li>Retraits sur rendez-vous</li>
+            <li>Livraison gratuite dans un rayon de 40&nbsp;km autour de Betchat</li>
+          </ul>
           <!-- Réseaux sociaux : icônes Instagram et Facebook -->
           <ul class="social">
             <li><a class="social__link" href="https://www.instagram.com/juandjums.patisserie/" target="_blank" rel="noopener" aria-label="Instagram de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
-            <!-- FACEBOOK : remplacez # par l'adresse de la page Facebook -->
-            <li><a class="social__link" href="#" aria-label="Facebook de Ju&amp;Jum's"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/" target="_blank" rel="noopener" aria-label="Facebook de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
           </ul>
         </div>
       </div>

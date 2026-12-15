@@ -1,0 +1,8 @@
+Polices utilisées sur le site, téléchargées depuis Google Fonts (https://fonts.google.com)
+
+- Bagel Fat One : The Bagel Fat Project Authors (https://fonts.google.com/specimen/Bagel+Fat+One)
+- Lora : The Lora Project Authors (https://fonts.google.com/specimen/Lora)
+- Poppins : The Poppins Project Authors (https://fonts.google.com/specimen/Poppins)
+
+Ces trois polices sont distribuées sous la licence SIL Open Font License, version 1.1 :
+https://openfontlicense.org/open-font-license-official-text/

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mes créations — Entremets, tartes &amp; gâteaux de fête | Ju&amp;Jum's</title>
-  <meta name="description" content="Entremets, tartes, grands classiques revisités, gâteaux de fête et petites douceurs : parcourez les créations de Ju&amp;Jum's, toutes réalisées à la commande.">
+  <meta name="description" content="Entremets, tartes, grands classiques revisités, gâteaux de fête et petites douceurs : des exemples de créations Ju&amp;Jum's pour vous inspirer. Tout est réalisé à la demande, sur devis.">
   <link rel="canonical" href="https://www.votre-domaine.fr/creations.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
   <meta property="og:title" content="Mes créations | Ju&amp;Jum's">
-  <meta property="og:description" content="Entremets, tartes, classiques revisités, gâteaux de fête et petites douceurs, réalisés à la commande.">
+  <meta property="og:description" content="Entremets, tartes, classiques revisités, gâteaux de fête et petites douceurs, réalisés à la demande et sur devis.">
   <meta property="og:url" content="https://www.votre-domaine.fr/creations.html">
   <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,9 +24,8 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Bagel+Fat+One&display=swap">
+  <link rel="preload" href="assets/fonts/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
@@ -52,12 +51,13 @@
         <ul class="site-nav__list">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="creations.html" aria-current="page">Mes créations</a></li>
+          <li><a href="atelier.html">Atelier</a></li>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="site-nav__foot">
           <a class="btn btn--small" href="contact.html">Demander un devis</a>
-          <p class="site-nav__info">Sur commande uniquement · Retrait à Betchat (09)</p>
+          <p class="site-nav__info">Sur commande · Retrait à Betchat (09) · Livraison gratuite jusqu'à 40&nbsp;km</p>
         </div>
       </nav>
     </div>
@@ -68,57 +68,109 @@
     <section class="page-hero" aria-labelledby="page-title">
       <div class="container page-hero__inner">
         <h1 id="page-title">Mes <em>créations</em></h1>
-        <p class="lead page-hero__lead">Chaque pièce est réalisée à la commande, dans la taille et pour la date qui vous conviennent. Les photos montrent des réalisations passées&nbsp;: les décors évoluent au fil des saisons et de vos envies.</p>
+        <p class="lead page-hero__lead">Je travaille à la demande, sans liste de gâteaux ni tarifs fixes. Ces réalisations sont là pour vous inspirer&nbsp;: dites-moi ce qui vous ferait plaisir, je m'adapte dans la limite du possible et je vous envoie un devis.</p>
+        <!-- Menu des catégories : un lien par partie de la page (l'adresse après # = l'id de la <section>) -->
+        <nav class="categories" aria-label="Catégories de créations">
+          <ul class="categories__list">
+            <li><a class="categories__link" href="#trompe-loeil">Trompe-l'œil</a></li>
+            <li><a class="categories__link" href="#individuels">Individuels</a></li>
+            <li><a class="categories__link" href="#layer-cakes">Layer cakes</a></li>
+            <li><a class="categories__link" href="#number-cakes">Number cakes</a></li>
+            <li><a class="categories__link" href="#autres-creations">Autres créations</a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
-    <div class="filters-bar">
-      <div class="container filters-bar__inner">
-        <div class="filters" role="group" aria-label="Filtrer les créations par catégorie" data-filters>
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">Tout <span class="chip__count" aria-hidden="true"></span></button>
-          <button type="button" class="chip" data-filter="entremets" aria-pressed="false">Entremets <span class="chip__count" aria-hidden="true"></span></button>
-          <button type="button" class="chip" data-filter="fete" aria-pressed="false">Gâteaux de fête <span class="chip__count" aria-hidden="true"></span></button>
-          <button type="button" class="chip" data-filter="mariage" aria-pressed="false">Mariage <span class="chip__count" aria-hidden="true"></span></button>
-          <button type="button" class="chip" data-filter="douceurs" aria-pressed="false">Douceurs <span class="chip__count" aria-hidden="true"></span></button>
-        </div>
-        <p class="filters__status" aria-live="polite" data-filter-status>14 créations affichées</p>
-      </div>
-    </div>
-
-    <section class="section section--tight" aria-label="Catalogue des créations">
+    <!-- ============ LES TROMPE-L'ŒIL ============
+         Les trois gâteaux mis en avant sur l'accueil (index.html, section 3). Pour en ajouter un,
+         dupliquez un bloc <article class="creation">, puis changez son id, sa photo et ses textes. -->
+    <section class="section section--tight trompe-loeil" id="trompe-loeil" aria-labelledby="trompe-title">
       <div class="container">
-        <!-- CRÉATIONS : les mêmes photos et descriptions que la page d'accueil (galerie,
-             gâteaux « à la coupe » et grille Instagram), chaque gâteau une seule fois.
-             Les noms des photos Instagram sont proposés d'après la photo : adaptez-les.
-             data-category sert aux filtres : entremets, fete, mariage, douceurs. -->
+        <div class="section-head">
+          <h2 class="section-title" id="trompe-title">Les <em>trompe-l'œil.</em></h2>
+        </div>
         <div class="creations-grid">
 
-          <article class="creation reveal" id="caramel-banane-speculoos" data-category="entremets">
+          <!-- Composition déduite de la photo à la coupe : à faire valider par Laurie (aussi dans index.html, section 3) -->
+          <article class="creation reveal" id="la-noisette">
             <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/accueil/coupe-1-entier.jpg" alt="Entremets caramel, banane et spéculoos, entier : glaçage caramel strié, chantilly mascarpone et éclats de spéculoos" width="1200" height="1200" loading="lazy">
+              <img src="assets/images/accueil/coupe-3-entier.jpg" alt="Deux entremets en forme de noisette, entiers : coque couleur noisette striée et base claire au relief irrégulier, posés sur un plateau en bois" width="1080" height="1080" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Entremets</span></p>
-            <h2 class="creation__title">Caramel, banane <em>et spéculoos</em></h2>
-            <p class="creation__desc">Un joli mariage de douceur, de caramel et de spéculoos&nbsp;: une petite bombe de gourmandise.</p>
+            <h3 class="creation__title">La noisette, <em>chocolat noisette</em></h3>
+            <p class="creation__desc">Un entremets en trompe-l'œil&nbsp;: on croirait une vraie noisette, jusqu'à la première cuillère.</p>
             <div class="creation__compo">
               <span class="creation__compo-label">Composition</span>
               <ul class="creation__layers">
-                <li>Mousse légère au caramel</li>
-                <li>Insert fondant à la banane</li>
-                <li>Croustillant spéculoos</li>
-                <li>Biscuit spéculoos</li>
-                <li>Chantilly mascarpone à la vanille et éclats de spéculoos</li>
+                <li>Mousse légère à la noisette</li>
+                <li>Insert au chocolat</li>
+                <li>Croustillant chocolat noisette</li>
+                <li>Biscuit moelleux</li>
               </ul>
             </div>
-            <a class="link-arrow" href="contact.html?creation=Caramel%2C%20banane%20et%20sp%C3%A9culoos">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=La%20noisette%20%28chocolat%20noisette%29">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « La noisette, chocolat noisette »</span></a>
           </article>
 
-          <article class="creation reveal" id="poire-caramel-pecan" data-category="entremets" style="--d:1">
+          <!-- Composition déduite de la photo à la coupe : à faire valider par Laurie (aussi dans index.html, section 3).
+               Si la recette contient du rhum, indiquez-le. -->
+          <article class="creation reveal" id="le-citron" style="--d:1">
             <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/accueil/coupe-4-entier.jpg" alt="Entremets en forme de citron, entier : coque jaune perlée de gouttelettes, posée sur un biscuit croustillant doré" width="1080" height="1080" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le citron, <em>façon mojito</em></h3>
+            <p class="creation__desc">Un citron plus vrai que nature, à la fraîcheur d'un mojito&nbsp;: acidulé, léger et surprenant à la coupe.</p>
+            <div class="creation__compo">
+              <span class="creation__compo-label">Composition</span>
+              <ul class="creation__layers">
+                <li>Mousse légère façon mojito</li>
+                <li>Insert fondant au citron</li>
+                <li>Biscuit moelleux</li>
+                <li>Biscuit croustillant</li>
+              </ul>
+            </div>
+            <a class="link-arrow" href="contact.html?creation=Le%20citron%20%28fa%C3%A7on%20mojito%29">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le citron, façon mojito »</span></a>
+          </article>
+
+          <!-- Composition déduite de la photo à la coupe : à faire valider par Laurie (aussi dans index.html, section 3) -->
+          <article class="creation reveal" id="la-framboise" style="--d:2">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/accueil/coupe-5-portrait.jpg" alt="Entremets en forme de framboise, entier : coque veloutée rose framboise, posée sur un support noir" width="800" height="1000" loading="lazy">
+            </figure>
+            <h3 class="creation__title">La framboise, <em>pistache framboise</em></h3>
+            <p class="creation__desc">Sous sa robe veloutée, la douceur de la pistache et un cœur de framboise bien fruité.</p>
+            <div class="creation__compo">
+              <span class="creation__compo-label">Composition</span>
+              <ul class="creation__layers">
+                <li>Mousse légère à la pistache</li>
+                <li>Insert à la framboise</li>
+                <li>Fin croustillant</li>
+                <li>Biscuit moelleux</li>
+              </ul>
+            </div>
+            <a class="link-arrow" href="contact.html?creation=La%20framboise%20%28pistache%20framboise%29">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « La framboise, pistache framboise »</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LES INDIVIDUELS ============
+         Photos carrées : assets/images/creations/individuel-….jpg (1080 × 1080 px). La poire et le
+         caramel-banane reprennent les photos de assets/images/accueil/ (coupe-2-entier et coupe-1-entier).
+         Compositions : reprises des publications Instagram de Laurie (@juandjums.patisserie, octobre à
+         décembre 2026). -->
+    <section class="section section--tight individuels" id="individuels" aria-labelledby="individuels-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="individuels-title">Les <em>individuels.</em></h2>
+        </div>
+        <div class="creations-grid">
+
+          <article class="creation reveal" id="poire-caramel-pecan">
+            <figure class="media media--square" data-tone="vanille">
               <img src="assets/images/accueil/coupe-2-entier.jpg" alt="Entremets poire, caramel et noix de pécan, entier, habillé de mousse cannelée et décoré de noix de pécan et d'une pensée violette" width="1200" height="1200" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Entremets</span></p>
-            <h2 class="creation__title">Poire, caramel <em>et noix de pécan</em></h2>
+            <h3 class="creation__title">Poire, caramel <em>et noix de pécan</em></h3>
             <p class="creation__desc">Un mariage réconfortant entre la douceur de la poire, l'intensité du caramel et la gourmandise de la noix de pécan.</p>
             <div class="creation__compo">
               <span class="creation__compo-label">Composition</span>
@@ -130,127 +182,469 @@
                 <li>Praliné pécan gourmand</li>
               </ul>
             </div>
-            <a class="link-arrow" href="contact.html?creation=Poire%2C%20caramel%20et%20noix%20de%20p%C3%A9can">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=Poire%2C%20caramel%20et%20noix%20de%20p%C3%A9can">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Poire, caramel et noix de pécan »</span></a>
           </article>
 
-          <article class="creation reveal" id="fruits-rouges-fleurs" data-category="entremets" style="--d:2">
+          <article class="creation reveal" id="caramel-banane-speculoos" style="--d:1">
+            <figure class="media media--square" data-tone="caramel">
+              <img src="assets/images/accueil/coupe-1-entier.jpg" alt="Entremets caramel, banane et spéculoos, entier : glaçage caramel strié, chantilly mascarpone et éclats de spéculoos" width="1200" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Caramel, banane <em>et spéculoos</em></h3>
+            <p class="creation__desc">Un joli mariage de douceur, de caramel et de spéculoos&nbsp;: une petite bombe de gourmandise.</p>
+            <div class="creation__compo">
+              <span class="creation__compo-label">Composition</span>
+              <ul class="creation__layers">
+                <li>Mousse légère au caramel</li>
+                <li>Insert fondant à la banane</li>
+                <li>Croustillant spéculoos</li>
+                <li>Biscuit spéculoos</li>
+                <li>Chantilly mascarpone à la vanille et éclats de spéculoos</li>
+              </ul>
+            </div>
+            <a class="link-arrow" href="contact.html?creation=Caramel%2C%20banane%20et%20sp%C3%A9culoos">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Caramel, banane et spéculoos »</span></a>
+          </article>
+
+          <article class="creation reveal" id="tartelette-chocolat" style="--d:2">
+            <figure class="media media--square" data-tone="chocolat">
+              <img src="assets/images/creations/individuel-tartelette-chocolat.jpg" alt="Tartelettes au chocolat, surmontées d'un ruban de crème ondulé et d'éclats croquants" width="1080" height="1080" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Tartelette chocolat, <em>praliné et vanille</em></h3>
+            <p class="creation__desc">Du croquant, du fondant et un ruban de ganache à la vanille&nbsp;: le chocolat en version ultra-gourmande.</p>
+            <div class="creation__compo">
+              <span class="creation__compo-label">Composition</span>
+              <ul class="creation__layers">
+                <li>Pâte au chocolat</li>
+                <li>Croustillant feuillantine praliné</li>
+                <li>Crémeux au chocolat</li>
+                <li>Ganache montée à la vanille</li>
+              </ul>
+            </div>
+            <a class="link-arrow" href="contact.html?creation=Tartelette%20chocolat%2C%20pralin%C3%A9%20et%20vanille">Demander un devis<span class="visually-hidden"> pour une création inspirée de « Tartelette chocolat, praliné et vanille »</span></a>
+          </article>
+
+          <article class="creation reveal" id="framboise-pistache">
+            <figure class="media media--square" data-tone="framboise">
+              <img src="assets/images/creations/individuel-framboise-pistache.jpg" alt="Entremets individuel rouge brillant entre deux sablés, surmonté de rosaces à la pistache, d'une framboise et de pistaches" width="1080" height="1080" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Framboise <em>et pistache</em></h3>
+            <p class="creation__desc">Un équilibre entre le fondant, le fruité et le croquant, avec la pointe d'acidité de la framboise.</p>
+            <div class="creation__compo">
+              <span class="creation__compo-label">Composition</span>
+              <ul class="creation__layers">
+                <li>Pâte sucrée croustillante</li>
+                <li>Ganache montée à la vanille</li>
+                <li>Insert à la framboise</li>
+                <li>Ganache montée à la pistache</li>
+              </ul>
+            </div>
+            <a class="link-arrow" href="contact.html?creation=Framboise%20et%20pistache">Demander un devis<span class="visually-hidden"> pour une création inspirée de « Framboise et pistache »</span></a>
+          </article>
+
+          <article class="creation reveal" id="la-pop-tart" style="--d:1">
+            <figure class="media media--square" data-tone="vanille">
+              <img src="assets/images/creations/individuel-pop-tart.jpg" alt="Tartelette dorée garnie de crème et couverte de pop-corn, servie sur une assiette à motifs dorés" width="1080" height="1080" loading="lazy">
+            </figure>
+            <h3 class="creation__title">La <em>Pop'Tart</em></h3>
+            <p class="creation__desc">Des saveurs réconfortantes de caramel et de noisette, sous une belle montagne de pop-corn.</p>
+            <div class="creation__compo">
+              <span class="creation__compo-label">Composition</span>
+              <ul class="creation__layers">
+                <li>Biscuit aux noisettes</li>
+                <li>Croustillant au chocolat au lait</li>
+                <li>Crémeux au caramel</li>
+                <li>Ganache montée au pop-corn</li>
+                <li>Pop-corn caramélisé</li>
+              </ul>
+            </div>
+            <a class="link-arrow" href="contact.html?creation=La%20Pop'Tart">Demander un devis<span class="visually-hidden"> pour une création inspirée de « La Pop'Tart »</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LES LAYER CAKES ============
+         Photos : assets/images/creations/layer-….jpg (1000 × 1250 px), fournies par Weblx.
+         Les noms des personnages de films et de bandes dessinées ne sont volontairement pas écrits :
+         ce sont des marques déposées. -->
+    <section class="section section--tight layer-cakes" id="layer-cakes" aria-labelledby="layer-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="layer-title">Les <em>layer cakes.</em></h2>
+        </div>
+        <div class="creations-grid">
+
+          <article class="creation reveal" id="layer-ourson">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/layer-ourson-rose.jpg" alt="Layer cake rose et crème surmonté d'un ourson brun au nœud rose et d'un chiffre 1, décoré de perles dorées et d'un prénom en lettres roses" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">L'ourson <em>au nœud rose</em></h3>
+            <p class="creation__desc">Un dégradé de rose, des perles dorées et un petit ourson tout doux, pour souffler la première bougie.</p>
+            <a class="link-arrow" href="contact.html?creation=L'ourson%20au%20n%C5%93ud%20rose">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « L'ourson au nœud rose »</span></a>
+          </article>
+
+          <article class="creation reveal" id="layer-jouets" style="--d:1">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/layer-jouets.jpg" alt="Layer cake blanc à taches noires décoré de figurines de cow-boy, de dinosaure et de cochon tirelire, d'ailes vertes et violettes et d'une étoile de shérif" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le coffre <em>à jouets</em></h3>
+            <p class="creation__desc">Un cow-boy, un dinosaure et un cochon tirelire réunis sur un gâteau tacheté, avec son étoile de shérif.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%20coffre%20%C3%A0%20jouets">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le coffre à jouets »</span></a>
+          </article>
+
+          <article class="creation reveal" id="layer-ile-tropicale" style="--d:2">
+            <figure class="media media--portrait" data-tone="pistache">
+              <img src="assets/images/creations/layer-ile-tropicale.jpg" alt="Layer cake crème au coulant bleu, décoré de deux petites créatures rose et bleue, de feuilles de monstera et de perles" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">L'île <em>tropicale</em></h3>
+            <p class="creation__desc">Un coulant bleu lagon, des perles nacrées et des feuilles de monstera pour un anniversaire au soleil.</p>
+            <a class="link-arrow" href="contact.html?creation=L'%C3%AEle%20tropicale">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « L'île tropicale »</span></a>
+          </article>
+
+          <article class="creation reveal" id="layer-flocons">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/layer-flocons.jpg" alt="Layer cake blanc et bleu glacier décoré de flocons, d'une figurine en robe bleue et d'un bonhomme de neige" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le royaume <em>de glace</em></h3>
+            <p class="creation__desc">Des flocons, des rosaces bleu glacier et un bonhomme de neige souriant, pour une fête en plein hiver.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%20royaume%20de%20glace">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le royaume de glace »</span></a>
+          </article>
+
+          <article class="creation reveal" id="layer-chateau" style="--d:1">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/layer-chateau.jpg" alt="Layer cake crème au coulant rose, décoré de trois figurines de princesses, d'un château, de papillons et d'un macaron" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le château <em>des princesses</em></h3>
+            <p class="creation__desc">Un coulant rose vif, un château, des papillons et un macaron, pour un anniversaire de conte de fées.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%20ch%C3%A2teau%20des%20princesses">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le château des princesses »</span></a>
+          </article>
+
+          <article class="creation reveal" id="layer-super-heros" style="--d:2">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/layer-super-heros.jpg" alt="Layer cake blanc et rouge décoré de trois figurines de super-héros et de toiles d'araignée noires" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Les <em>super-héros</em></h3>
+            <p class="creation__desc">Des toiles d'araignée, du rouge, du bleu et trois héros prêts à sauver le goûter.</p>
+            <a class="link-arrow" href="contact.html?creation=Les%20super-h%C3%A9ros">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Les super-héros »</span></a>
+          </article>
+
+          <article class="creation reveal" id="layer-foret-enneigee">
+            <figure class="media media--portrait" data-tone="caramel">
+              <img src="assets/images/creations/layer-foret-enneigee.jpg" alt="Layer cake ivoire décoré de faons et d'une maison façon pain d'épices, de sapins enneigés, de pommes de pin et de flocons" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">La forêt <em>enneigée</em></h3>
+            <p class="creation__desc">Des faons, des sapins et une petite maison façon pain d'épices, entre flocons et pommes de pin.</p>
+            <a class="link-arrow" href="contact.html?creation=La%20for%C3%AAt%20enneig%C3%A9e">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « La forêt enneigée »</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LES NUMBER CAKES ============
+         Photos : assets/images/creations/number-….jpg (1080 × 1200 px), fournies par Weblx.
+         Parfums du 6 : d'après la publication Instagram de Laurie du 7 décembre 2026.
+         Les autres descriptions sont écrites d'après les photos : à faire valider par Laurie. -->
+    <section class="section section--tight number-cakes" id="number-cakes" aria-labelledby="number-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="number-title">Les <em>number cakes.</em></h2>
+        </div>
+        <div class="creations-grid">
+
+          <article class="creation reveal" id="number-5">
+            <figure class="media media--9x10" data-tone="chocolat">
+              <img src="assets/images/creations/number-5.jpg" alt="Number cake en forme de 5, crème pochée brune, macarons bleus, étoiles jaunes, billes colorées et prénom en lettres multicolores" width="1080" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le 5 <em>façon jeu vidéo</em></h3>
+            <p class="creation__desc">Des macarons bleus, des étoiles souriantes et des billes de toutes les couleurs sur une crème bien gourmande.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%205%20fa%C3%A7on%20jeu%20vid%C3%A9o">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le 5 façon jeu vidéo »</span></a>
+          </article>
+
+          <article class="creation reveal" id="number-6" style="--d:1">
+            <figure class="media media--9x10" data-tone="vanille">
+              <img src="assets/images/creations/number-6.jpg" alt="Number cake en forme de 6, biscuit au chocolat et crème blanche, décoré de chocolats, de biscuits et de papillons roses et dorés" width="1080" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le 6 <em>aux papillons</em></h3>
+            <p class="creation__desc">Biscuit au chocolat et crème vanillée, sous une envolée de papillons roses et dorés et de petits chocolats.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%206%20aux%20papillons">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le 6 aux papillons »</span></a>
+          </article>
+
+          <article class="creation reveal" id="number-18" style="--d:2">
+            <figure class="media media--9x10" data-tone="caramel">
+              <img src="assets/images/creations/number-18.jpg" alt="Number cake en forme de 18, rosaces de crème, noisettes et chocolats, décoré de silhouettes noires sur les thèmes du rugby et de la chasse" width="1080" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le 18 <em>rugby et chasse</em></h3>
+            <p class="creation__desc">Deux passions sur un même gâteau, entre rosaces de crème, noisettes et petits chocolats.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%2018%20rugby%20et%20chasse">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le 18 rugby et chasse »</span></a>
+          </article>
+
+          <article class="creation reveal" id="number-50">
+            <figure class="media media--9x10" data-tone="framboise">
+              <img src="assets/images/creations/number-50.jpg" alt="Deux number cakes formant le nombre 50 : un 5 à la crème blanche et aux fraises, un 0 à la crème brune, décorés de macarons et de marguerites" width="1080" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le 50 <em>en duo</em></h3>
+            <p class="creation__desc">Un 5 couvert de fraises, un 0 au décor chocolaté, et des marguerites et des macarons pour les réunir.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%2050%20en%20duo">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le 50 en duo »</span></a>
+          </article>
+
+          <article class="creation reveal" id="number-8" style="--d:1">
+            <figure class="media media--9x10" data-tone="chocolat">
+              <img src="assets/images/creations/number-8.jpg" alt="Number cake en forme de 8, crème pochée brune et blanche, décoré de gerberas fuchsia et orange, de feuilles d'eucalyptus et d'un papillon blanc" width="1080" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le 8 <em>aux gerberas</em></h3>
+            <p class="creation__desc">De grandes fleurs fuchsia et orange, un peu d'eucalyptus et un papillon posé sur les rosaces de crème.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%208%20aux%20gerberas">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le 8 aux gerberas »</span></a>
+          </article>
+
+          <article class="creation reveal" id="number-30" style="--d:2">
+            <figure class="media media--9x10" data-tone="caramel">
+              <img src="assets/images/creations/number-30.jpg" alt="Deux number cakes formant le nombre 30, crème pochée brune, noisettes, macarons, chocolats et touches dorées" width="1080" height="1200" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le 30 <em>aux noisettes</em></h3>
+            <p class="creation__desc">Des noisettes, des macarons et des touches dorées sur une crème pochée en vagues régulières.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%2030%20aux%20noisettes">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le 30 aux noisettes »</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LES AUTRES CRÉATIONS ============ -->
+    <section class="section section--tight autres-creations" id="autres-creations" aria-labelledby="autres-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="autres-title">Les autres <em>créations.</em></h2>
+        </div>
+        <!-- CRÉATIONS : les mêmes photos et descriptions que la page d'accueil (galerie,
+             gâteaux « à la coupe » et grille Instagram), chaque gâteau une seule fois.
+             Les noms des photos Instagram sont proposés d'après la photo : adaptez-les.
+             Les seize dernières cartes (à partir du fraisier) ont leurs propres photos, dans assets/images/creations/. -->
+        <div class="creations-grid">
+
+          <article class="creation reveal" id="fruits-rouges-fleurs">
             <figure class="media media--portrait" data-tone="griotte">
               <img src="assets/images/accueil/galerie-3.jpg" alt="Gâteau glacé rouge, couronné de rosaces de crème et de fleurs" width="800" height="1000" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Entremets</span></p>
-            <h2 class="creation__title">Fruits rouges &amp; fleurs</h2>
+            <h3 class="creation__title">Fruits rouges &amp; fleurs</h3>
             <p class="creation__desc">Un gâteau glacé rouge, couronné de rosaces de crème et de fleurs.</p>
-            <a class="link-arrow" href="contact.html?creation=Fruits%20rouges%20%26%20fleurs">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=Fruits%20rouges%20%26%20fleurs">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Fruits rouges &amp; fleurs »</span></a>
           </article>
 
-          <article class="creation reveal" id="rouge-framboise" data-category="entremets">
+          <article class="creation reveal" id="rouge-framboise" style="--d:1">
             <figure class="media media--portrait" data-tone="framboise">
               <img src="assets/images/instagram/insta-2.jpg" alt="Entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises" width="800" height="800" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Entremets</span></p>
-            <h2 class="creation__title">Rouge framboise</h2>
-            <p class="creation__desc">Un entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises.</p>
-            <a class="link-arrow" href="contact.html?creation=Rouge%20framboise">Commander cette création</a>
+            <h3 class="creation__title">Rouge framboise</h3>
+            <p class="creation__desc">Un entremets framboise et pistache au glaçage rouge brillant, à la fois acidulé, doux et gourmand.</p>
+            <a class="link-arrow" href="contact.html?creation=Rouge%20framboise">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Rouge framboise »</span></a>
           </article>
 
-          <article class="creation reveal" id="couronne-fruits-frais" data-category="fete" style="--d:1">
+          <article class="creation reveal" id="couronne-fruits-frais" style="--d:2">
             <figure class="media media--portrait" data-tone="framboise">
               <img src="assets/images/accueil/galerie-2.jpg" alt="Gâteau aux fruits frais et rosaces de crème, noué d'un ruban rouge" width="800" height="1000" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Gâteau de fête</span></p>
-            <h2 class="creation__title">Couronne de fruits frais</h2>
+            <h3 class="creation__title">Couronne de fruits frais</h3>
             <p class="creation__desc">Un gâteau aux fruits frais et rosaces de crème, noué d'un ruban rouge.</p>
-            <a class="link-arrow" href="contact.html?creation=Couronne%20de%20fruits%20frais">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=Couronne%20de%20fruits%20frais">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Couronne de fruits frais »</span></a>
           </article>
 
-          <article class="creation reveal" id="gateau-figue" data-category="fete" style="--d:2">
+          <article class="creation reveal" id="gateau-figue">
             <figure class="media media--portrait" data-tone="pistache">
-              <img src="assets/images/accueil/galerie-1.jpg" alt="Gâteau aux figues, crème striée de violet, surmonté d'une figue fraîche" width="800" height="1000" loading="lazy">
+              <img src="assets/images/accueil/galerie-1.jpg" alt="Entremets figue et noisette, crème striée de violet, surmonté d'une figue fraîche et d'une noisette" width="800" height="1000" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Gâteau de fête</span></p>
-            <h2 class="creation__title">Gâteau à la figue</h2>
-            <p class="creation__desc">Un gâteau aux figues, à la crème striée de violet, surmonté d'une figue fraîche.</p>
-            <a class="link-arrow" href="contact.html?creation=G%C3%A2teau%20%C3%A0%20la%20figue">Commander cette création</a>
+            <h3 class="creation__title">Entremets figue &amp; noisette</h3>
+            <p class="creation__desc">Un mariage automnal, doux et fruité, sous une crème striée de violet et une figue fraîche.</p>
+            <a class="link-arrow" href="contact.html?creation=Entremets%20figue%20et%20noisette">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Entremets figue et noisette »</span></a>
           </article>
 
-          <article class="creation reveal" id="gateau-framboises" data-category="fete">
-            <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/instagram/insta-7.jpg" alt="Gâteau aux framboises, rosaces de crème et framboises fraîches" width="800" height="800" loading="lazy">
-            </figure>
-            <p class="creation__meta"><span>Gâteau de fête</span></p>
-            <h2 class="creation__title">Gâteau aux framboises</h2>
-            <p class="creation__desc">Des rosaces de crème et des framboises fraîches, pour un gâteau aussi frais que gourmand.</p>
-            <a class="link-arrow" href="contact.html?creation=G%C3%A2teau%20aux%20framboises">Commander cette création</a>
-          </article>
-
-          <article class="creation reveal" id="coeurs-pecan" data-category="fete" style="--d:1">
-            <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/instagram/insta-3.jpg" alt="Gâteau à la crème entamé, une part découpée au premier plan, décoré de cœurs rouges et de noix de pécan" width="800" height="800" loading="lazy">
-            </figure>
-            <p class="creation__meta"><span>Gâteau de fête</span></p>
-            <h2 class="creation__title">Cœurs &amp; pécan</h2>
-            <p class="creation__desc">Un gâteau à la crème décoré de cœurs rouges et de noix de pécan.</p>
-            <a class="link-arrow" href="contact.html?creation=C%C5%93urs%20%26%20p%C3%A9can">Commander cette création</a>
-          </article>
-
-          <article class="creation reveal" id="renard-automne" data-category="fete" style="--d:2">
+          <article class="creation reveal" id="renard-automne" style="--d:1">
             <figure class="media media--portrait" data-tone="caramel">
               <img src="assets/images/accueil/galerie-6.jpg" alt="Gâteau d'automne décoré de renards, de feuilles et de glands en sucre" width="800" height="1000" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Anniversaire</span></p>
-            <h2 class="creation__title">Le renard d'automne</h2>
+            <h3 class="creation__title">Le renard d'automne</h3>
             <p class="creation__desc">Un gâteau d'automne décoré de renards, de feuilles et de glands en sucre.</p>
-            <a class="link-arrow" href="contact.html?creation=Le%20renard%20d'automne">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=Le%20renard%20d'automne">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le renard d'automne »</span></a>
           </article>
 
-          <article class="creation reveal" id="coeur-just-married" data-category="mariage">
+          <article class="creation reveal" id="coeur-just-married" style="--d:2">
             <figure class="media media--portrait" data-tone="vanille">
               <img src="assets/images/accueil/galerie-5.jpg" alt="Gâteau en forme de cœur « Just Married », décoré de rosaces de crème" width="800" height="1000" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Mariage</span></p>
-            <h2 class="creation__title">Cœur Just Married</h2>
+            <h3 class="creation__title">Cœur Just Married</h3>
             <p class="creation__desc">Un gâteau en forme de cœur «&nbsp;Just Married&nbsp;», décoré de rosaces de crème.</p>
-            <a class="link-arrow" href="contact.html?creation=C%C5%93ur%20Just%20Married">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=C%C5%93ur%20Just%20Married">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Cœur Just Married »</span></a>
           </article>
 
-          <article class="creation reveal" id="fleur-de-creme" data-category="douceurs" style="--d:1">
-            <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/accueil/galerie-4.jpg" alt="Gâteau en forme de fleur aux pétales de crème" width="800" height="1000" loading="lazy">
-            </figure>
-            <p class="creation__meta"><span>À partager</span></p>
-            <h2 class="creation__title">Fleur de crème</h2>
-            <p class="creation__desc">Un gâteau en forme de fleur aux pétales de crème.</p>
-            <a class="link-arrow" href="contact.html?creation=Fleur%20de%20cr%C3%A8me">Commander cette création</a>
-          </article>
-
-          <article class="creation reveal" id="eclairs-chocolat-cafe" data-category="douceurs" style="--d:2">
+          <article class="creation reveal" id="eclairs-chocolat-cafe">
             <figure class="media media--portrait" data-tone="chocolat">
               <img src="assets/images/instagram/insta-5.jpg" alt="Éclairs au chocolat et au café coupés, laissant voir leur crème" width="800" height="800" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Douceurs</span></p>
-            <h2 class="creation__title">Éclairs chocolat &amp; café</h2>
-            <p class="creation__desc">Des éclairs au chocolat et au café, généreusement garnis de crème.</p>
-            <a class="link-arrow" href="contact.html?creation=%C3%89clairs%20chocolat%20%26%20caf%C3%A9">Commander cette création</a>
+            <h3 class="creation__title">Éclairs chocolat &amp; café</h3>
+            <p class="creation__desc">Une pâte à choux généreuse et des ganaches montées aériennes, au chocolat au lait ou au café.</p>
+            <a class="link-arrow" href="contact.html?creation=%C3%89clairs%20chocolat%20%26%20caf%C3%A9">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Éclairs chocolat &amp; café »</span></a>
           </article>
 
-          <article class="creation reveal" id="buffet-douceurs" data-category="douceurs">
+          <article class="creation reveal" id="buffet-douceurs" style="--d:1">
             <figure class="media media--portrait" data-tone="chocolat">
               <img src="assets/images/instagram/insta-1.jpg" alt="Assortiment de verrines, tartelettes meringuées et petits gâteaux au chocolat" width="800" height="800" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Douceurs</span></p>
-            <h2 class="creation__title">Buffet de douceurs</h2>
+            <h3 class="creation__title">Buffet de douceurs</h3>
             <p class="creation__desc">Un assortiment de verrines, de tartelettes meringuées et de petits gâteaux au chocolat.</p>
-            <a class="link-arrow" href="contact.html?creation=Buffet%20de%20douceurs">Commander cette création</a>
+            <a class="link-arrow" href="contact.html?creation=Buffet%20de%20douceurs">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Buffet de douceurs »</span></a>
           </article>
 
-          <article class="creation reveal" id="pieces-montees-macarons" data-category="douceurs" style="--d:1">
+          <article class="creation reveal" id="pieces-montees-macarons" style="--d:2">
             <figure class="media media--portrait" data-tone="pistache">
-              <img src="assets/images/instagram/insta-8.jpg" alt="Deux pièces montées de macarons roses, pistache et vanille" width="800" height="800" loading="lazy">
+              <img src="assets/images/instagram/insta-8.jpg" alt="Deux pièces montées de macarons roses, verts et ivoire" width="800" height="800" loading="lazy">
             </figure>
-            <p class="creation__meta"><span>Douceurs</span></p>
-            <h2 class="creation__title">Pièces montées de macarons</h2>
-            <p class="creation__desc">Deux pièces montées de macarons roses, pistache et vanille.</p>
-            <a class="link-arrow" href="contact.html?creation=Pi%C3%A8ces%20mont%C3%A9es%20de%20macarons">Commander cette création</a>
+            <h3 class="creation__title">Pièces montées de macarons</h3>
+            <p class="creation__desc">Deux pièces montées de macarons aux parfums vanille, chocolat et café.</p>
+            <a class="link-arrow" href="contact.html?creation=Pi%C3%A8ces%20mont%C3%A9es%20de%20macarons">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Pièces montées de macarons »</span></a>
+          </article>
+
+          <article class="creation reveal" id="fraisier">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/autre-fraisier.jpg" alt="Fraisier entouré de fraises coupées, crème blanche pochée en vagues et fraises fraîches au centre" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Le fraisier</h3>
+            <p class="creation__desc">Une ronde de fraises, une crème pochée en vagues et quelques fruits frais au centre.</p>
+            <a class="link-arrow" href="contact.html?creation=Le%20fraisier">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Le fraisier »</span></a>
+          </article>
+
+          <article class="creation reveal" id="tarte-citron-meringuee" style="--d:1">
+            <figure class="media media--portrait" data-tone="citron">
+              <img src="assets/images/creations/autre-tarte-citron.jpg" alt="Tarte à la pâte dorée couverte de meringue, de zestes de citron et de pétales de rose" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Tarte citron meringuée</h3>
+            <p class="creation__desc">Une pâte bien dorée, une meringue généreuse, des zestes de citron et des pétales de rose.</p>
+            <a class="link-arrow" href="contact.html?creation=Tarte%20citron%20meringu%C3%A9e">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Tarte citron meringuée »</span></a>
+          </article>
+
+          <article class="creation reveal" id="tarte-fruits" style="--d:2">
+            <figure class="media media--portrait" data-tone="pistache">
+              <img src="assets/images/creations/autre-tarte-fruits.jpg" alt="Grande tarte couverte de figues, de raisins, de framboises, de myrtilles et de fruits jaunes" width="590" height="738" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Tarte aux fruits frais</h3>
+            <p class="creation__desc">Figues, raisins, framboises, myrtilles et fruits jaunes, sur une pâte bien dorée.</p>
+            <a class="link-arrow" href="contact.html?creation=Tarte%20aux%20fruits%20frais">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Tarte aux fruits frais »</span></a>
+          </article>
+
+          <article class="creation reveal" id="saint-honore">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/autre-saint-honore.jpg" alt="Grand gâteau rectangulaire bordé de choux craquelin, crème blanche pochée en pétales, perles et message d'anniversaire dorés" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Saint-honoré à partager</h3>
+            <p class="creation__desc">Des choux craquelin tout autour d'une crème pochée en pétales, avec un message doré à votre image.</p>
+            <a class="link-arrow" href="contact.html?creation=Saint-honor%C3%A9%20%C3%A0%20partager">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Saint-honoré à partager »</span></a>
+          </article>
+
+          <article class="creation reveal" id="chocolat-noisettes" style="--d:1">
+            <figure class="media media--portrait" data-tone="chocolat">
+              <img src="assets/images/creations/autre-chocolat-noisettes.jpg" alt="Gâteau à deux étages de biscuit brun et de crème blanche, décoré de barres chocolatées, de noisettes et de billes dorées" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Chocolat &amp; noisettes</h3>
+            <p class="creation__desc">Un biscuit brun, des dômes de crème, des barres chocolatées et des noisettes entières.</p>
+            <a class="link-arrow" href="contact.html?creation=Chocolat%20%26%20noisettes">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Chocolat &amp; noisettes »</span></a>
+          </article>
+
+          <article class="creation reveal" id="coeur-vingtaine" style="--d:2">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/autre-coeur-vingtaine.jpg" alt="Gâteau en forme de cœur à la crème grise, bordé de rosaces, décoré de fleurs et de l'inscription noire « RIP 20s »" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Adieu la vingtaine</h3>
+            <p class="creation__desc">Un cœur gris orage piqué de fleurs, pour fêter ses trente ans avec humour.</p>
+            <a class="link-arrow" href="contact.html?creation=Adieu%20la%20vingtaine">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Adieu la vingtaine »</span></a>
+          </article>
+
+          <article class="creation reveal" id="framboises-en-fleurs">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/autre-framboises-fleurs.jpg" alt="Gâteau entouré de framboises, couvert de rosaces de crème et décoré de roses fuchsia et d'un gerbera orange" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Framboises en fleurs</h3>
+            <p class="creation__desc">Des framboises tout autour, des rosaces de crème et un bouquet de roses et de gerbera.</p>
+            <a class="link-arrow" href="contact.html?creation=Framboises%20en%20fleurs">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Framboises en fleurs »</span></a>
+          </article>
+
+          <article class="creation reveal" id="caramel-noisettes" style="--d:1">
+            <figure class="media media--portrait" data-tone="caramel">
+              <img src="assets/images/creations/autre-caramel-noisettes.jpg" alt="Gâteau lisse couleur caramel, couronné de crème et d'éclats de noisette, décoré de feuilles en chocolat et de pensées jaunes et violettes" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Caramel &amp; noisettes</h3>
+            <p class="creation__desc">Une robe couleur caramel, des éclats de noisette, des feuilles en chocolat et des pensées.</p>
+            <a class="link-arrow" href="contact.html?creation=Caramel%20%26%20noisettes">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Caramel &amp; noisettes »</span></a>
+          </article>
+
+          <article class="creation reveal" id="saint-honore-framboise" style="--d:2">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/autre-saint-honore-framboise.jpg" alt="Saint-honoré rond : choux au craquelin rouge, crème blanche pochée en pétales, framboises et éclats de pistache" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Saint-honoré framboise</h3>
+            <p class="creation__desc">Des choux au craquelin rouge, une crème pochée en pétales, des framboises et des pistaches.</p>
+            <a class="link-arrow" href="contact.html?creation=Saint-honor%C3%A9%20framboise">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Saint-honoré framboise »</span></a>
+          </article>
+
+          <article class="creation reveal" id="charlotte-fruits">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/autre-charlotte-fruits.jpg" alt="Charlotte entourée de biscuits à la cuillère, garnie de crème, de cerises, de fraises, de raisins et d'abricots" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Charlotte aux fruits</h3>
+            <p class="creation__desc">Des biscuits à la cuillère, une couronne de crème, des cerises, des fraises, du raisin et des abricots.</p>
+            <a class="link-arrow" href="contact.html?creation=Charlotte%20aux%20fruits">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Charlotte aux fruits »</span></a>
+          </article>
+
+          <article class="creation reveal" id="entremets-poire-pecan" style="--d:1">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/autre-poire-pecan.jpg" alt="Entremets couvert de rosaces de crème, décoré de noix de pécan, de pétales rouges en forme de cœur et de deux fleurs" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Entremets poire &amp; pécan</h3>
+            <p class="creation__desc">Biscuit pécan, croustillant praliné pécan, insert caramel et mousse légère à la poire.</p>
+            <a class="link-arrow" href="contact.html?creation=Entremets%20poire%20%26%20p%C3%A9can">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Entremets poire &amp; pécan »</span></a>
+          </article>
+
+          <article class="creation reveal" id="tarte-citron-meringue-doree" style="--d:2">
+            <figure class="media media--portrait" data-tone="citron">
+              <img src="assets/images/creations/autre-citron-flambe.jpg" alt="Tarte couverte d'une meringue en vagues dorée à la flamme, de quartiers de citron et de pétales bleus" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Tarte citron, meringue dorée</h3>
+            <p class="creation__desc">Une meringue en vagues, dorée à la flamme, avec des quartiers de citron et des pétales bleus.</p>
+            <a class="link-arrow" href="contact.html?creation=Tarte%20citron%2C%20meringue%20dor%C3%A9e">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Tarte citron, meringue dorée »</span></a>
+          </article>
+
+          <article class="creation reveal" id="biscuit-creme-caramel">
+            <figure class="media media--portrait" data-tone="caramel">
+              <img src="assets/images/creations/autre-caramel-fleuri.jpg" alt="Gâteau à la croûte de biscuit doré, garni de dômes de crème, de touches de caramel et de pétales bleus" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Biscuit, crème &amp; caramel</h3>
+            <p class="creation__desc">Une croûte de biscuit doré, des dômes de crème, des touches de caramel et des pétales bleus.</p>
+            <a class="link-arrow" href="contact.html?creation=Biscuit%2C%20cr%C3%A8me%20%26%20caramel">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Biscuit, crème &amp; caramel »</span></a>
+          </article>
+
+          <article class="creation reveal" id="grand-saint-honore" style="--d:1">
+            <figure class="media media--portrait" data-tone="framboise">
+              <img src="assets/images/creations/autre-grand-saint-honore.jpg" alt="Grand saint-honoré rectangulaire : choux au craquelin rouge, crème pochée en pétales, framboises, pistaches et fleurs jaunes" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Grand saint-honoré fleuri</h3>
+            <p class="creation__desc">Une version rectangulaire à partager&nbsp;: choux rouges, framboises, pistaches et fleurs jaunes.</p>
+            <a class="link-arrow" href="contact.html?creation=Grand%20saint-honor%C3%A9%20fleuri">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Grand saint-honoré fleuri »</span></a>
+          </article>
+
+          <article class="creation reveal" id="gateau-photo" style="--d:2">
+            <figure class="media media--portrait" data-tone="chocolat">
+              <img src="assets/images/creations/autre-gateau-photo.jpg" alt="Gâteau rectangulaire portant une photo de joueur de rugby vu de dos et la mention « 18 ans », bordé de rosaces de crème, de noisettes et de chocolats" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Gâteau photo</h3>
+            <p class="creation__desc">Une photo au centre, entourée de rosaces de crème, de biscuits, de chocolat et de noisettes.</p>
+            <a class="link-arrow" href="contact.html?creation=G%C3%A2teau%20photo">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Gâteau photo »</span></a>
+          </article>
+
+          <article class="creation reveal" id="mignardises">
+            <figure class="media media--portrait" data-tone="vanille">
+              <img src="assets/images/creations/autre-mignardises.jpg" alt="Assortiment de choux craquelin, de petites meringues aux framboises, de tartelettes aux fraises et de bouchées au chocolat et aux noisettes" width="1000" height="1250" loading="lazy">
+            </figure>
+            <h3 class="creation__title">Boîte de mignardises</h3>
+            <p class="creation__desc">Choux craquelin, meringues aux framboises, tartelettes aux fraises et bouchées au chocolat.</p>
+            <a class="link-arrow" href="contact.html?creation=Bo%C3%AEte%20de%20mignardises">Demander un devis<span class="visually-hidden"> pour un gâteau inspiré de « Boîte de mignardises »</span></a>
           </article>
 
         </div>
@@ -262,25 +656,39 @@
       <div class="container bespoke">
         <div class="reveal" style="--d:1">
           <h2 class="section-title" id="bespoke-title">Vous avez une idée <em>bien précise&nbsp;?</em></h2>
-          <p class="lead">Un thème, une couleur, un parfum d'enfance ou une contrainte alimentaire&nbsp;: je compose avec vous une création unique. Dites-moi tout, nous construirons le gâteau ensemble.</p>
+          <p class="lead">Un thème, une couleur ou un parfum d'enfance&nbsp;: je m'adapte à toutes les demandes, dans la limite du possible. Décrivez votre projet dans le formulaire, je vous réponds avec un devis. Je livre gratuitement dans un rayon de 40&nbsp;km autour de Betchat&nbsp;; sinon, le retrait se fait à mon atelier.</p>
           <ul class="bespoke__list">
             <li>Gâteaux d'anniversaire à thème, pour petits et grands</li>
-            <li>Wedding cakes, pièces montées et buffets de desserts</li>
+            <li>Gâteaux de baptême, aux couleurs de votre fête</li>
+            <li>Layer cakes, garnis et décorés selon vos envies</li>
             <li>Desserts pour séminaires et événements d'entreprise</li>
-            <li>Adaptations selon vos contraintes alimentaires, à étudier ensemble</li>
+            <li>Bûches de Noël, sur commande pour les fêtes de fin d'année</li>
           </ul>
-          <a class="btn" href="contact.html?type=sur-mesure">Me parler de votre projet</a>
+          <a class="btn" href="contact.html?type=commande">Demander un devis</a>
         </div>
       </div>
     </section>
 
     <!-- ============ ALLERGÈNES ============ -->
-    <section class="section section--tight" aria-labelledby="allergens-title">
+    <section class="section section--tight" id="allergenes" aria-labelledby="allergens-title">
       <div class="container">
-        <!-- À ADAPTER : listez les allergènes réellement présents dans votre laboratoire -->
+        <!-- Liste des allergènes : à tenir à jour selon ce qui est utilisé dans l'atelier
+             (la même liste, en résumé, est à l'article 3 des CGV) -->
         <div class="note">
-          <h2 class="note__title" id="allergens-title">Informations allergènes</h2>
-          <p>Mes pâtisseries sont préparées dans un laboratoire où sont utilisés notamment du gluten, des œufs, du lait, des fruits à coque (amande, noisette, pistache) et du soja. Malgré tout le soin apporté, la présence de traces ne peut être exclue. La liste détaillée des allergènes de chaque création vous est communiquée avec le devis et reste disponible sur simple demande.</p>
+          <h2 class="note__title" id="allergens-title">Les allergènes <em>en pâtisserie</em></h2>
+          <p>Mes créations sont préparées dans un atelier où les allergènes suivants peuvent être utilisés&nbsp;:</p>
+          <dl class="allergenes">
+            <div><dt>Gluten</dt><dd>Blé, seigle, orge, avoine, épeautre</dd></div>
+            <div><dt>Œufs</dt><dd>Blancs, jaunes, œufs entiers</dd></div>
+            <div><dt>Lait</dt><dd>Beurre, crème, lait, mascarpone, fromage blanc</dd></div>
+            <div><dt>Fruits à coque</dt><dd>Amandes, noisettes, pistaches, noix, noix de pécan, noix de cajou, noix de macadamia</dd></div>
+            <div><dt>Arachides</dt><dd>Cacahuètes, beurre de cacahuète</dd></div>
+            <div><dt>Soja</dt><dd>Lécithine de soja, chocolat</dd></div>
+            <div><dt>Sésame</dt><dd>Graines et pâte de sésame</dd></div>
+            <div><dt>Lupin</dt><dd>Farine de lupin</dd></div>
+            <div><dt>Sulfites</dt><dd>Certains fruits secs, fruits confits, préparations de fruits</dd></div>
+          </dl>
+          <p>Malgré tout le soin apporté, la présence de traces ne peut être exclue. La liste détaillée des allergènes de chaque création vous est communiquée avec le devis et reste disponible sur simple demande.</p>
         </div>
       </div>
     </section>
@@ -302,19 +710,24 @@
         <div>
           <h2 class="footer-title">Contact</h2>
           <address>
-            Betchat (09)<br>
-            <a href="tel:+33000000000"><span class="todo">[TÉLÉPHONE]</span></a><br>
+            175 rue du Pujoou<br>
+            09160 Betchat<br>
+            <a href="tel:+33671606707">06 71 60 67 07</a><br>
             <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a>
           </address>
         </div>
         <div>
-          <h2 class="footer-title">Retraits</h2>
-          <p>Sur rendez-vous<br>Du mercredi au samedi<br><span class="todo">[HORAIRES]</span></p>
+          <h2 class="footer-title">Horaires</h2>
+          <ul class="hours">
+            <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+            <li>Mercredi et samedi<br>de 9h à 12h30</li>
+            <li>Retraits sur rendez-vous</li>
+            <li>Livraison gratuite dans un rayon de 40&nbsp;km autour de Betchat</li>
+          </ul>
           <!-- Réseaux sociaux : icônes Instagram et Facebook -->
           <ul class="social">
             <li><a class="social__link" href="https://www.instagram.com/juandjums.patisserie/" target="_blank" rel="noopener" aria-label="Instagram de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
-            <!-- FACEBOOK : remplacez # par l'adresse de la page Facebook -->
-            <li><a class="social__link" href="#" aria-label="Facebook de Ju&amp;Jum's"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/" target="_blank" rel="noopener" aria-label="Facebook de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
           </ul>
         </div>
       </div>

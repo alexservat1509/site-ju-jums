@@ -21,6 +21,67 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Polices hébergées sur le site (assets/fonts/) : aucune requête vers Google.
+   Bagel Fat One, Lora et Poppins, licence libre SIL OFL 1.1 (voir assets/fonts/LICENCE.txt)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Bagel Fat One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bagel-fat-one-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/lora-400-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/lora-400-700-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
    1. Variables
    -------------------------------------------------------------------------- */
 :root {
@@ -45,8 +106,9 @@
   --on-dark: #fbf3ea;
   --paper: #fffbf7;           /* Cartes claires : galerie de gâteaux, avis */
   --creme: #fbf3ea;           /* Fond crème de certaines sections (créations à la coupe, avis) */
-  --creme-chaud: #f8ebdc;     /* Crème plus chaleureux : carte du formulaire de contact */
-  --rose: #C98F8A;            /* Rose du pied de page : vignettes, puces, étiquettes, carte « Le laboratoire » */
+  --lin: #EADBC8;             /* Lin (marron très clair) : carte du formulaire de contact */
+  --rose: #C98F8A;            /* Rose du pied de page : vignettes, puces, étiquettes */
+  --praline: #DDBBA6;         /* Marron clair : cartes « L'atelier » et « Les délais » (Contact), étiquettes des étapes */
   --rose-ink: #6B1210;        /* Bordeaux foncé pour les textes posés sur le rose (≈ 4,5:1) */
   --btn-color: #F2641A;       /* Fond des boutons (orange) */
   --btn-text: #fbf3ea;        /* Texte des boutons (crème) */
@@ -489,15 +551,16 @@ html:not(.js) .site-nav__foot { display: none; }
   .js .is-open .site-nav__list li:nth-child(2) { transition-delay: .18s; }
   .js .is-open .site-nav__list li:nth-child(3) { transition-delay: .24s; }
   .js .is-open .site-nav__list li:nth-child(4) { transition-delay: .30s; }
+  .js .is-open .site-nav__list li:nth-child(5) { transition-delay: .36s; }
   .js .site-nav__list a {
     display: flex;
     padding: 1.1rem 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+    font-family: var(--font-logo);   /* même police que les titres du site */
+    font-size: clamp(1.75rem, 6.8vw, 2.5rem);
     font-weight: 400;
-    line-height: 1.1;
+    letter-spacing: .01em;
+    line-height: 1.12;
   }
-  .js .site-nav__list a[aria-current="page"] { font-style: italic; }
   .js .site-nav__foot .btn { width: 100%; }
 }
 
@@ -511,7 +574,7 @@ html:not(.js) .site-nav__foot { display: none; }
     top: 50%;
     left: 50%;
     display: flex;
-    gap: 2.5rem;
+    gap: clamp(1.5rem, -1.5rem + 5vw, 2.5rem);   /* resserré sur petit écran : 5 liens à loger */
     transform: translate(-50%, -50%);
     white-space: nowrap;
   }
@@ -636,6 +699,7 @@ html:not(.js) .site-nav__foot { display: none; }
 .media--tall      { --ratio: 3 / 4; }
 .media--landscape { --ratio: 3 / 2; }
 .media--square    { --ratio: 1 / 1; }
+.media--9x10      { --ratio: 9 / 10; }   /* number cakes */
 .media--wide      { --ratio: 16 / 9; }
 
 /* Formes */
@@ -750,7 +814,7 @@ figcaption.caption {
   bottom: 0;
   background-image: radial-gradient(circle at 50% 0, transparent calc(var(--scallop) - 1.5px), var(--line-strong) calc(var(--scallop) - 1px), var(--line-strong) var(--scallop), transparent calc(var(--scallop) + .5px));
 }
-.cta-band__inner { display: grid; gap: var(--space-l); align-items: end; }
+.cta-band__inner { display: grid; gap: var(--space-l); align-items: center; }
 @media (min-width: 56em) {
   .cta-band__inner { grid-template-columns: 1.4fr 1fr; }
 }
@@ -779,6 +843,15 @@ figcaption.caption {
 }
 .note p { color: var(--ink-soft); }
 
+/* Liste des allergènes (Mes créations) : 1, 2 puis 3 colonnes */
+#allergenes { scroll-margin-top: calc(var(--header-h) + 1.5rem); }   /* lien depuis la FAQ de Contact */
+.allergenes { display: grid; gap: 1rem var(--space-l); margin: .75rem 0; }
+@media (min-width: 40em) { .allergenes { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .allergenes { grid-template-columns: repeat(3, 1fr); } }
+.allergenes > div { padding-top: .75rem; border-top: 1px dashed var(--line-strong); }
+.allergenes dt { margin-bottom: .15rem; font-weight: 600; color: var(--rose-ink); }
+.allergenes dd { margin: 0; line-height: 1.55; color: var(--ink-soft); }
+
 /* Vidéo pleine largeur (accueil, section 1)
    Format 16:9, limité à la hauteur de l'écran sous l'en-tête ; la vidéo est recadrée
    au centre si nécessaire (object-fit: cover). Changez aspect-ratio pour un autre format. */
@@ -801,6 +874,7 @@ figcaption.caption {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;             /* pas de menu « Pause » au clic droit */
   transition: opacity .8s var(--ease);
 }
 .js .video-hero__media { opacity: 0; }
@@ -875,44 +949,6 @@ figcaption.caption {
 @media (prefers-reduced-motion: reduce) {
   .video-hero__logo,
   .video-hero__tagline { animation: none; }
-}
-
-/* Bouton lecture / pause (obligatoire pour une vidéo qui démarre seule) */
-.video-hero__toggle {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 1.25rem;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid rgba(251, 243, 234, .7);
-  border-radius: 50%;
-  background: rgba(43, 33, 28, .45);
-  color: var(--on-dark);
-  cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: background-color .25s var(--ease);
-}
-.video-hero__toggle:hover { background: rgba(43, 33, 28, .7); }
-.video-hero__toggle:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 3px; }
-.video-hero__icon {
-  display: block;
-  width: 12px;
-  height: 14px;
-  border-left: 4px solid currentColor;
-  border-right: 4px solid currentColor;
-}
-.video-hero.is-paused .video-hero__icon {
-  width: 0;
-  height: 0;
-  margin-left: 4px;
-  border-style: solid;
-  border-width: 8px 0 8px 13px;
-  border-color: transparent transparent transparent currentColor;
 }
 
 /* Galerie de gâteaux (accueil, section 2)
@@ -1001,7 +1037,7 @@ figcaption.caption {
 
 /* Carte étroite : bouton rond avec la flèche seule (le libellé reste lu par les lecteurs d'écran) */
 .gallery-card { container: gallery-card / inline-size; }
-@container gallery-card (max-width: 22rem) {
+@container gallery-card (max-width: 26rem) {
   .gallery-card__btn { padding: 0; }
   .gallery-card__btn-label {
     position: absolute;
@@ -1071,7 +1107,7 @@ figcaption.caption {
   .gallery-card__photo { bottom: var(--strip); }
 }
 
-/* Deux créations, de l'extérieur à la coupe (accueil, section 3)
+/* Créations, de l'extérieur à la coupe (accueil, section 3)
    Bandes pleine largeur alternées : photo à gauche sur fond crème #fbf3ea, puis à droite
    sur le fond clair du site #faf8f5 ; texte centré à côté. Sur mobile : photo puis texte. */
 .showcase__band { padding-block: var(--space-xl); }
@@ -1121,7 +1157,7 @@ figcaption.caption {
   .showcase__band--clair .showcase__visual { order: 2; }   /* photo à droite */
 }
 /* Une fleur du logo par gâteau, au coin haut de la photo côté extérieur, qui tourne doucement
-   (animation fleur-tourne, plus bas) : à gauche pour caramel-banane, à droite pour poire-pécan */
+   (animation fleur-tourne, plus bas) : à gauche sur fond crème, à droite sur fond clair */
 .showcase__visual { position: relative; }
 .showcase__visual::after {
   content: "";
@@ -1215,6 +1251,39 @@ figcaption.caption {
   max-height: 53svh;
 }
 @media (min-width: 48em) { .media--banner { --ratio: 18 / 5; } }
+/* Logo posé au centre de la bannière ; le halo clair le détache de la photo */
+.banner { position: relative; overflow: hidden; }
+.banner .media--banner::before {   /* voile sombre, comme sur les photos Instagram (section 8) ; un peu plus marqué, car la photo est très claire */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(43, 33, 28, .32);
+  pointer-events: none;
+}
+.banner::after {   /* voile crème en dégradé derrière le logo, pour qu'il ne se confonde pas avec les fruits */
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 112%;
+  top: -6%;
+  aspect-ratio: 1.75;
+  max-width: 100%;
+  background: radial-gradient(closest-side, rgba(255, 251, 247, .8) 0%, rgba(255, 251, 247, .68) 50%, rgba(255, 251, 247, 0) 100%);
+  pointer-events: none;
+}
+.banner__logo {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: 58%;
+  filter: drop-shadow(0 0 10px rgba(255, 251, 247, .55));
+  pointer-events: none;
+  user-select: none;
+}
 
 /* Qui suis-je ? (accueil, section 5) : texte à gauche, portrait à droite */
 .about-teaser__grid { display: grid; gap: var(--space-xl); align-items: center; }
@@ -1277,10 +1346,21 @@ figcaption.caption {
   .about-teaser__visual::after { left: -12px; }
 }
 
-/* Avis clients (accueil, section 6)
+/* L'atelier (accueil, section 6) : mêmes styles que « Qui suis-je ? », photo à gauche et texte à droite */
+.about-teaser--atelier { background: var(--creme); }   /* fonds en quinconce sur l'accueil : clair (Qui suis-je), crème (Atelier), clair (Avis) */
+@media (min-width: 56em) {
+  .about-teaser--atelier .about-teaser__grid { grid-template-columns: .95fr 1.05fr; }
+  .about-teaser--atelier .about-teaser__visual { order: -1; }
+}
+.about-teaser--atelier .about-teaser__visual::after { top: auto; bottom: -28px; left: auto; right: -24px; animation-direction: reverse; }
+@media (max-width: 39.99em) {
+  .about-teaser--atelier .about-teaser__visual::after { right: -12px; }
+}
+
+/* Avis clients (accueil, section 7)
    Vignettes : photo ronde, prénom, création, avis et note en macarons ; au survol, la vignette
    grossit et passe au rose (celle du milieu par défaut). Carrousel à faire glisser sur mobile. */
-.reviews { padding-top: calc(var(--space-2xl) * .7); background: var(--creme); }   /* un peu moins de marge au-dessus du titre */
+.reviews { padding-top: calc(var(--space-2xl) * .7); }   /* fond clair ; un peu moins de marge au-dessus du titre */
 .reviews__title { margin-bottom: var(--space-m); text-align: center; }
 
 .reviews__track {
@@ -1377,6 +1457,27 @@ figcaption.caption {
 
 .review__quote { margin: 0 0 1.4rem; }
 .review__quote p { font-size: .93rem; line-height: 1.7; }
+/* Avis long : 6 lignes visibles (8 sur mobile), puis « Lire la suite » (bouton ajouté par main.js si besoin) */
+.review__quote p.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+  overflow: hidden;
+}
+@media (min-width: 40em) { .review__quote p.is-clamped { -webkit-line-clamp: 6; line-clamp: 6; } }
+.review__toggle {
+  min-height: 32px;
+  margin-top: .35rem;
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  color: var(--rose-ink);
+  font: 500 .84rem/1.4 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
 
 .review__foot {
   display: flex;
@@ -1424,6 +1525,7 @@ figcaption.caption {
   text-align: center;
   color: var(--ink-soft);
 }
+.reviews__more { margin: 1.5rem 0 0; text-align: center; }
 
 @media (min-width: 60em) {
   .reviews__title { margin-bottom: var(--space-l); }
@@ -1440,7 +1542,7 @@ figcaption.caption {
   .reviews__note { margin-top: var(--space-l); }
 }
 
-/* Instagram (accueil, section 7) : grille de photos pleine largeur + encart centré */
+/* Instagram (accueil, section 8) : grille de photos pleine largeur + encart centré */
 .insta { position: relative; }
 .insta__grid {
   display: grid;
@@ -1482,56 +1584,6 @@ figcaption.caption {
 /* --------------------------------------------------------------------------
    8. Mes créations
    -------------------------------------------------------------------------- */
-.filters-bar {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 10;
-  padding-block: .9rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-}
-html:not(.js) .filters-bar { display: none; }
-.filters-bar__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
-.filters {
-  display: flex;
-  gap: .5rem;
-  margin-inline: calc(var(--gutter) * -1);
-  padding: .15rem var(--gutter);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.filters::-webkit-scrollbar { display: none; }
-@media (min-width: 48em) {
-  .filters { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
-}
-.chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 44px;
-  padding: .55rem 1.05rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font-size: .88rem;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
-}
-.chip:hover { border-color: var(--ink); }
-.chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--on-dark); }
-.chip__count { font-family: var(--font-body); font-size: .68rem; opacity: .75; }
-.filters__status {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: .7rem;
-  letter-spacing: .08em;
-  color: var(--ink-soft);
-}
-
 .creations-grid {
   display: grid;
   gap: var(--space-xl) var(--space-m);
@@ -1543,9 +1595,8 @@ html:not(.js) .filters-bar { display: none; }
 .creation {
   display: flex;
   flex-direction: column;
-  scroll-margin-top: calc(var(--header-h) + 6rem);
+  scroll-margin-top: calc(var(--header-h) + 2rem);
 }
-.creation.is-entering { animation: card-in .6s var(--ease-out) both; }
 .creation .media { margin-bottom: 1.15rem; }
 .creation:hover .media img { transform: scale(1.035); }
 .creation__meta {
@@ -1629,6 +1680,7 @@ html:not(.js) .filters-bar { display: none; }
 }
 .story__body { max-width: 40rem; font-size: clamp(1.03rem, 1rem + .2vw, 1.13rem); }
 .story__body p { margin-bottom: 1.4em; }
+.story__body .story__signature { margin: 0; font-family: var(--font-logo); font-size: 1.6rem; line-height: 1.2; color: var(--logo-pink); }
 .dropcap::first-letter {
   float: left;
   margin: .06em .12em 0 0;
@@ -1681,6 +1733,9 @@ html:not(.js) .filters-bar { display: none; }
 }
 .timeline__title { margin-bottom: .5rem; font-size: var(--step-2); font-weight: 400; }
 .timeline__item p { color: var(--ink-soft); font-size: .95rem; }
+/* Trois étapes (À propos) : une colonne sur petit écran, puis trois */
+@media (min-width: 40em) { .timeline--3 { grid-template-columns: 1fr; } }
+@media (min-width: 48em) { .timeline--3 { grid-template-columns: repeat(3, 1fr); } }
 
 .gallery { display: grid; gap: var(--space-m); }
 @media (min-width: 48em) {
@@ -1836,6 +1891,7 @@ select.input {
   font-size: .9rem;
 }
 .delays li:last-child { border-bottom: 0; }
+.delays small { display: block; font-size: .8rem; line-height: 1.5; }   /* précision sous un libellé */
 .delays strong { font-weight: 500; white-space: nowrap; }
 
 /* FAQ */
@@ -1986,6 +2042,9 @@ main > .cta-band:last-child::after { display: none; }
 .brand--footer .brand__logo { height: clamp(5rem, 4rem + 3vw, 6.5rem); }
 .site-footer__pitch { max-width: 22rem; margin-top: 1.25rem; color: var(--on-footer-soft); }
 
+/* Horaires (pied de page et page Contact) */
+.hours { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+
 .footer-title {
   margin-bottom: 1rem;
   font-family: var(--font-body);
@@ -2054,7 +2113,7 @@ main > .cta-band:last-child::after { display: none; }
 .cookie-banner__actions .btn { flex: 1 1 8rem; }
 
 /* --------------------------------------------------------------------------
-   Pages intérieures (Mes créations, À propos, Contact) : DA de l'accueil
+   Pages intérieures (Mes créations, Atelier, À propos, Contact) : DA de l'accueil
    Fond #faf8f5, titres Bagel Fat One centrés, cartes « papier » arrondies et
    ombrées qui grossissent au survol, photos aux angles arrondis, accents roses.
    -------------------------------------------------------------------------- */
@@ -2087,11 +2146,6 @@ main > .cta-band:last-child::after { display: none; }
 .theme-accueil .cta-band h2 { font-size: clamp(1.9rem, 1.35rem + 2.2vw, 3.1rem); }
 .theme-accueil:not(.page-home) .media { border-radius: var(--radius-l); }   /* pas sur l'accueil (bannière, grille Instagram, photos rondes) */
 
-/* Mes créations : filtres en pastilles, celle choisie en orange comme les boutons */
-.theme-accueil .filters-bar { border-bottom: 0; background: var(--bg); }
-.theme-accueil .chip { border-color: var(--line-strong); background: var(--paper); }
-.theme-accueil .chip:hover { border-color: var(--btn-color); }
-.theme-accueil .chip[aria-pressed="true"] { border-color: var(--btn-color); background: var(--btn-color); color: var(--btn-text); }
 .theme-accueil .badge { background: var(--rose); color: var(--rose-ink); }
 
 /* Mes créations : chaque création dans une carte « papier » */
@@ -2185,7 +2239,7 @@ main > .cta-band:last-child::after { display: none; }
   margin-bottom: 1rem;
   padding: .3rem .75rem;
   border-radius: 999px;
-  background: var(--rose);
+  background: var(--praline);
   color: var(--rose-ink);
   font-weight: 500;
 }
@@ -2201,14 +2255,14 @@ main > .cta-band:last-child::after { display: none; }
   background: var(--paper);
   box-shadow: var(--card-shadow);
 }
-.theme-accueil .form { background: var(--creme-chaud); }   /* crème plus chaleureux pour le formulaire */
+.theme-accueil .form { background: var(--lin); }   /* textes secondaires ≈ 4,8:1 sur ce fond */
 .theme-accueil .contact-card__title { font-size: clamp(1.35rem, 1.2rem + .5vw, 1.6rem); }
-/* Cartes « Le laboratoire » et « Les délais » sur fond rose : textes foncés pour rester lisibles */
-.theme-accueil .contact-card--rose { background: var(--rose); }
-.theme-accueil .contact-card--rose .contact-card__title em,
-.theme-accueil .contact-card--rose dt { color: var(--rose-ink); }   /* ≈ 4,5:1 sur le rose */
-.theme-accueil .contact-card--rose a { color: var(--ink); }
-.theme-accueil .contact-card--rose .delays li { border-bottom-color: rgba(43, 33, 28, .28); }
+/* Cartes « L'atelier » et « Les délais » sur fond praline (marron clair) : textes foncés */
+.theme-accueil .contact-card--praline { background: var(--praline); }
+.theme-accueil .contact-card--praline .contact-card__title em,
+.theme-accueil .contact-card--praline dt { color: var(--rose-ink); }   /* ≈ 6,8:1 sur le praline */
+.theme-accueil .contact-card--praline a { color: var(--ink); }
+.theme-accueil .contact-card--praline .delays li { border-bottom-color: rgba(43, 33, 28, .28); }
 .theme-accueil .input { border-color: var(--line-strong); border-radius: 12px; background: #fff; }
 .theme-accueil .input:focus-visible { outline-color: var(--rose-ink); border-color: var(--rose-ink); }
 .theme-accueil .check input { accent-color: var(--rose-ink); }
@@ -2230,12 +2284,13 @@ main > .cta-band:last-child::after { display: none; }
 
 /* Contact : quatre fleurs du logo en décor (assets/images/deco/fleur.svg), qui tournent doucement.
    1. au bout du titre de la page  2. à côté de « Votre demande »
-   3. au coin de la carte « Le laboratoire »  4. devant « Avant de commander. » */
+   3. au coin de la carte « L'atelier »  4. devant « Avant de commander. » */
 @keyframes fleur-tourne { to { rotate: 360deg; } }
 /* En tournant, une fleur prend un peu plus de place en diagonale : on coupe ce qui dépasse
-   sur les côtés de la page (overflow: clip ne gêne pas la barre de filtres collante). */
+   sur les côtés de la page (overflow: clip). */
 .page-contact main,
 .page-creations main,
+.page-home main,
 .page-apropos main { overflow-x: clip; }
 .page-contact .page-hero h1,
 .page-contact #form-title,
@@ -2262,14 +2317,14 @@ main > .cta-band:last-child::after { display: none; }
 .page-contact .contact-aside .contact-card:first-child::after { --fleur: 66px; z-index: 1; top: -28px; right: -14px; }
 .page-contact .faq-section .section-title::before { --fleur: 1.4em; top: -.4em; left: -1.65em; animation-direction: reverse; }
 
-/* Mes créations : quatre fleurs du logo en décor, qui tournent doucement.
-   1. au bout du titre de la page  2. au coin de la grille des créations
+/* Mes créations : fleurs du logo en décor, qui tournent doucement.
+   1. au bout du titre de la page  2. au coin droit des grilles à fond crème
    3. au coin de la liste « sur mesure »  4. au coin de la note sur les allergènes */
 .page-creations .page-hero h1 { display: inline-block; }
 .page-creations .page-hero h1,
 .page-creations .bespoke__list,
 .page-creations .note { position: relative; isolation: isolate; }
-.page-creations .creations-grid { position: relative; }
+.page-creations .creations-grid { position: relative; padding-top: 0; }
 .page-creations .page-hero h1::after,
 .page-creations .bespoke__list::after,
 .page-creations .creations-grid::before,
@@ -2284,17 +2339,39 @@ main > .cta-band:last-child::after { display: none; }
   animation: fleur-tourne 26s linear infinite;
 }
 .page-creations .page-hero h1::after { --fleur: clamp(46px, 2.4rem + 2.4vw, 80px); top: -.6em; right: -.55em; }
-.page-creations .creations-grid::before { --fleur: 70px; z-index: 3; top: calc(var(--space-l) - 30px); right: -16px; animation-direction: reverse; }
+.page-creations .creations-grid::before { --fleur: 70px; z-index: 3; top: -30px; right: -16px; animation-direction: reverse; }
+/* Cinq parties, un fond sur deux : trompe-l'œil, layer cakes et autres créations sur fond crème ; individuels et number cakes sur fond clair */
+.trompe-loeil,
+.layer-cakes,
+.autres-creations { background: var(--creme); }
+.page-creations .section-head { margin-inline: 0; text-align: left; }   /* titres alignés à gauche, au bord des photos */
+.page-creations :is(.individuels, .number-cakes) .creations-grid::before { display: none; }   /* fleur seulement sur les grilles à fond crème */
 .page-creations .bespoke__list::after { --fleur: 54px; z-index: 1; top: -18px; right: -44px; }
 @media (max-width: 47.99em) {   /* petit écran : pas de place à côté de la liste, cette fleur est masquée */
   .page-creations .bespoke__list::after { display: none; }
 }
+
 .page-creations .note::after { --fleur: 60px; z-index: 1; top: -26px; right: -12px; animation-direction: reverse; }
+
+/* Menu des catégories, sous le texte d'introduction */
+.categories { margin-top: var(--space-m); }
+.categories__list { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.categories__link {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem 1.15rem;
+  border: 1.5px solid var(--logo-pink); border-radius: 999px;
+  background: var(--paper); color: var(--logo-pink);
+  font-size: .92rem; font-weight: 500; line-height: 1.2; text-decoration: none;
+  transition: background-color .25s ease, color .25s ease;
+}
+.categories__link:hover, .categories__link:focus-visible { background: var(--logo-pink); color: #fff; }
+/* À l'arrivée, le haut de la partie se place juste sous l'en-tête */
+.page-creations :is(.trompe-loeil, .individuels, .layer-cakes, .number-cakes, .autres-creations) { scroll-margin-top: -1.5rem; }
 
 /* À propos : quatre fleurs du logo en décor, qui tournent doucement.
    1. au coin du portrait de Laurie  2. au coin de la photo du diplôme
-   3. devant « Quatre étapes, un même fil. »  4. au coin de la photo « Les ingrédients » */
+   3. devant « Trois étapes, une même passion. »  4. au coin de la photo « Les ingrédients » */
 .page-apropos #timeline-title { display: inline-block; }
+.page-apropos #timeline-title em { display: block; }   /* « une même passion. » sur sa propre ligne, la fleur reste près du titre */
 .page-apropos .page-hero__visual,
 .page-apropos .gallery__item { position: relative; }
 @media (max-width: 59.99em) {   /* au-delà, la colonne est déjà « sticky », ce qui suffit à placer la fleur */
@@ -2325,6 +2402,67 @@ main > .cta-band:last-child::after { display: none; }
   .page-apropos #timeline-title::before { top: -1.6em; left: 50%; translate: -50% 0; }
 }
 .page-apropos .gallery__item:last-child::after { --fleur: 62px; top: -26px; right: -14px; animation-direction: reverse; }
+
+/* Atelier : programme des ateliers (cartes à photo carrée, date et tarif bien visibles),
+   informations pratiques et trois fleurs du logo en décor.
+   1. au bout du titre de la page  2. au coin du programme  3. devant « Comment ça se passe ? » */
+.page-atelier main { overflow-x: clip; }
+.page-atelier #programme,
+.page-atelier #atelier-prive { scroll-margin-top: var(--header-h); }
+.page-atelier .section-head { margin-bottom: var(--space-l); }
+.theme-accueil .atelier-card .creation__meta { color: var(--rose-ink); font-weight: 500; }
+.atelier-card__facts {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  margin-bottom: 1.25rem;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--line-strong);
+}
+.atelier-card__facts > div:last-child { text-align: right; }
+.atelier-card__facts dt,
+.atelier-infos dt { font-size: .8rem; color: var(--ink-soft); }
+.atelier-card__facts dd { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.page-atelier .atelier-card .link-arrow { align-self: stretch; justify-content: center; margin-top: 0; }
+
+.atelier-infos {
+  display: grid;
+  gap: 1.1rem var(--space-m);
+  margin: var(--space-l) 0 0;
+  padding: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  border-radius: 20px;
+  background: var(--lin);
+}
+@media (min-width: 40em) { .atelier-infos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .atelier-infos { grid-template-columns: 1.3fr 1.3fr 1fr 1fr; } }
+.section-head ~ .atelier-infos { margin-top: 0; }   /* sans cartes d'ateliers au-dessus */
+.creations-grid ~ .atelier-infos { margin-top: var(--space-l); }
+.atelier-infos dd { margin: .15rem 0 0; font-weight: 500; line-height: 1.5; }
+.atelier-note { margin: var(--space-s) auto 0; max-width: none; text-align: center; font-size: .92rem; color: var(--ink-soft); }
+
+.page-atelier .page-hero h1,
+.page-atelier #deroule-title { position: relative; display: inline-block; isolation: isolate; }
+.page-atelier .creations-grid { position: relative; padding-top: 0; }
+.page-atelier .page-hero h1::after,
+.page-atelier .creations-grid::before,
+.page-atelier #deroule-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: var(--fleur, 56px);
+  aspect-ratio: 1;
+  background: url("../images/deco/fleur.svg") center / contain no-repeat;
+  pointer-events: none;
+  animation: fleur-tourne 26s linear infinite;
+}
+.page-atelier .page-hero h1::after { --fleur: clamp(46px, 2.4rem + 2.4vw, 80px); top: -.6em; right: -.55em; }
+.page-atelier .creations-grid::before { --fleur: 70px; z-index: 3; top: -30px; left: -16px; animation-direction: reverse; }
+.page-atelier #deroule-title::before { --fleur: 1.4em; top: -.4em; left: -1.65em; }
+@media (max-width: 47.99em) {   /* petit écran : pas de place à côté du titre, la fleur se pose au-dessus */
+  .page-atelier #deroule-title::before { top: -1.6em; left: 50%; translate: -50% 0; }
+}
 
 /* --------------------------------------------------------------------------
    14. Animations & préférences de mouvement

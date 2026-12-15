@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier — Cours de pâtisserie à Betchat (09) | Ju&amp;Jum's</title>
+  <meta name="description" content="Le programme des ateliers de pâtisserie à Betchat, en Ariège : adultes, parent-enfant et groupes. Apprenez les bons gestes avec Ju&amp;Jum's et repartez avec votre création.">
+  <link rel="canonical" href="https://www.votre-domaine.fr/atelier.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Ju&amp;Jum's">
+  <meta property="og:title" content="Atelier | Ju&amp;Jum's">
+  <meta property="og:description" content="Le programme des ateliers de pâtisserie à Betchat, en Ariège : adultes, parent-enfant et groupes.">
+  <meta property="og:url" content="https://www.votre-domaine.fr/atelier.html">
+  <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[ALT À COMPLÉTER] Une création de Ju&amp;Jum's">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#faf8f5">
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body class="theme-accueil page-atelier">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" data-brand>
+        <!-- LOGO couleur : assets/images/logo/logo.png (si le fichier manque, le nom s'affiche en texte). -->
+        <img class="brand__logo" src="assets/images/logo/logo.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+        <span class="brand__wordmark">Ju&amp;Jum's</span>
+        <span class="brand__tagline">Pâtisserie artisanale</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle__label">Menu</span>
+        <span class="nav-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
+        <ul class="site-nav__list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="creations.html">Mes créations</a></li>
+          <li><a href="atelier.html" aria-current="page">Atelier</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="site-nav__foot">
+          <a class="btn btn--small" href="contact.html">Demander un devis</a>
+          <p class="site-nav__info">Sur commande · Retrait à Betchat (09) · Livraison gratuite jusqu'à 40&nbsp;km</p>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- PAGE ATELIER : le programme des ateliers de pâtisserie avec Laurie.
+         TEXTES : les étapes ci-dessous sont des PROPOSITIONS, à adapter à ce que vous proposez vraiment.
+         Le programme 2027 (dates, thèmes, prix) est à venir : voir le modèle d'atelier plus bas. -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero__inner">
+        <h1 id="page-title">Venez pâtisser <em>à l'atelier.</em></h1>
+        <p class="lead page-hero__lead">Entre adultes ou en duo parent-enfant, je vous ouvre les portes de mon atelier de Betchat. Choisissez une recette, apprenez les bons gestes et repartez avec votre création.</p>
+      </div>
+    </section>
+
+    <!-- ============ LE PROGRAMME ============
+         Un atelier = un bloc <article class="creation atelier-card">. Pour en ajouter un, copiez le modèle
+         et changez la photo, le public, la recette, la date, le tarif et le lien « Réserver »
+         (la fin du lien pré-remplit le formulaire). Retirez le bloc quand l'atelier est passé. -->
+    <section class="section section--tight" id="programme" aria-labelledby="programme-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="programme-title">Les prochains <em>ateliers.</em></h2>
+          <!-- À retirer quand les dates, les thèmes et les tarifs 2027 seront en place -->
+          <p class="lead">Les dates, les thèmes et les tarifs 2027 arrivent bientôt. Une envie en particulier&nbsp;? <a href="contact.html?type=question">Dites-le-moi</a>.</p>
+        </div>
+        <!-- MODÈLE D'ATELIER : invisible sur la page tant qu'il est dans la balise <template>.
+             Quand le programme 2027 est prêt : 1) supprimez les lignes <template …> et </template>,
+             2) copiez le bloc <article> pour chaque atelier, 3) remplacez les textes entre crochets
+             (la fin du lien « Réserver » pré-remplit le formulaire), 4) retirez la phrase
+             « Les dates, les thèmes et les tarifs 2027 arrivent bientôt » juste au-dessus. -->
+        <template id="modele-atelier">
+        <div class="creations-grid">
+
+          <article class="creation atelier-card reveal" style="--d:0">
+            <figure class="media media--square" data-tone="caramel">
+              <img src="assets/images/instagram/insta-5.jpg" alt="[DESCRIPTION DE LA PHOTO]" width="800" height="800" loading="lazy">
+            </figure>
+            <p class="creation__meta"><span>[ATELIER ADULTES ou PARENT-ENFANT]</span></p>
+            <h3 class="creation__title">[THÈME]</h3>
+            <p class="creation__desc">[CE QU'ON Y APPREND, EN UNE PHRASE]</p>
+            <dl class="atelier-card__facts">
+              <div><dt>Date</dt><dd>[DATE]</dd></div>
+              <div><dt>Tarif</dt><dd>[PRIX]&nbsp;€</dd></div>
+            </dl>
+            <a class="link-arrow" href="contact.html?type=atelier&amp;creation=Atelier">Réserver<span class="visually-hidden"> l'atelier « [THÈME] »</span></a>
+          </article>
+
+        </div>
+        </template>
+
+        <!-- Informations communes à tous les ateliers -->
+        <dl class="atelier-infos reveal">
+          <div><dt>Lieu</dt><dd>175 rue du Pujoou, 09160 Betchat</dd></div>
+          <div><dt>Dates et horaires</dt><dd>Programme 2027 à venir</dd></div>
+          <div><dt>Groupe</dt><dd>6 personnes maximum</dd></div>
+          <div><dt>Niveau</dt><dd>Débutants bienvenus</dd></div>
+        </dl>
+        <p class="atelier-note">Un acompte de 30&nbsp;% réserve votre place. Il est remboursé si vous annulez jusqu'à 7 jours avant. <a href="cgv.html#art11">Voir les conditions</a></p>
+      </div>
+    </section>
+
+    <!-- ============ LE DÉROULÉ ============ -->
+    <section class="section section--tight" aria-labelledby="deroule-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="deroule-title">Comment <em>ça se passe&nbsp;?</em></h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline__item"><div class="reveal" style="--d:0">
+            <span class="timeline__year">Étape 1</span>
+            <h3 class="timeline__title">Vous réservez</h3>
+            <p>Choisissez un atelier au programme et dites-moi combien vous êtes. Je vous réponds sous 48&nbsp;h ouvrées, puis votre acompte confirme la place.</p>
+          </div></li>
+          <li class="timeline__item"><div class="reveal" style="--d:1">
+            <span class="timeline__year">Étape 2</span>
+            <h3 class="timeline__title">On s'installe</h3>
+            <p>Ingrédients pesés, matériel sorti&nbsp;: tout vous attend sur le plan de travail à votre arrivée.</p>
+          </div></li>
+          <li class="timeline__item"><div class="reveal" style="--d:2">
+            <span class="timeline__year">Étape 3</span>
+            <h3 class="timeline__title">On pâtisse</h3>
+            <p>Je montre chaque geste, vous le refaites à votre rythme. Et on prend le temps de poser des questions.</p>
+          </div></li>
+          <li class="timeline__item"><div class="reveal" style="--d:3">
+            <span class="timeline__year">Étape 4</span>
+            <h3 class="timeline__title">Vous emportez</h3>
+            <p>Votre création dans sa boîte, et la recette pour la refaire à la maison.</p>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ATELIER PRIVÉ (appel final) ============ -->
+    <section class="cta-band" id="atelier-prive" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <div>
+          <h2 id="cta-title">Un atelier <em>rien que pour vous&nbsp;?</em></h2>
+        </div>
+        <div>
+          <p>Un anniversaire, un moment entre amis, une sortie entre collègues… Contactez-moi pour tout événement particulier&nbsp;: on choisit le thème et la date ensemble, et je vous envoie un devis. Une question&nbsp;? Appelez-moi au <a href="tel:+33671606707">06&nbsp;71&nbsp;60&nbsp;67&nbsp;07</a>.</p>
+          <div class="cta-band__actions">
+            <a class="btn" href="contact.html?type=atelier&amp;creation=Atelier%20priv%C3%A9">Demander un devis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="brand brand--footer" href="index.html" data-brand>
+            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.png -->
+            <img class="brand__logo" src="assets/images/logo/logo-footer.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+            <span class="brand__wordmark">Ju&amp;Jum's</span>
+            <span class="brand__tagline">Pâtisserie artisanale</span>
+          </a>
+          <p class="site-footer__pitch">Entremets, tartes et gâteaux de fête faits main, sur commande, au rythme des saisons.</p>
+        </div>
+        <div>
+          <h2 class="footer-title">Contact</h2>
+          <address>
+            175 rue du Pujoou<br>
+            09160 Betchat<br>
+            <a href="tel:+33671606707">06 71 60 67 07</a><br>
+            <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a>
+          </address>
+        </div>
+        <div>
+          <h2 class="footer-title">Horaires</h2>
+          <ul class="hours">
+            <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+            <li>Mercredi et samedi<br>de 9h à 12h30</li>
+            <li>Retraits sur rendez-vous</li>
+            <li>Livraison gratuite dans un rayon de 40&nbsp;km autour de Betchat</li>
+          </ul>
+          <!-- Réseaux sociaux : icônes Instagram et Facebook -->
+          <ul class="social">
+            <li><a class="social__link" href="https://www.instagram.com/juandjums.patisserie/" target="_blank" rel="noopener" aria-label="Instagram de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/" target="_blank" rel="noopener" aria-label="Facebook de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© Ju&amp;Jum's</p>
+        <ul class="legal-links">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="cgv.html">CGV</a></li>
+          <li hidden data-cookie-manage><button type="button" class="link-button">Gérer les cookies</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

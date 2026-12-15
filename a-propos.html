@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>À propos — L'histoire de l'atelier | Ju&amp;Jum's</title>
-  <meta name="description" content="Derrière Ju&amp;Jum's, un parcours d'artisan pâtissier, l'amour des produits de saison et une conviction : un gâteau se prépare pour quelqu'un, jamais à l'avance.">
+  <meta name="description" content="Laurie, pâtissière et créatrice de Ju&amp;Jum's à Betchat : une passion née en 2014 autour d'un gâteau d'anniversaire, et une participation au Meilleur Pâtissier en 2018.">
   <link rel="canonical" href="https://www.votre-domaine.fr/a-propos.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
   <meta property="og:title" content="À propos | Ju&amp;Jum's">
-  <meta property="og:description" content="Un parcours d'artisan pâtissier, l'amour des produits de saison et des gâteaux préparés pour quelqu'un, jamais à l'avance.">
+  <meta property="og:description" content="Une passion née en 2014 autour d'un gâteau d'anniversaire, et qui ne m'a plus jamais quittée. L'histoire de Laurie, créatrice de Ju&amp;Jum's.">
   <meta property="og:url" content="https://www.votre-domaine.fr/a-propos.html">
   <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,9 +24,8 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Bagel+Fat+One&display=swap">
+  <link rel="preload" href="assets/fonts/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
@@ -52,12 +51,13 @@
         <ul class="site-nav__list">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="creations.html">Mes créations</a></li>
+          <li><a href="atelier.html">Atelier</a></li>
           <li><a href="a-propos.html" aria-current="page">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="site-nav__foot">
           <a class="btn btn--small" href="contact.html">Demander un devis</a>
-          <p class="site-nav__info">Sur commande uniquement · Retrait à Betchat (09)</p>
+          <p class="site-nav__info">Sur commande · Retrait à Betchat (09) · Livraison gratuite jusqu'à 40&nbsp;km</p>
         </div>
       </nav>
     </div>
@@ -65,12 +65,12 @@
 
   <main id="contenu">
 
-    <!-- TEXTES : proposition de récit à adapter à votre véritable parcours. -->
+    <!-- TEXTES : l'en-tête et l'histoire reprennent le texte de présentation écrit par Laurie. -->
     <section class="page-hero page-hero--split" aria-labelledby="page-title">
       <div class="container page-hero__inner">
         <div>
-          <h1 id="page-title">Une histoire de farine, <em>de patience et de transmission.</em></h1>
-          <p class="lead page-hero__lead">Je m'appelle Laurie. Je fais des gâteaux depuis toujours&nbsp;: d'abord pour ma famille, puis dans des maisons exigeantes, aujourd'hui pour vous, dans mon atelier de Betchat, en Ariège.</p>
+          <h1 id="page-title">Une passion née autour <em>d'un gâteau d'anniversaire</em></h1>
+          <p class="lead page-hero__lead">… et qui ne m'a plus jamais quittée&nbsp;! Je suis Laurie, pâtissière passionnée et créatrice de Ju&amp;Jum's.</p>
         </div>
         <div class="page-hero__visual">
           <!-- IMAGE : assets/images/a-propos/portrait.jpg — portrait 4:5, 1000 × 1250 px
@@ -86,7 +86,7 @@
     <section class="section" aria-labelledby="story-title">
       <div class="container story">
         <div class="story__aside">
-          <h2 id="story-title">Tout a commencé <em>dans une petite cuisine.</em></h2>
+          <h2 id="story-title">Tout a commencé <em>en 2014.</em></h2>
           <!-- IMAGE : assets/images/a-propos/diplome-cap.jpg — 4:5, 664 × 830 px
                Photo du compte @juandjums.patisserie (publication du 10 novembre 2026), recadrée
                pour ne pas montrer le nom complet ni la date de naissance inscrits sur le diplôme. -->
@@ -95,13 +95,16 @@
           </figure>
         </div>
         <div class="story__body">
-          <p class="dropcap">Tout a commencé un dimanche après-midi, avec une tarte aux pommes un peu ratée et une grand-mère très patiente. Elle m'a appris à sentir quand une pâte est prête, à attendre que le caramel prenne sa couleur, à ne jamais tasser la farine. J'avais huit ans, et je venais de comprendre qu'un gâteau, ça se travaille.</p>
-          <p>Des années plus tard, j'ai fait de cette évidence un métier. CAP Pâtissier en poche, j'ai passé plusieurs années en boutique et en laboratoire, auprès de chefs exigeants. J'y ai appris la rigueur des pesées au gramme près, les pâtes qui reposent une nuit entière, les montages au millimètre, et le plaisir très simple de voir quelqu'un sourire à la première bouchée.</p>
+          <p class="dropcap">Mon histoire avec la pâtisserie a commencé en 2014, à l'occasion des 2&nbsp;ans de mes jumelles. Je voulais leur préparer un joli gâteau pour leur anniversaire. Ce qui devait être une simple réalisation pour faire plaisir à mes filles est finalement devenu une véritable passion. Depuis ce jour, je n'ai jamais arrêté de pâtisser&nbsp;!</p>
+          <p>En 2018, j'ai eu la chance de participer à l'émission <cite>Le Meilleur Pâtissier</cite>, une expérience riche en émotions qui m'a permis de vivre ma passion autrement et de continuer à développer ma créativité.</p>
+          <p>Aujourd'hui, à travers Ju&amp;Jum's, je vous propose des créations artisanales réalisées avec passion, gourmandise et minutie.</p>
+          <p>Mon plaisir&nbsp;? M'adapter à vos envies et à vos événements&nbsp;! Gâteaux classiques, entremets, tartes, number cakes, cake design, créations personnalisées ou petites douceurs… Chaque demande est une nouvelle occasion de laisser parler ma créativité.</p>
+          <p>J'aime autant revisiter les grands classiques que relever de nouveaux défis pour imaginer des gâteaux qui vous ressemblent.</p>
           <blockquote class="pullquote">
-            <p>«&nbsp;Je ne fais pas des gâteaux pour remplir une vitrine. Je les fais pour une table, un soir, des gens.&nbsp;»</p>
+            <p>«&nbsp;Derrière chaque création, il y a une histoire, une envie et surtout beaucoup de passion.&nbsp;»</p>
           </blockquote>
-          <p>Ju&amp;Jum's est née de l'envie de faire les choses à ma façon&nbsp;: moins de pièces, plus de soin. Ici, pas de vitrine remplie d'avance ni de gâteaux qui attendent. Chaque création est préparée pour une personne, une date, une occasion, et je prends le temps d'en parler avec vous avant de commencer.</p>
-          <p>Mon plus grand plaisir&nbsp;? Recevoir, le lundi, la photo d'un plat vide et d'une famille réunie autour.</p>
+          <p>Merci de me faire confiance et de me permettre de faire partie de vos petits et grands moments de bonheur.</p>
+          <p class="story__signature">Laurie</p>
         </div>
       </div>
     </section>
@@ -110,29 +113,25 @@
     <section class="section section--tint" aria-labelledby="timeline-title">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" id="timeline-title">Quatre étapes, <em>un même fil.</em></h2>
+          <h2 class="section-title" id="timeline-title">Trois étapes, <em>une même passion.</em></h2>
         </div>
-        <!-- À COMPLÉTER : remplacez [ANNÉE] et ajustez les étapes à votre parcours réel -->
-        <ol class="timeline">
+        <!-- Étapes tirées du texte de Laurie. Pour en ajouter une quatrième (le CAP, par exemple),
+             dupliquez un <li> et retirez la classe timeline--3. -->
+        <ol class="timeline timeline--3">
           <li class="timeline__item"><div class="reveal" style="--d:0">
-            <span class="timeline__year">[ANNÉE]</span>
-            <h3 class="timeline__title">Premiers gâteaux</h3>
-            <p>Dans la cuisine familiale, entre recettes recopiées à la main et premières vraies réussites.</p>
+            <span class="timeline__year">2014</span>
+            <h3 class="timeline__title">Le premier gâteau</h3>
+            <p>Un gâteau d'anniversaire pour les 2&nbsp;ans de mes jumelles, et une passion qui commence.</p>
           </div></li>
           <li class="timeline__item"><div class="reveal" style="--d:1">
-            <span class="timeline__year">[ANNÉE]</span>
-            <h3 class="timeline__title">CAP Pâtissier</h3>
-            <p>Les bases classiques, la technique, la rigueur, et l'envie d'aller plus loin que la recette.</p>
+            <span class="timeline__year">2018</span>
+            <h3 class="timeline__title">Le Meilleur Pâtissier</h3>
+            <p>Une participation à l'émission, riche en émotions.</p>
           </div></li>
           <li class="timeline__item"><div class="reveal" style="--d:2">
-            <span class="timeline__year">[ANNÉE]</span>
-            <h3 class="timeline__title">En maison</h3>
-            <p>Plusieurs années en pâtisserie de boutique et en laboratoire traiteur, au rythme des fêtes et des mariages.</p>
-          </div></li>
-          <li class="timeline__item"><div class="reveal" style="--d:3">
-            <span class="timeline__year">[ANNÉE]</span>
-            <h3 class="timeline__title">L'atelier</h3>
-            <p>Ouverture de Ju&amp;Jum's à Betchat&nbsp;: un laboratoire, des commandes, et des clients qui reviennent.</p>
+            <span class="timeline__year">Aujourd'hui</span>
+            <h3 class="timeline__title">Ju&amp;Jum's</h3>
+            <p>Des créations artisanales, imaginées pour vos envies et vos événements.</p>
           </div></li>
         </ol>
       </div>
@@ -149,9 +148,9 @@
             <!-- IMAGE : assets/images/a-propos/atelier-laboratoire.jpg — 3:4, 900 × 1200 px
                  Photo provisoire : Vladyslav Tobolenko, via Unsplash (licence Unsplash), crédit dans les mentions légales. -->
             <div class="media media--tall" data-tone="caramel">
-              <img src="assets/images/a-propos/atelier-laboratoire.jpg" alt="Tartelettes au citron meringuées, la meringue dorée au chalumeau, sur des plaques en laboratoire" width="900" height="1200" loading="lazy">
+              <img src="assets/images/a-propos/atelier-laboratoire.jpg" alt="Tartelettes au citron meringuées, la meringue dorée au chalumeau, sur des plaques à l'atelier" width="900" height="1200" loading="lazy">
             </div>
-            <figcaption class="caption">Le laboratoire</figcaption>
+            <figcaption class="caption">L'atelier</figcaption>
           </figure>
           <figure class="gallery__item reveal" style="--d:1">
             <!-- IMAGE : assets/images/a-propos/atelier-geste.jpg — carré 1:1, 1100 × 1100 px
@@ -206,19 +205,24 @@
         <div>
           <h2 class="footer-title">Contact</h2>
           <address>
-            Betchat (09)<br>
-            <a href="tel:+33000000000"><span class="todo">[TÉLÉPHONE]</span></a><br>
+            175 rue du Pujoou<br>
+            09160 Betchat<br>
+            <a href="tel:+33671606707">06 71 60 67 07</a><br>
             <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a>
           </address>
         </div>
         <div>
-          <h2 class="footer-title">Retraits</h2>
-          <p>Sur rendez-vous<br>Du mercredi au samedi<br><span class="todo">[HORAIRES]</span></p>
+          <h2 class="footer-title">Horaires</h2>
+          <ul class="hours">
+            <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+            <li>Mercredi et samedi<br>de 9h à 12h30</li>
+            <li>Retraits sur rendez-vous</li>
+            <li>Livraison gratuite dans un rayon de 40&nbsp;km autour de Betchat</li>
+          </ul>
           <!-- Réseaux sociaux : icônes Instagram et Facebook -->
           <ul class="social">
             <li><a class="social__link" href="https://www.instagram.com/juandjums.patisserie/" target="_blank" rel="noopener" aria-label="Instagram de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
-            <!-- FACEBOOK : remplacez # par l'adresse de la page Facebook -->
-            <li><a class="social__link" href="#" aria-label="Facebook de Ju&amp;Jum's"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/" target="_blank" rel="noopener" aria-label="Facebook de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
           </ul>
         </div>
       </div>

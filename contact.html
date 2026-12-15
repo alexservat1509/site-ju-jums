@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact &amp; commandes | Ju&amp;Jum's</title>
-  <meta name="description" content="Une commande, un gâteau sur mesure, une question ? Contactez Ju&amp;Jum's : réponse sous 48 h ouvrées avec une proposition et un devis.">
+  <meta name="description" content="Un gâteau à votre idée, un événement, une question ? Décrivez votre projet à Ju&amp;Jum's : réponse sous 48 h ouvrées avec une proposition et un devis.">
   <link rel="canonical" href="https://www.votre-domaine.fr/contact.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
   <meta property="og:title" content="Contact &amp; commandes | Ju&amp;Jum's">
-  <meta property="og:description" content="Une commande, un gâteau sur mesure, une question ? Réponse sous 48 h ouvrées avec une proposition et un devis.">
+  <meta property="og:description" content="Un gâteau à votre idée, un événement, une question ? Réponse sous 48 h ouvrées avec une proposition et un devis.">
   <meta property="og:url" content="https://www.votre-domaine.fr/contact.html">
   <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,9 +24,8 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Bagel+Fat+One&display=swap">
+  <link rel="preload" href="assets/fonts/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
@@ -52,12 +51,13 @@
         <ul class="site-nav__list">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="creations.html">Mes créations</a></li>
+          <li><a href="atelier.html">Atelier</a></li>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
         <div class="site-nav__foot">
           <a class="btn btn--small" href="contact.html">Demander un devis</a>
-          <p class="site-nav__info">Sur commande uniquement · Retrait à Betchat (09)</p>
+          <p class="site-nav__info">Sur commande · Retrait à Betchat (09) · Livraison gratuite jusqu'à 40&nbsp;km</p>
         </div>
       </nav>
     </div>
@@ -79,12 +79,16 @@
           <h2 class="section-title" id="form-title">Votre <em>demande</em></h2>
 
           <!--
-            FORMULAIRE — branchement à un service d'envoi :
-            renseignez l'URL fournie par votre service dans data-endpoint
-            (ex. Formspree : https://formspree.io/f/xxxxxxx). Tant qu'il est vide,
-            le formulaire fonctionne en mode démonstration. Voir README.
+            FORMULAIRE — relié à Web3Forms : les demandes arrivent dans la boîte mail liée à la clé d'accès.
+            La clé (champ caché access_key) est faite pour être visible dans la page : ce n'est pas un mot de passe.
+            Si data-endpoint est vidé, le formulaire repasse en mode démonstration (rien n'est envoyé). Voir README.
           -->
-          <form class="form" method="post" novalidate data-contact-form data-endpoint="">
+          <form class="form" method="post" novalidate data-contact-form data-endpoint="https://api.web3forms.com/submit">
+            <!-- Réglages Web3Forms : clé d'accès, objet de l'e-mail reçu et nom de l'expéditeur affiché -->
+            <input type="hidden" name="access_key" value="6547c5ad-184c-4a59-aaf7-eecded6ebd37">
+            <input type="hidden" name="subject" value="Nouvelle demande depuis le site Ju&amp;Jum's">
+            <input type="hidden" name="from_name" value="Site Ju&amp;Jum's">
+
             <p class="form__intro">Les champs marqués d'un astérisque (<span class="req" aria-hidden="true">*</span>) sont obligatoires.</p>
 
             <div class="form-alert" role="group" aria-label="Erreurs dans le formulaire" tabindex="-1" hidden data-form-alert></div>
@@ -113,9 +117,9 @@
                 <label for="type">Type de demande <span class="req" aria-hidden="true">*</span></label>
                 <select class="input" id="type" name="type" required aria-required="true" aria-describedby="type-error">
                   <option value="">Choisir…</option>
-                  <option value="commande">Commander une création du catalogue</option>
-                  <option value="sur-mesure">Gâteau sur mesure</option>
-                  <option value="evenement">Événement (mariage, baptême, entreprise…)</option>
+                  <option value="commande">Devis pour un gâteau</option>
+                  <option value="evenement">Devis pour un événement</option>
+                  <option value="atelier">Réserver un atelier</option>
                   <option value="question">Question ou autre demande</option>
                 </select>
                 <p class="field__error" id="type-error"></p>
@@ -124,15 +128,15 @@
 
             <div class="field">
               <label for="creation">Création souhaitée</label>
-              <input class="input" type="text" id="creation" name="creation" maxlength="80" aria-describedby="creation-hint" placeholder="Ex. : Grand Cru, layer cake, pièce montée…">
-              <p class="field__hint" id="creation-hint">Facultatif. Laissez vide si vous souhaitez une création sur mesure.</p>
+              <input class="input" type="text" id="creation" name="creation" maxlength="80" aria-describedby="creation-hint" placeholder="Ex. : entremets, layer cake, bûche de Noël…">
+              <p class="field__hint" id="creation-hint">Facultatif. Un gâteau vu sur le site ou votre propre idée&nbsp;: il n'y a pas de liste fixe.</p>
             </div>
 
             <div class="form__row form__row--2">
               <div class="field">
                 <label for="date">Date souhaitée</label>
-                <input class="input" type="date" id="date" name="date" data-min-days="3" aria-describedby="date-hint date-error">
-                <p class="field__hint" id="date-hint">Au moins 3 jours à l'avance, 7 jours conseillés.</p>
+                <input class="input" type="date" id="date" name="date" data-min-days="7" aria-describedby="date-hint date-error">
+                <p class="field__hint" id="date-hint">1 à 2 semaines à l'avance, 3 à 4 semaines pour un grand événement.</p>
                 <p class="field__error" id="date-error"></p>
               </div>
               <div class="field">
@@ -146,14 +150,14 @@
             <div class="field">
               <label for="message">Votre projet <span class="req" aria-hidden="true">*</span></label>
               <textarea class="input" id="message" name="message" rows="6" required aria-required="true" aria-describedby="message-hint message-error"></textarea>
-              <p class="field__hint" id="message-hint">Occasion, parfums, thème, couleurs, budget… Plus vous m'en dites, plus ma proposition sera juste.</p>
+              <p class="field__hint" id="message-hint">Occasion, parfums, thème, couleurs, budget, commune en cas de livraison… Plus vous m'en dites, plus ma proposition sera juste.</p>
               <p class="field__error" id="message-error"></p>
             </div>
 
             <div class="field">
-              <label for="allergies">Allergies ou régime particulier</label>
+              <label for="allergies">Allergies à signaler</label>
               <input class="input" type="text" id="allergies" name="allergies" maxlength="200" aria-describedby="allergies-hint">
-              <p class="field__hint" id="allergies-hint">Facultatif. Ces informations servent uniquement à adapter votre commande.</p>
+              <p class="field__hint" id="allergies-hint">Facultatif. Je ne propose pas de recettes adaptées&nbsp;: cette information me sert à vous indiquer les allergènes de votre commande.</p>
             </div>
 
             <!-- Pot de miel anti-spam : ne pas supprimer, ne pas afficher -->
@@ -178,40 +182,48 @@
         </div>
 
         <aside class="contact-aside" aria-label="Coordonnées et informations pratiques">
-          <div class="contact-card contact-card--rose">
-            <h2 class="contact-card__title">Le <em>laboratoire</em></h2>
+          <div class="contact-card contact-card--praline">
+            <h2 class="contact-card__title">L'<em>atelier</em></h2>
             <dl>
               <div>
                 <dt>Adresse de retrait</dt>
                 <dd>
                   <address>
-                    Betchat (09)
+                    175 rue du Pujoou<br>
+                    09160 Betchat
                   </address>
                 </dd>
               </div>
               <div>
+                <dt>Livraison</dt>
+                <dd>Gratuite dans un rayon de 40&nbsp;km autour de Betchat</dd>
+              </div>
+              <div>
                 <dt>Téléphone</dt>
-                <dd><a href="tel:+33000000000"><span class="todo">[TÉLÉPHONE]</span></a></dd>
+                <dd><a href="tel:+33671606707">06 71 60 67 07</a></dd>
               </div>
               <div>
                 <dt>E-mail</dt>
                 <dd><a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a></dd>
               </div>
               <div>
-                <dt>Retraits</dt>
-                <dd>Sur rendez-vous, du mercredi au samedi<br><span class="todo">[HORAIRES]</span></dd>
+                <dt>Horaires de disponibilité</dt>
+                <dd>
+                  <ul class="hours">
+                    <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+                    <li>Mercredi et samedi<br>de 9h à 12h30</li>
+                    <li>Retraits sur rendez-vous</li>
+                  </ul>
+                </dd>
               </div>
             </dl>
           </div>
 
-          <div class="contact-card contact-card--rose">
+          <div class="contact-card contact-card--praline">
             <h2 class="contact-card__title">Les <em>délais</em></h2>
             <ul class="delays">
-              <li><span>Tartes &amp; douceurs</span><strong>3 jours</strong></li>
-              <li><span>Entremets</span><strong>5 jours</strong></li>
-              <li><span>Gâteaux de fête</span><strong>7 jours</strong></li>
-              <li><span>Pièces montées</span><strong>3 semaines</strong></li>
-              <li><span>Mariages</span><strong>1 à 3 mois</strong></li>
+              <li><span>Grands événements<small>Mariage, baptême, anniversaire…</small></span><strong>3 à 4 semaines</strong></li>
+              <li><span>Desserts à la carte</span><strong>1 à 2 semaines</strong></li>
             </ul>
           </div>
         </aside>
@@ -228,27 +240,33 @@
 
         <div class="faq">
           <details class="faq__item">
+            <summary>Avez-vous une liste de gâteaux et de tarifs&nbsp;?</summary>
+            <div class="faq__answer">
+              <p>Non, je travaille à la demande&nbsp;: chaque gâteau est imaginé avec vous, et son tarif est établi sur devis. Décrivez votre projet dans le formulaire (occasion, nombre de parts, parfums, décor) et je vous réponds avec une proposition. Je m'adapte à toutes les demandes, dans la limite du possible.</p>
+            </div>
+          </details>
+          <details class="faq__item">
             <summary>Combien de temps à l'avance dois-je commander&nbsp;?</summary>
             <div class="faq__answer">
-              <p>Comptez idéalement 7 jours pour un entremets ou une tarte, 10 jours pour un gâteau de fête personnalisé et 1 à 3 mois pour un mariage. Pour une demande de dernière minute, appelez-moi&nbsp;: je ferai mon possible.</p>
+              <p>Comptez 1 à 2 semaines pour un dessert à la carte, et 3 à 4 semaines pour un grand événement comme un mariage, un baptême ou un anniversaire. Pour une demande de dernière minute, appelez-moi&nbsp;: je ferai mon possible.</p>
             </div>
           </details>
           <details class="faq__item">
             <summary>Proposez-vous la livraison&nbsp;?</summary>
             <div class="faq__answer">
-              <p>Les commandes se retirent au laboratoire, sur rendez-vous. Une livraison est possible dans un rayon de <span class="todo">[X] km</span> autour de Betchat, moyennant un supplément indiqué sur le devis. Pour les pièces montées et les mariages, la livraison et l'installation sont recommandées.</p>
+              <p>Oui, et la livraison est gratuite dans un rayon de 40&nbsp;km autour de Betchat (09160). Indiquez votre commune dans votre demande. Sinon, le retrait se fait à mon atelier, 175 rue du Pujoou, sur rendez-vous. Pour les mariages et les grands événements, la livraison est recommandée.</p>
             </div>
           </details>
           <details class="faq__item">
-            <summary>Pouvez-vous adapter une recette à une allergie&nbsp;?</summary>
+            <summary>Proposez-vous des gâteaux adaptés à un régime alimentaire&nbsp;?</summary>
             <div class="faq__answer">
-              <p>Signalez-le dès votre demande. Certaines adaptations sont possibles, mais mon laboratoire manipule des allergènes (gluten, œufs, lait, fruits à coque…)&nbsp;: je ne peux pas garantir l'absence totale de traces. La liste des allergènes de chaque création vous est communiquée avec le devis.</p>
+              <p>Non, je ne propose pas d'adaptations (sans gluten, sans lactose, végane…). Mon atelier utilise de nombreux <a href="creations.html#allergenes">allergènes</a> et des traces restent possibles dans toutes les créations. En cas d'allergie, signalez-la dès votre demande&nbsp;: la liste des allergènes de chaque création vous est communiquée avec le devis.</p>
             </div>
           </details>
           <details class="faq__item">
             <summary>Comment se passe le paiement&nbsp;?</summary>
             <div class="faq__answer">
-              <p>Un acompte de <span class="todo">[30]&nbsp;%</span> confirme la commande&nbsp;; le solde est réglé au retrait ou à la livraison. Les moyens de paiement acceptés sont détaillés dans les <a href="cgv.html">conditions générales de vente</a>.</p>
+              <p>Un acompte de 30&nbsp;% confirme la commande&nbsp;; le solde est réglé au retrait ou à la livraison. Les moyens de paiement acceptés sont indiqués sur le devis. Les conditions de modification et d'annulation figurent dans les <a href="cgv.html#art10">conditions générales de vente</a>.</p>
             </div>
           </details>
           <details class="faq__item">
@@ -278,19 +296,24 @@
         <div>
           <h2 class="footer-title">Contact</h2>
           <address>
-            Betchat (09)<br>
-            <a href="tel:+33000000000"><span class="todo">[TÉLÉPHONE]</span></a><br>
+            175 rue du Pujoou<br>
+            09160 Betchat<br>
+            <a href="tel:+33671606707">06 71 60 67 07</a><br>
             <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a>
           </address>
         </div>
         <div>
-          <h2 class="footer-title">Retraits</h2>
-          <p>Sur rendez-vous<br>Du mercredi au samedi<br><span class="todo">[HORAIRES]</span></p>
+          <h2 class="footer-title">Horaires</h2>
+          <ul class="hours">
+            <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+            <li>Mercredi et samedi<br>de 9h à 12h30</li>
+            <li>Retraits sur rendez-vous</li>
+            <li>Livraison gratuite dans un rayon de 40&nbsp;km autour de Betchat</li>
+          </ul>
           <!-- Réseaux sociaux : icônes Instagram et Facebook -->
           <ul class="social">
             <li><a class="social__link" href="https://www.instagram.com/juandjums.patisserie/" target="_blank" rel="noopener" aria-label="Instagram de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
-            <!-- FACEBOOK : remplacez # par l'adresse de la page Facebook -->
-            <li><a class="social__link" href="#" aria-label="Facebook de Ju&amp;Jum's"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/" target="_blank" rel="noopener" aria-label="Facebook de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
           </ul>
         </div>
       </div>

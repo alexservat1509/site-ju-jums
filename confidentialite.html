@@ -21,9 +21,8 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+  <link rel="preload" href="assets/fonts/lora-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
@@ -49,12 +48,13 @@
         <ul class="site-nav__list">
           <li><a href="index.html">Accueil</a></li>
           <li><a href="creations.html">Mes créations</a></li>
+          <li><a href="atelier.html">Atelier</a></li>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="site-nav__foot">
           <a class="btn btn--small" href="contact.html">Demander un devis</a>
-          <p class="site-nav__info">Sur commande uniquement · Retrait à Betchat (09)</p>
+          <p class="site-nav__info">Sur commande · Retrait à Betchat (09) · Livraison gratuite jusqu'à 40&nbsp;km</p>
         </div>
       </nav>
     </div>
@@ -66,7 +66,7 @@
       <div class="container page-hero__inner">
         <p class="eyebrow"><span class="eyebrow__num">Légal</span> Vos données</p>
         <h1 id="page-title">Politique de <em>confidentialité</em></h1>
-        <p class="page-hero__date">Dernière mise à jour : <span class="todo">[JJ/MM/AAAA]</span></p>
+        <p class="page-hero__date">Dernière mise à jour : 14/12/2026</p>
       </div>
     </section>
 
@@ -93,8 +93,9 @@
         <h2 id="responsable">1. Responsable du traitement</h2>
         <p>Le responsable du traitement de vos données est&nbsp;:</p>
         <dl>
-          <div><dt>Identité</dt><dd><span class="todo">[À COMPLÉTER : raison sociale ou nom de l'entrepreneur]</span>, exerçant sous le nom commercial Ju&amp;Jum's</dd></div>
-          <div><dt>Adresse</dt><dd><span class="todo">[À COMPLÉTER]</span></dd></div>
+          <div><dt>Identité</dt><dd>Laurie Salaneuve, exerçant sous le nom commercial Ju&amp;Jum's</dd></div>
+          <div><dt>SIREN</dt><dd>811 217 959</dd></div>
+          <div><dt>Adresse</dt><dd>175 rue du Pujoou, 09160 Betchat</dd></div>
           <div><dt>Contact « données personnelles »</dt><dd><a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a></dd></div>
         </dl>
 
@@ -103,9 +104,9 @@
         <ul>
           <li>vos nom et prénom, votre adresse e-mail et, si vous le souhaitez, votre numéro de téléphone&nbsp;;</li>
           <li>les informations relatives à votre demande&nbsp;: type de demande, création souhaitée, date, nombre de parts, message&nbsp;;</li>
-          <li>le cas échéant, les informations que vous choisissez de communiquer sur des allergies ou un régime alimentaire.</li>
+          <li>le cas échéant, les informations que vous choisissez de communiquer sur des allergies.</li>
         </ul>
-        <p>Les informations relatives à des allergies ou intolérances peuvent constituer des données de santé au sens de l'article 9 du RGPD. Elles sont facultatives, ne sont traitées qu'avec votre consentement explicite et uniquement pour préparer votre commande en toute sécurité.</p>
+        <p>Les informations relatives à des allergies ou intolérances peuvent constituer des données de santé au sens de l'article 9 du RGPD. Elles sont facultatives, ne sont traitées qu'avec votre consentement explicite et uniquement pour vous informer des allergènes présents dans votre commande.</p>
         <h3>Lorsque vous passez commande</h3>
         <p>Les données ci-dessus, complétées le cas échéant par vos informations de facturation et l'adresse de livraison.</p>
         <h3>Lors de votre navigation</h3>
@@ -120,7 +121,7 @@
             <tbody>
               <tr><td>Répondre à vos demandes et établir un devis</td><td>Mesures précontractuelles prises à votre demande (art. 6.1.b RGPD)</td></tr>
               <tr><td>Préparer, remettre et facturer votre commande</td><td>Exécution du contrat (art. 6.1.b RGPD)</td></tr>
-              <tr><td>Tenir compte de vos allergies ou contraintes alimentaires</td><td>Votre consentement explicite (art. 9.2.a RGPD)</td></tr>
+              <tr><td>Vous informer des allergènes, si vous signalez une allergie</td><td>Votre consentement explicite (art. 9.2.a RGPD)</td></tr>
               <tr><td>Respecter les obligations comptables et fiscales</td><td>Obligation légale (art. 6.1.c RGPD)</td></tr>
               <tr><td>Assurer la sécurité du site et prévenir les abus</td><td>Intérêt légitime (art. 6.1.f RGPD)</td></tr>
             </tbody>
@@ -131,6 +132,7 @@
         <h2 id="conservation">4. Durées de conservation</h2>
         <ul>
           <li><strong>Demandes de contact sans suite&nbsp;:</strong> 3 ans au maximum à compter de notre dernier échange.</li>
+          <li><strong>Messages envoyés par le formulaire&nbsp;:</strong> une copie est conservée par le service d'envoi pendant 3 ans au maximum.</li>
           <li><strong>Données clients&nbsp;:</strong> pendant la durée de la relation commerciale, puis 3 ans à compter de la dernière commande.</li>
           <li><strong>Informations sur les allergies&nbsp;:</strong> le temps de préparer la commande concernée, puis supprimées, sauf si vous me demandez de les conserver pour vos prochaines commandes.</li>
           <li><strong>Factures et pièces comptables&nbsp;:</strong> 10 ans, conformément à l'article L123-22 du Code de commerce.</li>
@@ -140,14 +142,15 @@
         <h2 id="destinataires">5. Destinataires</h2>
         <p>Vos données sont destinées exclusivement à Ju&amp;Jum's. Elles peuvent être traitées, pour mon compte et selon mes instructions, par des prestataires techniques (sous-traitants au sens du RGPD) tenus à une stricte confidentialité&nbsp;:</p>
         <ul>
-          <li>hébergement du site&nbsp;: <span class="todo">[À COMPLÉTER]</span>&nbsp;;</li>
-          <li>service d'envoi du formulaire de contact&nbsp;: <span class="todo">[À COMPLÉTER]</span>&nbsp;;</li>
-          <li>messagerie électronique&nbsp;: <span class="todo">[À COMPLÉTER]</span>&nbsp;;</li>
-          <li>logiciel de facturation ou de comptabilité&nbsp;: <span class="todo">[À COMPLÉTER]</span>.</li>
+          <li>hébergement du site&nbsp;: Weblx&nbsp;;</li>
+          <li>service d'envoi du formulaire de contact&nbsp;: <a href="https://web3forms.com/" rel="noopener">Web3Forms</a>, qui reçoit aussi votre adresse IP pour filtrer les messages indésirables&nbsp;;</li>
+          <li>messagerie électronique&nbsp;: Gmail (Google)&nbsp;;</li>
+          <li>le cas échéant, logiciel de facturation ou prestataire comptable.</li>
         </ul>
 
         <h2 id="transferts">6. Transferts hors de l'Union européenne</h2>
-        <p>Si l'un de ces prestataires traite des données en dehors de l'Union européenne, ce transfert est encadré par des garanties appropriées (décision d'adéquation de la Commission européenne ou clauses contractuelles types). <span class="todo">[À COMPLÉTER selon les prestataires retenus, ou à supprimer si tous sont situés dans l'UE]</span></p>
+        <p>Certains de ces prestataires peuvent traiter des données en dehors de l'Union européenne. Web3Forms est exploité depuis l'Inde et fait appel à des sous-traitants situés notamment aux États-Unis&nbsp;; Google peut également traiter des données aux États-Unis.</p>
+        <p>Ces transferts sont encadrés par des garanties appropriées (décision d'adéquation de la Commission européenne ou clauses contractuelles types). Pour Web3Forms, elles sont détaillées dans son <a href="https://web3forms.com/dpa" rel="noopener">accord de traitement des données</a> (en anglais).</p>
 
         <h2 id="securite">7. Sécurité</h2>
         <p>Je mets en œuvre des mesures techniques et organisationnelles adaptées pour protéger vos données contre la perte, l'accès non autorisé ou la divulgation&nbsp;: connexion chiffrée (HTTPS), accès restreint aux seules personnes habilitées, mots de passe robustes.</p>
@@ -167,9 +170,6 @@
         <h2 id="cookies">9. Cookies et traceurs</h2>
         <p>Ce site n'utilise aucun cookie de mesure d'audience, publicitaire ou de réseau social. Aucun consentement n'est donc requis à ce jour, et aucun bandeau n'est affiché.</p>
         <p>Si de tels outils venaient à être ajoutés, votre consentement serait recueilli au préalable, conformément à l'article 82 de la loi Informatique et Libertés, et vous pourriez le modifier à tout moment via le lien «&nbsp;Gérer les cookies&nbsp;» en bas de page.</p>
-        <div class="legal-box">
-          <p><strong>Polices de caractères.</strong> Les polices utilisées sur ce site sont chargées depuis le service Google Fonts (Google Ireland Limited). Lors de ce chargement, votre adresse IP est transmise aux serveurs de Google. <span class="todo">[À SUPPRIMER si les polices sont hébergées sur le site, ce qui est recommandé : voir README]</span></p>
-        </div>
 
         <h2 id="modifications">10. Modifications</h2>
         <p>La présente politique peut être mise à jour pour tenir compte de l'évolution du site ou de la réglementation. La date de dernière mise à jour figure en haut de cette page.</p>
@@ -193,19 +193,24 @@
         <div>
           <h2 class="footer-title">Contact</h2>
           <address>
-            Betchat (09)<br>
-            <a href="tel:+33000000000"><span class="todo">[TÉLÉPHONE]</span></a><br>
+            175 rue du Pujoou<br>
+            09160 Betchat<br>
+            <a href="tel:+33671606707">06 71 60 67 07</a><br>
             <a href="mailto:juandjums@gmail.com">juandjums@gmail.com</a>
           </address>
         </div>
         <div>
-          <h2 class="footer-title">Retraits</h2>
-          <p>Sur rendez-vous<br>Du mercredi au samedi<br><span class="todo">[HORAIRES]</span></p>
+          <h2 class="footer-title">Horaires</h2>
+          <ul class="hours">
+            <li>Lundi, mardi, jeudi et vendredi<br>de 9h à 17h30</li>
+            <li>Mercredi et samedi<br>de 9h à 12h30</li>
+            <li>Retraits sur rendez-vous</li>
+            <li>Livraison gratuite dans un rayon de 40&nbsp;km autour de Betchat</li>
+          </ul>
           <!-- Réseaux sociaux : icônes Instagram et Facebook -->
           <ul class="social">
             <li><a class="social__link" href="https://www.instagram.com/juandjums.patisserie/" target="_blank" rel="noopener" aria-label="Instagram de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
-            <!-- FACEBOOK : remplacez # par l'adresse de la page Facebook -->
-            <li><a class="social__link" href="#" aria-label="Facebook de Ju&amp;Jum's"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
+            <li><a class="social__link" href="https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/" target="_blank" rel="noopener" aria-label="Facebook de Ju&amp;Jum's (nouvel onglet)"><svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.9 21v-6.6h2.3l.35-2.7H12.9v-1.7c0-.8.22-1.3 1.35-1.3h1.4V6.3c-.25-.03-1.1-.1-2.05-.1-2.03 0-3.4 1.23-3.4 3.5v2h-2.3v2.7h2.3V21z" fill="currentColor"/></svg></a></li>
           </ul>
         </div>
       </div>

@@ -120,42 +120,37 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Vidéo pleine largeur (accueil) : emplacement si le fichier manque,
-        bouton lecture / pause, pause hors écran et si l'animation est réduite
+     4. Vidéo pleine largeur (accueil) : démarre dès l'arrivée sur la page et
+        tourne en continu, sans bouton de pause. Emplacement si le fichier manque.
      ------------------------------------------------------------------------ */
   $$('[data-video]').forEach((section) => {
     const video = $('video', section);
     if (!video) return;
-    const toggle = $('[data-video-toggle]', section);
-    const label = $('[data-video-label]', section);
     const source = $('source', video);
     const path = (source || video).getAttribute('src') || '';
-    let userPaused = false; // pause demandée par le visiteur
+    // Seule exception : les visiteurs qui ont réduit les animations sur leur appareil
+    // voient une image fixe de la vidéo.
+    const still = reduceMotion.matches;
 
-    const setPausedUi = (paused) => {
-      section.classList.toggle('is-paused', paused);
-      if (label) label.textContent = paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause';
-    };
     const play = () => {
+      if (still || !video.paused) return;
+      video.muted = true; // indispensable pour que les navigateurs autorisent le démarrage automatique
       const attempt = video.play();
-      if (attempt && attempt.catch) attempt.catch(() => setPausedUi(true));
+      if (attempt && attempt.catch) attempt.catch(() => {});
     };
     const markLoaded = () => {
       if (section.classList.contains('is-missing')) return;
       section.classList.add('is-loaded');
-      if (toggle) toggle.hidden = false;
-      if (reduceMotion.matches) { userPaused = true; video.pause(); }
-      setPausedUi(video.paused);
+      play();
     };
     const markMissing = () => {
       if (section.classList.contains('is-loaded')) return;
       section.classList.add('is-missing');
       section.setAttribute('data-missing', 'Vidéo à venir — ' + path);
-      if (toggle) toggle.hidden = true;
     };
 
-    // Animations réduites demandées par le visiteur : pas de lecture automatique
-    if (reduceMotion.matches) { video.removeAttribute('autoplay'); video.pause(); }
+    if (still) { video.removeAttribute('autoplay'); video.pause(); }
+    else play();
 
     if (video.readyState >= 2) markLoaded();
     else video.addEventListener('loadeddata', markLoaded, { once: true });
@@ -166,22 +161,12 @@
       if (video.readyState === 0 && video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) markMissing();
     }, 1500);
 
-    video.addEventListener('play', () => setPausedUi(false));
-    video.addEventListener('pause', () => setPausedUi(true));
-
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
-      });
-    }
-
-    // Économie de batterie : pause quand la vidéo sort de l'écran, reprise au retour
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting && !video.paused) video.pause();
-        else if (entry.isIntersecting && video.paused && !userPaused && section.classList.contains('is-loaded')) play();
-      }, { threshold: 0.1 }).observe(section);
-    }
+    // Le navigateur peut interrompre la vidéo (onglet en arrière-plan, retour en arrière…) : on la relance.
+    video.addEventListener('pause', () => { if (!document.hidden) window.setTimeout(play, 150); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+    window.addEventListener('pageshow', play);
+    // Démarrage automatique refusé (mode économie d'énergie d'un téléphone…) : départ au premier geste.
+    ['pointerdown', 'touchend', 'keydown', 'scroll'].forEach((type) => window.addEventListener(type, play, { passive: true }));
   });
 
   /* ------------------------------------------------------------------------
@@ -202,56 +187,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Filtres de la page « Mes créations »
-     ------------------------------------------------------------------------ */
-  const filterRoot = $('[data-filters]');
-  if (filterRoot) {
-    const cards = $$('[data-category]');
-    const buttons = $$('[data-filter]', filterRoot);
-    const status = $('[data-filter-status]');
-    const countFor = (filter) => (filter === 'all' ? cards.length : cards.filter((c) => c.dataset.category === filter).length);
-
-    buttons.forEach((button) => {
-      const counter = $('.chip__count', button);
-      if (counter) counter.textContent = countFor(button.dataset.filter);
-    });
-
-    const apply = (filter, { updateUrl = true, animate = true } = {}) => {
-      if (!buttons.some((b) => b.dataset.filter === filter)) filter = 'all';
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-      let shown = 0;
-      cards.forEach((card) => {
-        const visible = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !visible;
-        if (visible) {
-          shown += 1;
-          if (animate && !reduceMotion.matches) {
-            card.classList.remove('is-entering');
-            void card.offsetWidth; // relance l'animation
-            card.classList.add('is-entering');
-          }
-        }
-      });
-      if (status) status.textContent = `${shown} création${shown > 1 ? 's' : ''} affichée${shown > 1 ? 's' : ''}`;
-      if (updateUrl) {
-        try {
-          const url = new URL(window.location.href);
-          if (filter === 'all') url.searchParams.delete('categorie'); else url.searchParams.set('categorie', filter);
-          url.hash = '';
-          window.history.replaceState(null, '', url);
-        } catch (e) { /* ouverture en local (file://) : on ignore */ }
-      }
-    };
-
-    buttons.forEach((button) => button.addEventListener('click', () => apply(button.dataset.filter)));
-    cards.forEach((card) => card.addEventListener('animationend', () => card.classList.remove('is-entering')));
-
-    const initial = new URLSearchParams(window.location.search).get('categorie') || 'all';
-    apply(initial, { updateUrl: false, animate: false });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Formulaire de contact
+     6. Formulaire de contact
      Branchement : renseignez l'URL de votre service d'envoi dans l'attribut
      data-endpoint du formulaire (Formspree, Web3Forms, Getform, script PHP…).
      Tant qu'il est vide, le formulaire fonctionne en mode démonstration.
@@ -265,7 +201,7 @@
     const submitLabel = submit ? submit.textContent : '';
     let submittedOnce = false;
 
-    // Pré-remplissage depuis l'URL : contact.html?creation=Grand%20Cru ou ?type=sur-mesure
+    // Pré-remplissage depuis l'URL : contact.html?creation=Framboise%20et%20pistache ou ?type=atelier
     const params = new URLSearchParams(window.location.search);
     const wantedCreation = params.get('creation');
     const wantedType = params.get('type');
@@ -401,7 +337,9 @@
       try {
         if (endpoint) {
           const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          // Web3Forms répond en JSON : { success: true | false, … }
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.success === false) throw new Error(`HTTP ${response.status}`);
           showStatus('success', 'Merci, votre demande est bien partie !', 'Je vous réponds sous 48 h ouvrées avec une proposition. Pensez à vérifier vos courriers indésirables.');
         } else {
           await new Promise((resolve) => window.setTimeout(resolve, 600));
@@ -421,7 +359,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Bandeau cookies (inactif tant que CONFIG.cookieBanner vaut false)
+     7. Bandeau cookies (inactif tant que CONFIG.cookieBanner vaut false)
      Écoutez l'événement « cookies:accepted » pour charger vos outils :
        document.addEventListener('cookies:accepted', () => { ... });
      ------------------------------------------------------------------------ */
@@ -476,7 +414,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Avis clients (accueil) : carrousel à faire glisser sur mobile
+     8. Avis clients (accueil) : carrousel à faire glisser sur mobile
      Les repères suivent la carte affichée ; la zone n'est atteignable au
      clavier (flèches gauche/droite) que lorsqu'elle défile réellement.
      ------------------------------------------------------------------------ */
@@ -511,10 +449,31 @@
     reviewTrack.addEventListener('scroll', scheduleReviews, { passive: true });
     window.addEventListener('resize', scheduleReviews);
     updateReviews();
+
+    // Avis longs : texte coupé à 6 lignes, avec un bouton pour lire la suite sur place
+    $$('.review__quote p', reviewTrack).forEach((text, i) => {
+      text.id = text.id || `avis-texte-${i + 1}`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'review__toggle';
+      button.setAttribute('aria-controls', text.id);
+      let open = false;
+      const render = () => {
+        text.classList.toggle('is-clamped', !open);
+        button.textContent = open ? 'Réduire' : 'Lire la suite';
+        button.setAttribute('aria-expanded', String(open));
+        button.hidden = !open && text.scrollHeight <= text.clientHeight + 2;
+      };
+      button.addEventListener('click', () => { open = !open; render(); });
+      text.after(button);
+      render();
+      window.addEventListener('resize', render);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+    });
   }
 
   /* ------------------------------------------------------------------------
-     10. Comparateur « entier / à la coupe » (accueil, section 3)
+     9. Comparateur « entier / à la coupe » (accueil, section 3)
      Le curseur invisible pilote --pos. À la première apparition, la poignée
      fait un petit aller-retour pour montrer qu'on peut la faire glisser
      (sauf si l'animation est réduite ou si le visiteur l'a déjà touchée).
@@ -523,6 +482,7 @@
     const range = $('[data-compare-range]', box);
     if (!range) return;
     let touched = false;
+    const rest = Number(range.value);   // position de repos : 50 par défaut, réglable avec value="…"
     const setPos = (value) => box.style.setProperty('--pos', value + '%');
     range.addEventListener('input', () => { touched = true; setPos(range.value); });
     ['pointerdown', 'keydown'].forEach((type) => range.addEventListener(type, () => { touched = true; }));
@@ -539,7 +499,7 @@
           if (touched) return;
           const t = Math.min((now - start) / duration, 1);
           const eased = (1 - Math.cos(Math.PI * 2 * t)) / 2;   // 0 → 1 → 0, en douceur
-          setPos(50 - 18 * eased);
+          setPos(rest - 18 * eased);
           if (t < 1) requestAnimationFrame(step);
           else setPos(range.value);
         };
