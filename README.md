@@ -154,7 +154,10 @@ Le formulaire est validé côté navigateur, puis **envoyé par [Web3Forms](http
 - **E-mail reçu** : objet « Nouvelle demande depuis le site Ju&Jum's », expéditeur « Site Ju&Jum's » (champs cachés `subject` et `from_name`, modifiables). Le bouton « Répondre » de la messagerie répond directement au client, car Web3Forms utilise son adresse e-mail.
 - **Mode démonstration** : si l'attribut `data-endpoint` du formulaire est vidé, plus rien n'est envoyé et le message de confirmation le dit clairement.
 - **Test** : un message envoyé le 15 décembre 2026 depuis la version locale du site est bien arrivé, mais dans les spams. Refaites un test une fois le site en ligne, et après tout changement de clé.
-- **Si les demandes arrivent dans les spams (Gmail)** : ouvrez l'e-mail dans « Spam » et cliquez sur « Signaler comme non-spam ». Puis créez un filtre pour que cela ne se reproduise pas : notez l'adresse de l'expéditeur affichée dans l'e-mail, cliquez sur l'icône de réglage à droite de la barre de recherche, collez cette adresse dans « De », cliquez sur « Créer un filtre », cochez « Ne jamais envoyer dans le spam », puis validez avec « Créer un filtre ».
+- **Si les demandes arrivent dans les spams (Gmail)** : c'est courant avec Web3Forms, qui envoie depuis une adresse variable du type `notify+…@web3forms.com`. Méthode conseillée par Web3Forms :
+  1. Créez un filtre : icône de réglage à droite de la barre de recherche, écrivez seulement `web3forms.com` dans « De » (cela couvre toutes ses adresses), « Créer un filtre », cochez « Ne jamais envoyer dans le spam », puis « Créer un filtre ».
+  2. Le filtre ne sort pas les messages déjà dans « Spam » : ouvrez-les et cliquez sur « Signaler comme non-spam ».
+  3. Ajoutez `notify@web3forms.com` à vos contacts, et si une demande arrive dans l'onglet « Promotions » ou « Notifications », glissez-la dans « Principale ».
 
 Les données sont envoyées en `POST` (format `FormData`). Les champs s'appellent : `nom`, `email`, `telephone`, `type`, `creation`, `date`, `parts`, `message`, `allergies`, `consentement`.
 Un champ invisible anti-spam (`website`) bloque les robots simples ; il n'est jamais transmis.
@@ -173,7 +176,7 @@ Un bandeau conforme aux recommandations de la CNIL est toutefois prêt. Si vous 
 
 ## Polices
 
-Le site utilise trois polices : **Bagel Fat One**, proche du lettrage du logo, pour les titres de l'accueil, de Mes créations, d'À propos et de Contact (classe `theme-accueil` sur `<body>`, partie accentuée dans le rose du logo `#D4165A`) et pour le menu mobile de toutes les pages, **Lora** pour les titres des pages légales et **Poppins** pour les textes et accroches (variables `--font-display`, `--font-logo` et `--font-body` en tête de `style.css`). Elles sont **hébergées sur le site**, dans `assets/fonts/`, et déclarées avec `@font-face` en tête de `style.css` : aucune adresse IP de visiteur n'est transmise à Google. Leur licence (SIL OFL 1.1) est rappelée dans `assets/fonts/LICENCE.txt`.
+Le site utilise trois polices : **Bagel Fat One**, proche du lettrage du logo, pour les titres de toutes les pages, pages légales comprises (partie accentuée dans le rose du logo `#D4165A`), et pour le menu mobile, **Lora** pour quelques détails (prénoms des avis, par exemple) et **Poppins** pour les textes et accroches (variables `--font-display`, `--font-logo` et `--font-body` en tête de `style.css`). Elles sont **hébergées sur le site**, dans `assets/fonts/`, et déclarées avec `@font-face` en tête de `style.css` : aucune adresse IP de visiteur n'est transmise à Google. Leur licence (SIL OFL 1.1) est rappelée dans `assets/fonts/LICENCE.txt`.
 
 ## Informations à compléter
 

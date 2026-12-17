@@ -117,7 +117,7 @@
   /* Typographies */
   --font-display: "Lora", Georgia, "Times New Roman", serif;                     /* Titres */
   --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* Textes & accroches */
-  --font-logo: "Bagel Fat One", var(--font-display);                                 /* Titres de l'accueil (proche du logo) */
+  --font-logo: "Bagel Fat One", var(--font-display);                                 /* Titres du site (proche du logo) */
   --logo-pink: #D4165A;       /* Rose du logo */
 
   /* Échelle typographique fluide */
@@ -279,20 +279,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 1px;
   background: currentColor;
 }
-.eyebrow__num { color: var(--accent); }
 
 .section-title { font-size: var(--step-4); font-weight: 400; }
 
-/* Titres de l'accueil, de Mes créations, d'À propos et de Contact (classe theme-accueil sur <body>) :
+/* Titres de toutes les pages (classe theme-accueil sur <body>, ou en-tête et texte des pages légales) :
    police Bagel Fat One, proche du lettrage du logo ; la partie accentuée passe au rose du logo,
    sans italique (la police n'en a pas). */
-.theme-accueil main :is(h1, h2, h3) {
+:is(.theme-accueil main, .page-hero--legal, .prose) :is(h1, h2, h3) {
   font-family: var(--font-logo);
   font-weight: 400;
   letter-spacing: .01em;
   line-height: 1.12;
 }
-.theme-accueil main :is(h1, h2, h3) em { font-style: normal; color: var(--logo-pink); }   /* contraste ≈ 4,7:1 sur le fond */
+:is(.theme-accueil main, .page-hero--legal, .prose) :is(h1, h2, h3) em { font-style: normal; color: var(--logo-pink); }   /* contraste ≈ 4,7:1 sur le fond */
 .theme-accueil .section-title,
 .theme-accueil .showcase__title { font-size: clamp(1.9rem, 1.35rem + 2.2vw, 3.1rem); }
 .page-home .cake-gallery__title,
