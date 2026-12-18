@@ -181,12 +181,11 @@ Le site utilise trois polices : **Bagel Fat One**, proche du lettrage du logo, p
 ## Informations à compléter
 
 Tout ce qui reste à fournir est balisé. Faites une recherche sur :
-- `[À COMPLÉTER]` dans les pages légales : TVA (mentions légales et CGV) ;
 - `[À CONFIRMER]` dans les CGV (article 16) : médiateur de la consommation. CM2C est proposé ; Laurie doit y adhérer avant la mise en ligne (https://www.cm2c.net/inscription-professionnel.php), puis il faut retirer la mention surlignée ;
 - `[ALT À COMPLÉTER]` : descriptions des images restantes ;
 - `https://www.votre-domaine.fr` : votre nom de domaine (balises canonical et Open Graph, `robots.txt`, `sitemap.xml`).
 
-Déjà renseignés : le téléphone (06 71 60 67 07), l'e-mail `juandjums@gmail.com`, l'adresse de l'atelier (175 rue du Pujoou, 09160 Betchat) et les horaires (blocs `hours`), dans le pied de page, la page Contact et les pages légales ; le SIRET (811 217 959 00030) et la forme juridique (entreprise individuelle) dans les mentions légales et les CGV, le SIREN dans la politique de confidentialité.
+Déjà renseignés : le téléphone (06 71 60 67 07), l'e-mail `juandjums@gmail.com`, l'adresse de l'atelier (175 rue du Pujoou, 09160 Betchat) et les horaires (blocs `hours`), dans le pied de page, la page Contact et les pages légales ; le SIRET (811 217 959 00030) et la forme juridique (entreprise individuelle) dans les mentions légales et les CGV, le SIREN dans la politique de confidentialité ; la TVA (« TVA non applicable, article 293 B du CGI », franchise en base) dans les mentions légales et les CGV (début de page et article 5). Si Laurie devient un jour redevable de la TVA, remplacez ces trois mentions par son numéro de TVA et indiquez des prix taxes comprises.
 
 Livraison : gratuite dans un rayon de 40 km autour de Betchat, sinon retrait à l'atelier. Pour changer cette distance, cherchez `40&nbsp;km` dans les pages (menu mobile, pied de page, Contact, Mes créations, CGV article 7) et `geoRadius` dans `index.html` (en mètres).
 
