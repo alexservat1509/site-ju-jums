@@ -16,6 +16,9 @@
     cookieBanner: false,
     cookieKey: 'consentement-cookies',
     cookieMaxAgeDays: 182, // la CNIL recommande de redemander le choix au bout de 6 mois
+    // Réservations des ateliers : adresse du script Google Sheets (finit par /exec).
+    // Tant qu'elle est vide, les réservations arrivent par e-mail et les places se baissent à la main (voir README).
+    reservationsUrl: '',
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -104,20 +107,23 @@
     try { return decodeURI(src); } catch (e) { return src; }
   };
 
-  $$('.media img').forEach((img) => {
+  const watchImage = (img) => {
     const frame = img.closest('.media');
     const loaded = () => frame.classList.add('is-loaded');
     const missing = () => {
+      // Version légère absente (assets/images/web/) : on affiche la photo .jpg d'origine.
+      const light = $('source', img.parentElement);
+      if (light) { light.remove(); return; }
       frame.classList.add('is-missing');
       frame.setAttribute('data-missing', 'Visuel à venir — ' + imagePath(img));
     };
+    img.addEventListener('load', loaded, { once: true });
+    img.addEventListener('error', missing);
     if (img.complete) {
       if (img.naturalWidth > 0) loaded(); else missing();
-    } else {
-      img.addEventListener('load', loaded, { once: true });
-      img.addEventListener('error', missing, { once: true });
     }
-  });
+  };
+  $$('.media img').forEach(watchImage);
 
   /* ------------------------------------------------------------------------
      4. Vidéo pleine largeur (accueil) : démarre dès l'arrivée sur la page et
@@ -126,7 +132,8 @@
   $$('[data-video]').forEach((section) => {
     const video = $('video', section);
     if (!video) return;
-    const source = $('source', video);
+    const sources = $$('source', video); // version légère (AV1), puis version d'origine
+    const source = sources[sources.length - 1];
     const path = (source || video).getAttribute('src') || '';
     // Seule exception : les visiteurs qui ont réduit les animations sur leur appareil
     // voient une image fixe de la vidéo.
@@ -145,6 +152,7 @@
     };
     const markMissing = () => {
       if (section.classList.contains('is-loaded')) return;
+      if (video.hasAttribute('poster')) return; // l'image d'attente reste affichée
       section.classList.add('is-missing');
       section.setAttribute('data-missing', 'Vidéo à venir — ' + path);
     };
@@ -187,7 +195,240 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Formulaire de contact
+     6. Ateliers (page Atelier) : places restantes et réservation
+     Chaque carte [data-atelier] affiche ses places. « Réserver » ouvre une
+     fenêtre avec le formulaire, puis une autre pour remercier. À 0 place, la
+     carte s'assombrit et le bouton ne fonctionne plus.
+     Où partent les réservations :
+       - CONFIG.reservationsUrl rempli : dans le tableau Google Sheets, qui
+         compte les places pour tous les visiteurs (voir README) ;
+       - sinon : par e-mail (data-endpoint du formulaire). Les places baissent
+         alors seulement dans la page ouverte : corrigez data-places à la main.
+     ------------------------------------------------------------------------ */
+  const emailError = (v) => {
+    if (!v.trim()) return 'Indiquez votre adresse e-mail pour que je puisse vous répondre.';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Cette adresse e-mail semble incomplète (exemple : prenom@domaine.fr).';
+  };
+  const phoneError = (v) => {
+    const digits = v.replace(/\D/g, '');
+    return /^[+\d][\d\s.\-()]*$/.test(v.trim()) && digits.length >= 9 && digits.length <= 15
+      ? '' : 'Ce numéro de téléphone ne semble pas valide (exemple : 06 12 34 56 78).';
+  };
+
+  // Fenêtres (<dialog>) : fermeture par la croix, le bouton « Fermer » ou un clic à côté
+  // (la touche Échap est gérée par le navigateur). Sert aux ateliers et aux fiches des créations.
+  const closeOnRequest = (dialog) => {
+    let pressed = null; // où le clic a commencé : sélectionner du texte et relâcher à côté ne ferme pas la fenêtre
+    dialog.addEventListener('pointerdown', (event) => { pressed = event.target; });
+    dialog.addEventListener('click', (event) => {
+      if ((event.target === dialog && pressed === dialog) || event.target.closest('[data-fermer]')) dialog.close();
+    });
+  };
+
+  const bookingDialog = $('[data-reservation]');
+  if (bookingDialog) {
+    const thanksDialog = $('[data-merci]');
+    const form = $('form', bookingDialog);
+    const fields = form.elements;
+    const submit = $('[type="submit"]', form);
+    const submitLabel = submit.textContent;
+    const alertBox = $('[data-reservation-alerte]', form);
+    const steps = $$('[data-pas]', form);
+    const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    // Une référence par réservation : un formulaire renvoyé deux fois ne compte qu'une fois
+    const newReference = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    let reference = newReference();
+    let current = null;
+
+    const ateliers = $$('[data-atelier]').map((card) => ({
+      card,
+      name: card.dataset.atelier,
+      title: $('.creation__title', card).textContent,
+      date: $('.atelier-card__date', card).textContent,
+      price: Number(card.dataset.prix),
+      left: Number(card.dataset.places),
+      past: card.dataset.date <= today,
+    }));
+
+    const showPlaces = (a) => {
+      const closed = a.past || a.left <= 0;
+      const badge = $('[data-places-restantes]', a.card);
+      const message = $('[data-complet]', a.card);
+      badge.textContent = `${plural(a.left, 'place')} ${a.left > 1 ? 'disponibles' : 'disponible'}`;
+      badge.hidden = closed;
+      message.textContent = a.past ? 'Atelier terminé' : 'Plus de place disponible';
+      message.hidden = !closed;
+      $('[data-reserver]', a.card).disabled = closed;
+      a.card.classList.toggle('is-closed', closed);
+    };
+
+    // Les ateliers à venir sont aussi décrits pour Google, qui peut montrer leurs dates dans ses résultats.
+    // Tout vient des cartes : rien à modifier ici quand le programme change.
+    const eventsData = document.createElement('script');
+    eventsData.type = 'application/ld+json';
+    document.head.appendChild(eventsData);
+    const pageUrl = $('link[rel="canonical"]').href;
+    const siteUrl = new URL('/', pageUrl).href;
+    const describeEvents = () => {
+      const at = (card, time) => card.dataset.date + (time ? `T${time}:00` : '');
+      eventsData.textContent = JSON.stringify(ateliers.filter((a) => !a.past).map((a) => ({
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: `Cours de pâtisserie : ${a.title}`,
+        description: `${$('.creation__meta', a.card).textContent.trim()}. Vous apprenez à faire : ${$$('.creation__layers li', a.card).map((li) => li.textContent.trim()).join(', ')}.`,
+        startDate: at(a.card, a.card.dataset.debut),
+        endDate: at(a.card, a.card.dataset.fin),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        image: new URL($('img', a.card).getAttribute('src'), pageUrl).href,
+        location: {
+          '@type': 'Place',
+          name: "Atelier Ju&Jum's",
+          address: { '@type': 'PostalAddress', streetAddress: '175 rue du Pujoou', postalCode: '09160', addressLocality: 'Betchat', addressRegion: 'Ariège', addressCountry: 'FR' },
+        },
+        organizer: { '@type': 'Organization', name: "Ju&Jum's", url: siteUrl },
+        offers: {
+          '@type': 'Offer',
+          url: `${pageUrl}#${a.card.id}`,
+          price: a.price,
+          priceCurrency: 'EUR',
+          availability: `https://schema.org/${a.left > 0 ? 'InStock' : 'SoldOut'}`,
+        },
+      })));
+    };
+
+    const setPlaces = (wanted) => {
+      const places = Math.max(1, Math.min(wanted, current.left));
+      fields.places.value = String(places);
+      steps.forEach((button) => {
+        const atLimit = button.dataset.pas === '1' ? places >= current.left : places <= 1;
+        button.setAttribute('aria-disabled', String(atLimit)); // pas « disabled » : le clavier perdrait sa position
+      });
+      $('[data-reservation-total]', form).textContent = `${plural(places, 'place')} : ${places * current.price} €`;
+    };
+
+    const showAlert = (text) => {
+      alertBox.textContent = text;
+      alertBox.hidden = !text;
+      if (text && !bookingDialog.open) bookingDialog.showModal(); // fenêtre fermée pendant l'envoi : il faut voir le message
+    };
+
+    const rules = {
+      nom: (v) => (v.trim() ? '' : 'Indiquez votre nom.'),
+      prenom: (v) => (v.trim() ? '' : 'Indiquez votre prénom.'),
+      email: (v) => (v.trim() ? emailError(v) : 'Indiquez votre adresse e-mail.'),
+      telephone: (v) => (v.trim() ? phoneError(v) : 'Indiquez votre numéro de téléphone.'),
+    };
+    const setError = (name, message) => {
+      $(`#reservation-${name}-error`, form).textContent = message;
+      fields[name].closest('.field').classList.toggle('has-error', Boolean(message));
+      if (message) fields[name].setAttribute('aria-invalid', 'true'); else fields[name].removeAttribute('aria-invalid');
+      return message;
+    };
+    const validate = (name) => setError(name, rules[name](fields[name].value));
+
+    Object.keys(rules).forEach((name) => {
+      fields[name].addEventListener('input', () => { if (fields[name].getAttribute('aria-invalid')) validate(name); });
+    });
+    steps.forEach((button) => {
+      button.addEventListener('click', () => setPlaces(Number(fields.places.value) + Number(button.dataset.pas)));
+    });
+
+    ateliers.forEach((a) => {
+      showPlaces(a);
+      $('[data-reserver]', a.card).addEventListener('click', () => {
+        if (submit.disabled) { bookingDialog.showModal(); return; } // un envoi est déjà en cours
+        current = a;
+        $('[data-reservation-atelier]', bookingDialog).textContent = a.title;
+        $('[data-reservation-date]', bookingDialog).textContent = a.date;
+        Object.keys(rules).forEach((name) => setError(name, ''));
+        showAlert('');
+        setPlaces(1);
+        bookingDialog.showModal();
+      });
+    });
+
+    describeEvents();
+
+    [bookingDialog, thanksDialog].forEach(closeOnRequest);
+
+    // Places déjà prises, d'après le tableau. S'il ne répond pas, la page reste utilisable :
+    // les places sont de toute façon vérifiées au moment de l'envoi.
+    if (CONFIG.reservationsUrl) {
+      fetch(CONFIG.reservationsUrl, { cache: 'no-store' })
+        .then((response) => response.json())
+        .then((result) => {
+          if (!result.ok) return;
+          ateliers.forEach((a) => {
+            a.left = Math.max(0, Math.min(a.left, result.max - (result.prises[a.name] || 0)));
+            showPlaces(a);
+          });
+          describeEvents();
+        })
+        .catch(() => {});
+    }
+
+    // Envoie la réservation et renvoie le nombre de places qui restent, avec full = true si elle est refusée
+    const send = async (a, places) => {
+      const person = Object.fromEntries(Object.keys(rules).map((name) => [name, fields[name].value.trim()]));
+      if (CONFIG.reservationsUrl) {
+        // Pas d'en-tête Content-Type : Google refuserait la vérification préalable envoyée par le navigateur
+        const response = await fetch(CONFIG.reservationsUrl, {
+          method: 'POST',
+          body: JSON.stringify({ reference, atelier: a.name, places, ...person }),
+        });
+        const result = await response.json();
+        if (!result.ok && result.raison !== 'complet') throw new Error('Réservation refusée');
+        return { left: Math.min(result.ok ? a.left - places : a.left, result.reste), full: !result.ok };
+      }
+      const data = new FormData(form);
+      data.delete('website');
+      data.set('atelier', a.name);
+      const response = await fetch(form.dataset.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error(`HTTP ${response.status}`);
+      return { left: a.left - places, full: false };
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (fields.website.value) return; // anti-spam : un robot remplit le champ invisible
+      const invalid = Object.keys(rules).filter((name) => validate(name));
+      if (invalid.length) { fields[invalid[0]].focus(); return; }
+
+      const a = current;
+      const places = Number(fields.places.value);
+      showAlert('');
+      submit.disabled = true;
+      submit.textContent = 'Envoi en cours…';
+      try {
+        const { left, full } = await send(a, places);
+        a.left = left;
+        showPlaces(a);
+        if (full) {
+          setPlaces(places);
+          if (!left) showAlert('Il n\'y a plus de place disponible pour cet atelier.');
+          else showAlert(left === 1 ? 'Il ne reste qu\'une place pour cet atelier.' : `Il ne reste que ${left} places pour cet atelier.`);
+          return;
+        }
+        form.reset();
+        reference = newReference();
+        bookingDialog.close();
+        $('[data-merci-detail]', thanksDialog).textContent = `${plural(places, 'place')} pour l'atelier «\u00a0${a.title}\u00a0», ${a.date.charAt(0).toLowerCase()}${a.date.slice(1)}.`;
+        thanksDialog.showModal();
+      } catch (error) {
+        showAlert('Votre réservation n\'a pas pu être envoyée. Réessayez dans un instant, ou appelez-moi au 06 71 60 67 07.');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = submitLabel;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Formulaire de contact
      Branchement : renseignez l'URL de votre service d'envoi dans l'attribut
      data-endpoint du formulaire (Formspree, Web3Forms, Getform, script PHP…).
      Tant qu'il est vide, le formulaire fonctionne en mode démonstration.
@@ -228,16 +469,8 @@
 
     const rules = {
       nom: (v) => (v.trim().length < 2 ? 'Indiquez votre prénom et votre nom.' : ''),
-      email: (v) => {
-        if (!v.trim()) return 'Indiquez votre adresse e-mail pour que je puisse vous répondre.';
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Cette adresse e-mail semble incomplète (exemple : prenom@domaine.fr).';
-      },
-      telephone: (v) => {
-        if (!v.trim()) return '';
-        const digits = v.replace(/\D/g, '');
-        return /^[+\d][\d\s.\-()]*$/.test(v.trim()) && digits.length >= 9 && digits.length <= 15
-          ? '' : 'Ce numéro de téléphone ne semble pas valide (exemple : 06 12 34 56 78).';
-      },
+      email: emailError,
+      telephone: (v) => (v.trim() ? phoneError(v) : ''),
       type: (v) => (v ? '' : 'Choisissez le type de demande.'),
       date: (v) => {
         if (!v) return '';
@@ -359,7 +592,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Bandeau cookies (inactif tant que CONFIG.cookieBanner vaut false)
+     8. Bandeau cookies (inactif tant que CONFIG.cookieBanner vaut false)
      Écoutez l'événement « cookies:accepted » pour charger vos outils :
        document.addEventListener('cookies:accepted', () => { ... });
      ------------------------------------------------------------------------ */
@@ -414,7 +647,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Avis clients (accueil) : carrousel à faire glisser sur mobile
+     9. Avis clients (accueil) : carrousel à faire glisser sur mobile
      Les repères suivent la carte affichée ; la zone n'est atteignable au
      clavier (flèches gauche/droite) que lorsqu'elle défile réellement.
      ------------------------------------------------------------------------ */
@@ -473,7 +706,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Comparateur « entier / à la coupe » (accueil, section 3)
+     10. Comparateur « entier / à la coupe » (accueil, section 3)
      Le curseur invisible pilote --pos. À la première apparition, la poignée
      fait un petit aller-retour pour montrer qu'on peut la faire glisser
      (sauf si l'animation est réduite ou si le visiteur l'a déjà touchée).
@@ -508,4 +741,65 @@
     }, { threshold: 0.6 });
     hint.observe(box);
   });
+
+  /* ------------------------------------------------------------------------
+     11. Mes créations sur téléphone : 3 par ligne, photo et nom seulement
+     Toucher une création ouvre sa fiche complète (texte, composition, devis)
+     dans une fenêtre. Tout vient de la carte : rien à modifier ici quand une
+     création change.
+     ------------------------------------------------------------------------ */
+  const sheet = $('[data-fiche]');
+  if (sheet) {
+    const phone = window.matchMedia('(max-width: 39.99em)'); // même limite que dans style.css
+    const content = $('[data-fiche-contenu]', sheet);
+
+    const openSheet = (card) => {
+      const copy = card.cloneNode(true);
+      const title = $('.creation__title', copy);
+      copy.removeAttribute('id');
+      copy.classList.remove('reveal');
+      $('.creation__ouvrir', copy).remove();
+      $$('source', copy).forEach((source) => { source.sizes = '112vw'; }); // photo en grand
+      title.tabIndex = -1;
+      content.replaceChildren(copy);
+      $$('img', copy).forEach((img) => { img.loading = 'eager'; watchImage(img); });
+      sheet.setAttribute('aria-label', title.textContent);
+      sheet.showModal();
+      title.focus({ preventScroll: true });
+      content.scrollTop = 0;
+    };
+
+    $$('.creations-grid .creation').forEach((card) => {
+      const button = document.createElement('button'); // visible sur téléphone seulement (style.css)
+      button.type = 'button';
+      button.className = 'creation__ouvrir';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', `Voir la fiche : ${$('.creation__title', card).textContent}`);
+      button.addEventListener('click', () => openSheet(card));
+      card.prepend(button);
+    });
+
+    closeOnRequest(sheet);
+    phone.addEventListener('change', () => { if (!phone.matches && sheet.open) sheet.close(); });
+
+    // Lien direct vers une création (accueil) : sur téléphone, sa fiche s'ouvre à l'arrivée
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (phone.matches && target && target.matches('.creation')) {
+      openSheet(target);
+      sheet.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search), { once: true });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Allergènes (Mes créations) : sur téléphone, un bouton « + » déroule
+     la liste. Un lien direct vers la section (page Contact) l'ouvre d'office.
+     ------------------------------------------------------------------------ */
+  const unfoldButton = $('[data-deplier]');
+  if (unfoldButton) {
+    const setUnfolded = (open) => unfoldButton.setAttribute('aria-expanded', String(open));
+    const followLink = () => { if (location.hash === `#${unfoldButton.closest('section').id}`) setUnfolded(true); };
+    unfoldButton.addEventListener('click', () => setUnfolded(unfoldButton.getAttribute('aria-expanded') !== 'true'));
+    window.addEventListener('hashchange', followLink);
+    followLink();
+  }
 })();

@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>À propos — L'histoire de l'atelier | Ju&amp;Jum's</title>
-  <meta name="description" content="Laurie, pâtissière et créatrice de Ju&amp;Jum's à Betchat : une passion née en 2014 autour d'un gâteau d'anniversaire, et une participation au Meilleur Pâtissier en 2018.">
-  <link rel="canonical" href="https://www.votre-domaine.fr/a-propos.html">
+  <title>Laurie, pâtissière à Betchat, en Ariège | Ju&amp;Jum's</title>
+  <meta name="description" content="Laurie, pâtissière et créatrice de Ju&amp;Jum's à Betchat, en Ariège : une passion née en 2014, et une participation au Meilleur Pâtissier en 2018.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://juandjums.fr/a-propos.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
-  <meta property="og:title" content="À propos | Ju&amp;Jum's">
-  <meta property="og:description" content="Une passion née en 2014 autour d'un gâteau d'anniversaire, et qui ne m'a plus jamais quittée. L'histoire de Laurie, créatrice de Ju&amp;Jum's.">
-  <meta property="og:url" content="https://www.votre-domaine.fr/a-propos.html">
-  <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
+  <meta property="og:title" content="Laurie, pâtissière à Betchat, en Ariège | Ju&amp;Jum's">
+  <meta property="og:description" content="Laurie, pâtissière et créatrice de Ju&amp;Jum's à Betchat, en Ariège : une passion née en 2014, et une participation au Meilleur Pâtissier en 2018.">
+  <meta property="og:url" content="https://juandjums.fr/a-propos.html">
+  <meta property="og:image" content="https://juandjums.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="[ALT À COMPLÉTER] Une création de Ju&amp;Jum's">
+  <meta property="og:image:alt" content="Logo Ju&amp;Jum's à côté d'un entremets individuel framboise et pistache">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#faf8f5">
@@ -29,6 +30,14 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
+
+  <!-- Fil d'Ariane pour Google (Accueil > À propos) -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://juandjums.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "À propos", "item": "https://juandjums.fr/a-propos.html" }
+  ] }
+  </script>
 </head>
 <body class="theme-accueil page-apropos">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -36,8 +45,8 @@
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="index.html" data-brand>
-        <!-- LOGO couleur : assets/images/logo/logo.png (si le fichier manque, le nom s'affiche en texte). -->
-        <img class="brand__logo" src="assets/images/logo/logo.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+        <!-- LOGO couleur : assets/images/logo/logo.webp (si le fichier manque, le nom s'affiche en texte). -->
+        <img class="brand__logo" src="assets/images/logo/logo.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
         <span class="brand__wordmark">Ju&amp;Jum's</span>
         <span class="brand__tagline">Pâtisserie artisanale</span>
       </a>
@@ -76,7 +85,10 @@
           <!-- IMAGE : assets/images/a-propos/portrait.jpg — portrait 4:5, 1000 × 1250 px
                Photo du compte @juandjums.patisserie (publication du 16 novembre 2026). -->
           <figure class="media media--portrait media--arch" data-tone="vanille">
-            <img src="assets/images/a-propos/portrait.jpg" alt="Laurie, souriante, en veste Ju&amp;Jum's dans sa cuisine, à côté d'un gâteau à la crème couronné de framboises" width="1000" height="1250" fetchpriority="high">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/a-propos/portrait-500.avif 500w, assets/images/web/a-propos/portrait-800.avif 800w, assets/images/web/a-propos/portrait.avif 1000w" sizes="(min-width: 30em) 416px, 86vw">
+              <img src="assets/images/a-propos/portrait.jpg" alt="Laurie, souriante, en veste Ju&amp;Jum's dans sa cuisine, à côté d'un gâteau à la crème couronné de framboises" width="1000" height="1250" fetchpriority="high">
+            </picture>
           </figure>
         </div>
       </div>
@@ -87,12 +99,18 @@
       <div class="container story">
         <div class="story__aside">
           <h2 id="story-title">Tout a commencé <em>en 2014.</em></h2>
-          <!-- IMAGE : assets/images/a-propos/diplome-cap.jpg — 4:5, 664 × 830 px
-               Photo du compte @juandjums.patisserie (publication du 10 novembre 2026), recadrée
-               pour ne pas montrer le nom complet ni la date de naissance inscrits sur le diplôme. -->
-          <figure class="media media--portrait story__photo" data-tone="framboise">
-            <img src="assets/images/a-propos/diplome-cap.jpg" alt="Laurie, tout sourire, tenant son diplôme de CAP Pâtissier" width="664" height="830" loading="lazy">
-          </figure>
+          <!-- Sur ordinateur, la photo est sous le titre ; sur téléphone et tablette, après le texte (style.css) -->
+          <div class="story__visual">
+            <!-- IMAGE : assets/images/a-propos/diplome-cap.jpg — 4:5, 664 × 830 px
+                 Photo du compte @juandjums.patisserie (publication du 10 novembre 2026), recadrée
+                 pour ne pas montrer le nom complet ni la date de naissance inscrits sur le diplôme. -->
+            <figure class="media media--portrait story__photo" data-tone="framboise">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/a-propos/diplome-cap-500.avif 500w, assets/images/web/a-propos/diplome-cap.avif 664w" sizes="(min-width: 25em) 336px, 84vw">
+                <img src="assets/images/a-propos/diplome-cap.jpg" alt="Laurie, tout sourire, tenant son diplôme de CAP Pâtissier" width="664" height="830" loading="lazy">
+              </picture>
+            </figure>
+          </div>
         </div>
         <div class="story__body">
           <p class="dropcap">Mon histoire avec la pâtisserie a commencé en 2014, à l'occasion des 2&nbsp;ans de mes jumelles. Je voulais leur préparer un joli gâteau pour leur anniversaire. Ce qui devait être une simple réalisation pour faire plaisir à mes filles est finalement devenu une véritable passion. Depuis ce jour, je n'ai jamais arrêté de pâtisser&nbsp;!</p>
@@ -148,7 +166,10 @@
             <!-- IMAGE : assets/images/a-propos/atelier-laboratoire.jpg — 3:4, 900 × 1200 px
                  Photo provisoire : Vladyslav Tobolenko, via Unsplash (licence Unsplash), crédit dans les mentions légales. -->
             <div class="media media--tall" data-tone="caramel">
-              <img src="assets/images/a-propos/atelier-laboratoire.jpg" alt="Tartelettes au citron meringuées, la meringue dorée au chalumeau, sur des plaques à l'atelier" width="900" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/a-propos/atelier-laboratoire-500.avif 500w, assets/images/web/a-propos/atelier-laboratoire-800.avif 800w, assets/images/web/a-propos/atelier-laboratoire.avif 900w" sizes="(min-width: 56em) 371px, 90vw">
+                <img src="assets/images/a-propos/atelier-laboratoire.jpg" alt="Tartelettes au citron meringuées, la meringue dorée au chalumeau, sur des plaques à l'atelier" width="900" height="1200" loading="lazy">
+              </picture>
             </div>
             <figcaption class="caption">L'atelier</figcaption>
           </figure>
@@ -156,7 +177,10 @@
             <!-- IMAGE : assets/images/a-propos/atelier-geste.jpg — carré 1:1, 1100 × 1100 px
                  Photo provisoire : Leonardo Cirimbelli, via Unsplash (licence Unsplash), crédit dans les mentions légales. -->
             <div class="media media--square" data-tone="griotte">
-              <img src="assets/images/a-propos/atelier-geste.jpg" alt="Mains garnissant un fond de tarte de crème à la poche" width="1100" height="1100" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/a-propos/atelier-geste-500.avif 500w, assets/images/web/a-propos/atelier-geste-800.avif 800w, assets/images/web/a-propos/atelier-geste.avif 1100w" sizes="(min-width: 56em) 426px, 90vw">
+                <img src="assets/images/a-propos/atelier-geste.jpg" alt="Mains garnissant un fond de tarte de crème à la poche" width="1100" height="1100" loading="lazy">
+              </picture>
             </div>
             <figcaption class="caption">Le geste</figcaption>
           </figure>
@@ -164,7 +188,10 @@
             <!-- IMAGE : assets/images/a-propos/atelier-ingredients.jpg — 3:4, 900 × 1200 px
                  Photo provisoire : Lauren Gray, via Unsplash (licence Unsplash), crédit dans les mentions légales. -->
             <div class="media media--tall" data-tone="poire">
-              <img src="assets/images/a-propos/atelier-ingredients.jpg" alt="Farine, œufs, beurre et fraises fraîches sur un torchon rayé, à côté d'un rouleau à pâtisserie" width="900" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/a-propos/atelier-ingredients-500.avif 500w, assets/images/web/a-propos/atelier-ingredients-800.avif 800w, assets/images/web/a-propos/atelier-ingredients.avif 900w" sizes="(min-width: 56em) 371px, 90vw">
+                <img src="assets/images/a-propos/atelier-ingredients.jpg" alt="Farine, œufs, beurre et fraises fraîches sur un torchon rayé, à côté d'un rouleau à pâtisserie" width="900" height="1200" loading="lazy">
+              </picture>
             </div>
             <figcaption class="caption">Les ingrédients</figcaption>
           </figure>
@@ -195,8 +222,8 @@
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <a class="brand brand--footer" href="index.html" data-brand>
-            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.png -->
-            <img class="brand__logo" src="assets/images/logo/logo-footer.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.webp -->
+            <img class="brand__logo" src="assets/images/logo/logo-footer.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
             <span class="brand__wordmark">Ju&amp;Jum's</span>
             <span class="brand__tagline">Pâtisserie artisanale</span>
           </a>

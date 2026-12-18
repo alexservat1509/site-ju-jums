@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier — Cours de pâtisserie à Betchat (09) | Ju&amp;Jum's</title>
-  <meta name="description" content="Le programme des ateliers de pâtisserie à Betchat, en Ariège : adultes, parent-enfant et groupes. Apprenez les bons gestes avec Ju&amp;Jum's et repartez avec votre création.">
-  <link rel="canonical" href="https://www.votre-domaine.fr/atelier.html">
+  <title>Cours et ateliers de pâtisserie à Betchat (09) | Ju&amp;Jum's</title>
+  <meta name="description" content="Cours de pâtisserie pour adultes, ados ou parent-enfant, en petit groupe, près de Saint-Girons et Saint-Gaudens. Dates, prix et réservation en ligne.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://juandjums.fr/atelier.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
-  <meta property="og:title" content="Atelier | Ju&amp;Jum's">
-  <meta property="og:description" content="Le programme des ateliers de pâtisserie à Betchat, en Ariège : adultes, parent-enfant et groupes.">
-  <meta property="og:url" content="https://www.votre-domaine.fr/atelier.html">
-  <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
+  <meta property="og:title" content="Cours et ateliers de pâtisserie à Betchat (09) | Ju&amp;Jum's">
+  <meta property="og:description" content="Cours de pâtisserie pour adultes, ados ou parent-enfant, en petit groupe, près de Saint-Girons et Saint-Gaudens. Dates, prix et réservation en ligne.">
+  <meta property="og:url" content="https://juandjums.fr/atelier.html">
+  <meta property="og:image" content="https://juandjums.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="[ALT À COMPLÉTER] Une création de Ju&amp;Jum's">
+  <meta property="og:image:alt" content="Logo Ju&amp;Jum's à côté d'un entremets individuel framboise et pistache">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#faf8f5">
@@ -29,6 +30,14 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
+
+  <!-- Fil d'Ariane pour Google (Accueil > Ateliers de pâtisserie) -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://juandjums.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "Ateliers de pâtisserie", "item": "https://juandjums.fr/atelier.html" }
+  ] }
+  </script>
 </head>
 <body class="theme-accueil page-atelier">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -36,8 +45,8 @@
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="index.html" data-brand>
-        <!-- LOGO couleur : assets/images/logo/logo.png (si le fichier manque, le nom s'affiche en texte). -->
-        <img class="brand__logo" src="assets/images/logo/logo.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+        <!-- LOGO couleur : assets/images/logo/logo.webp (si le fichier manque, le nom s'affiche en texte). -->
+        <img class="brand__logo" src="assets/images/logo/logo.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
         <span class="brand__wordmark">Ju&amp;Jum's</span>
         <span class="brand__tagline">Pâtisserie artisanale</span>
       </a>
@@ -67,58 +76,138 @@
 
     <!-- PAGE ATELIER : le programme des ateliers de pâtisserie avec Laurie.
          TEXTES : les étapes ci-dessous sont des PROPOSITIONS, à adapter à ce que vous proposez vraiment.
-         Le programme 2027 (dates, thèmes, prix) est à venir : voir le modèle d'atelier plus bas. -->
+         Les ateliers (dates, recettes, prix) sont ceux fournis par Laurie. -->
     <section class="page-hero" aria-labelledby="page-title">
       <div class="container page-hero__inner">
         <h1 id="page-title">Venez pâtisser <em>à l'atelier.</em></h1>
-        <p class="lead page-hero__lead">Entre adultes ou en duo parent-enfant, je vous ouvre les portes de mon atelier de Betchat. Choisissez une recette, apprenez les bons gestes et repartez avec votre création.</p>
+        <p class="lead page-hero__lead">Des cours de pâtisserie entre adultes ou en duo parent-enfant&nbsp;: je vous ouvre les portes de mon atelier de Betchat, en Ariège, entre Saint-Girons et Saint-Gaudens. Choisissez une recette, apprenez les bons gestes et repartez avec votre création.</p>
       </div>
     </section>
 
     <!-- ============ LE PROGRAMME ============
-         Un atelier = un bloc <article class="creation atelier-card">. Pour en ajouter un, copiez le modèle
-         et changez la photo, le public, la recette, la date, le tarif et le lien « Réserver »
-         (la fin du lien pré-remplit le formulaire). Retirez le bloc quand l'atelier est passé. -->
+         Un atelier = un bloc <article class="creation atelier-card">. Pour en ajouter un, copiez un bloc
+         et changez la photo, les textes, puis les réglages de la première ligne :
+           data-atelier : nom de l'atelier dans les réservations que Laurie reçoit. Il doit être
+                          unique (date d'abord, puis recette) et ne plus changer une fois les réservations ouvertes ;
+           data-date    : année-mois-jour. Le jour venu, l'atelier affiche tout seul « Atelier terminé » ;
+           data-debut et data-fin : heures de l'atelier, pour Google (heure:minutes) ;
+           data-prix    : prix par personne, pour le total dans la fenêtre de réservation ;
+           data-places  : places disponibles. À 0, l'atelier s'assombrit, affiche « Plus de place disponible » et ne se réserve plus.
+         Le bouton « Réserver » ouvre la fenêtre de réservation, placée en bas de cette page. Voir le README. -->
     <section class="section section--tight" id="programme" aria-labelledby="programme-title">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" id="programme-title">Les prochains <em>ateliers.</em></h2>
-          <!-- À retirer quand les dates, les thèmes et les tarifs 2027 seront en place -->
-          <p class="lead">Les dates, les thèmes et les tarifs 2027 arrivent bientôt. Une envie en particulier&nbsp;? <a href="contact.html?type=question">Dites-le-moi</a>.</p>
         </div>
-        <!-- MODÈLE D'ATELIER : invisible sur la page tant qu'il est dans la balise <template>.
-             Quand le programme 2027 est prêt : 1) supprimez les lignes <template …> et </template>,
-             2) copiez le bloc <article> pour chaque atelier, 3) remplacez les textes entre crochets
-             (la fin du lien « Réserver » pré-remplit le formulaire), 4) retirez la phrase
-             « Les dates, les thèmes et les tarifs 2027 arrivent bientôt » juste au-dessus. -->
-        <template id="modele-atelier">
-        <div class="creations-grid">
 
-          <article class="creation atelier-card reveal" style="--d:0">
-            <figure class="media media--square" data-tone="caramel">
-              <img src="assets/images/instagram/insta-5.jpg" alt="[DESCRIPTION DE LA PHOTO]" width="800" height="800" loading="lazy">
+        <div class="creations-grid ateliers-grid">
+
+          <article class="creation atelier-card reveal" style="--d:0" id="atelier-16-janvier"
+                   data-atelier="16 janvier 2027 – Tarte citron meringuée" data-date="2027-01-16" data-debut="09:00" data-fin="12:00" data-prix="60" data-places="6">
+            <!-- IMAGE : assets/images/ateliers/tarte-citron-meringuee.jpg — carré 1:1, 1080 × 1080 px -->
+            <figure class="media" data-tone="citron">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/ateliers/tarte-citron-meringuee-500.avif 500w, assets/images/web/ateliers/tarte-citron-meringuee-800.avif 800w, assets/images/web/ateliers/tarte-citron-meringuee.avif 1080w" sizes="(min-width: 48em) 420px, 90vw">
+                <img src="assets/images/ateliers/tarte-citron-meringuee.jpg" alt="Tarte au citron couverte de meringue, parsemée de zestes de citron et de pétales de rose" width="1080" height="1080" fetchpriority="high">
+              </picture>
+              <span class="badge" data-places-restantes>6 places maximum</span>
+              <p class="atelier-card__complet" data-complet hidden></p>
             </figure>
-            <p class="creation__meta"><span>[ATELIER ADULTES ou PARENT-ENFANT]</span></p>
-            <h3 class="creation__title">[THÈME]</h3>
-            <p class="creation__desc">[CE QU'ON Y APPREND, EN UNE PHRASE]</p>
-            <dl class="atelier-card__facts">
-              <div><dt>Date</dt><dd>[DATE]</dd></div>
-              <div><dt>Tarif</dt><dd>[PRIX]&nbsp;€</dd></div>
-            </dl>
-            <a class="link-arrow" href="contact.html?type=atelier&amp;creation=Atelier">Réserver<span class="visually-hidden"> l'atelier « [THÈME] »</span></a>
+            <p class="creation__meta"><span>Atelier adultes</span></p>
+            <h3 class="creation__title">Tarte citron meringuée</h3>
+            <p class="atelier-card__date"><strong>Samedi 16 janvier 2027</strong>, de 9h à 12h</p>
+            <div class="creation__compo">
+              <p class="atelier-card__label">Vous apprenez à faire</p>
+              <ul class="creation__layers">
+                <li>la pâte sucrée</li>
+                <li>le crémeux citron</li>
+                <li>la meringue italienne</li>
+              </ul>
+            </div>
+            <p class="creation__desc">Chaque participant repart avec sa tarte.</p>
+            <div class="atelier-card__foot">
+              <p class="atelier-card__prix"><strong>60&nbsp;€</strong> par personne</p>
+              <button class="link-arrow" type="button" data-reserver>Réserver<span class="visually-hidden"> l'atelier tarte citron meringuée du 16 janvier</span></button>
+            </div>
+          </article>
+
+          <article class="creation atelier-card reveal" style="--d:1" id="atelier-30-janvier"
+                   data-atelier="30 janvier 2027 – Tarte chocolat vanille" data-date="2027-01-30" data-debut="09:00" data-fin="12:00" data-prix="65" data-places="6">
+            <!-- IMAGE : assets/images/ateliers/tarte-chocolat-vanille.jpg — carré 1:1, 1080 × 1080 px -->
+            <figure class="media" data-tone="chocolat">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/ateliers/tarte-chocolat-vanille-500.avif 500w, assets/images/web/ateliers/tarte-chocolat-vanille-800.avif 800w, assets/images/web/ateliers/tarte-chocolat-vanille.avif 1080w" sizes="(min-width: 48em) 420px, 90vw">
+                <img src="assets/images/ateliers/tarte-chocolat-vanille.jpg" alt="Tarte au chocolat garnie d'une chantilly vanille pochée en vagues, avec un cœur de chocolat et des éclats de noisettes" width="1080" height="1080" loading="lazy">
+              </picture>
+              <span class="badge" data-places-restantes>6 places maximum</span>
+              <p class="atelier-card__complet" data-complet hidden></p>
+            </figure>
+            <p class="creation__meta"><span>Atelier adultes et ados</span></p>
+            <h3 class="creation__title">Tarte chocolat vanille</h3>
+            <p class="atelier-card__date"><strong>Samedi 30 janvier 2027</strong>, de 9h à 12h</p>
+            <div class="creation__compo">
+              <p class="atelier-card__label">Vous apprenez à faire</p>
+              <ul class="creation__layers">
+                <li>la pâte sucrée au cacao</li>
+                <li>le croustillant feuillantine au chocolat</li>
+                <li>le crémeux chocolat</li>
+                <li>la chantilly vanille</li>
+              </ul>
+            </div>
+            <p class="creation__desc">Chaque participant repart avec sa tarte.</p>
+            <div class="atelier-card__foot">
+              <p class="atelier-card__prix"><strong>65&nbsp;€</strong> par personne</p>
+              <button class="link-arrow" type="button" data-reserver>Réserver<span class="visually-hidden"> l'atelier tarte chocolat vanille du 30 janvier</span></button>
+            </div>
           </article>
 
         </div>
-        </template>
 
         <!-- Informations communes à tous les ateliers -->
         <dl class="atelier-infos reveal">
-          <div><dt>Lieu</dt><dd>175 rue du Pujoou, 09160 Betchat</dd></div>
-          <div><dt>Dates et horaires</dt><dd>Programme 2027 à venir</dd></div>
+          <div><dt>Lieu</dt><dd>175 rue du Pujoou, 09160&nbsp;Betchat</dd></div>
+          <div><dt>Horaires</dt><dd>Le samedi, de&nbsp;9h&nbsp;à&nbsp;12h</dd></div>
           <div><dt>Groupe</dt><dd>6 personnes maximum</dd></div>
           <div><dt>Niveau</dt><dd>Débutants bienvenus</dd></div>
         </dl>
-        <p class="atelier-note">Un acompte de 30&nbsp;% réserve votre place. Il est remboursé si vous annulez jusqu'à 7 jours avant. <a href="cgv.html#art11">Voir les conditions</a></p>
+      </div>
+    </section>
+
+    <!-- ============ ATELIERS PRIVÉS (événements particuliers) ============
+         Chaque carte ouvre le formulaire de contact avec « Organiser un atelier privé » et l'événement déjà remplis
+         (la fin du lien, après creation=). Pour ajouter un événement, copiez un bloc <li>. -->
+    <section class="section evenements" id="atelier-prive" aria-labelledby="prive-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="prive-title">Un atelier <em>rien que pour vous.</em></h2>
+          <p class="lead">Vous avez un événement particulier à fêter&nbsp;? Contactez-moi&nbsp;: on choisit le thème et la date ensemble, et je vous envoie un devis.</p>
+        </div>
+        <ul class="evenements__list">
+          <li class="reveal" style="--d:0"><a class="evenement" href="contact.html?type=atelier&amp;creation=Atelier%20anniversaire">
+            <svg class="evenement__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v2.5M12 8v3M3.5 20.5h17M5 20.5V13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7.5M5 15.5c1.2 0 1.2 1.1 2.35 1.1s1.15-1.1 2.3-1.1S10.85 16.6 12 16.6s1.15-1.1 2.35-1.1 1.15 1.1 2.3 1.1S17.8 15.5 19 15.5"/></svg>
+            <h3 class="evenement__title">Un anniversaire</h3>
+            <p>Une fête gourmande, où chacun met la main à la pâte.</p>
+          </a></li>
+          <li class="reveal" style="--d:1"><a class="evenement" href="contact.html?type=atelier&amp;creation=Atelier%20entre%20amis">
+            <svg class="evenement__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>
+            <h3 class="evenement__title">Entre amis</h3>
+            <p>Un moment à partager autour d'une recette choisie ensemble.</p>
+          </a></li>
+          <li class="reveal" style="--d:2"><a class="evenement" href="contact.html?type=atelier&amp;creation=Atelier%20entre%20coll%C3%A8gues">
+            <svg class="evenement__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5C3 16.2 5.7 14 9 14s6 2.2 6 5.5M15.5 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.4c2.1.7 3.5 2.6 3.5 5.1"/></svg>
+            <h3 class="evenement__title">Entre collègues</h3>
+            <p>Une sortie d'équipe conviviale, loin du bureau.</p>
+          </a></li>
+          <li class="reveal" style="--d:3"><a class="evenement" href="contact.html?type=atelier&amp;creation=Atelier%20priv%C3%A9">
+            <svg class="evenement__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.5 2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2L10 10Z"/></svg>
+            <h3 class="evenement__title">Une autre idée&nbsp;?</h3>
+            <p>Racontez-moi votre projet, on imagine l'atelier ensemble.</p>
+          </a></li>
+        </ul>
+        <div class="evenements__actions">
+          <a class="btn" href="contact.html?type=atelier&amp;creation=Atelier%20priv%C3%A9">Me contacter</a>
+          <p>ou appelez-moi au <a href="tel:+33671606707">06&nbsp;71&nbsp;60&nbsp;67&nbsp;07</a></p>
+        </div>
       </div>
     </section>
 
@@ -132,7 +221,7 @@
           <li class="timeline__item"><div class="reveal" style="--d:0">
             <span class="timeline__year">Étape 1</span>
             <h3 class="timeline__title">Vous réservez</h3>
-            <p>Choisissez un atelier au programme et dites-moi combien vous êtes. Je vous réponds sous 48&nbsp;h ouvrées, puis votre acompte confirme la place.</p>
+            <p>Choisissez un atelier au programme et votre nombre de places. Je vous confirme tout sous 48&nbsp;h ouvrées, et vous réglez sur place, le jour de l'atelier.</p>
           </div></li>
           <li class="timeline__item"><div class="reveal" style="--d:1">
             <span class="timeline__year">Étape 2</span>
@@ -153,16 +242,16 @@
       </div>
     </section>
 
-    <!-- ============ ATELIER PRIVÉ (appel final) ============ -->
-    <section class="cta-band" id="atelier-prive" aria-labelledby="cta-title">
+    <!-- ============ APPEL FINAL ============ -->
+    <section class="cta-band" aria-labelledby="cta-title">
       <div class="container cta-band__inner">
         <div>
-          <h2 id="cta-title">Un atelier <em>rien que pour vous&nbsp;?</em></h2>
+          <h2 id="cta-title">Une question <em>sur les ateliers&nbsp;?</em></h2>
         </div>
         <div>
-          <p>Un anniversaire, un moment entre amis, une sortie entre collègues… Contactez-moi pour tout événement particulier&nbsp;: on choisit le thème et la date ensemble, et je vous envoie un devis. Une question&nbsp;? Appelez-moi au <a href="tel:+33671606707">06&nbsp;71&nbsp;60&nbsp;67&nbsp;07</a>.</p>
+          <p>Les dates, les thèmes, le niveau… Écrivez-moi, ou appelez-moi au <a href="tel:+33671606707">06&nbsp;71&nbsp;60&nbsp;67&nbsp;07</a>. Je vous réponds avec plaisir.</p>
           <div class="cta-band__actions">
-            <a class="btn" href="contact.html?type=atelier&amp;creation=Atelier%20priv%C3%A9">Demander un devis</a>
+            <a class="btn" href="contact.html?type=question">Poser ma question</a>
           </div>
         </div>
       </div>
@@ -175,8 +264,8 @@
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <a class="brand brand--footer" href="index.html" data-brand>
-            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.png -->
-            <img class="brand__logo" src="assets/images/logo/logo-footer.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.webp -->
+            <img class="brand__logo" src="assets/images/logo/logo-footer.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
             <span class="brand__wordmark">Ju&amp;Jum's</span>
             <span class="brand__tagline">Pâtisserie artisanale</span>
           </a>
@@ -217,5 +306,84 @@
       </div>
     </div>
   </footer>
+
+  <!-- ============ FENÊTRE DE RÉSERVATION ============
+       S'ouvre avec le bouton « Réserver » d'un atelier (assets/js/main.js, module 6).
+       Sans tableau Google Sheets, la réservation part par e-mail avec Web3Forms, comme le formulaire de contact. -->
+  <dialog class="fenetre" data-reservation aria-labelledby="reservation-title">
+    <div class="fenetre__contenu">
+      <button class="fenetre__fermer" type="button" data-fermer aria-label="Fermer la fenêtre"><span aria-hidden="true">×</span></button>
+      <h2 class="fenetre__titre" id="reservation-title" tabindex="-1" autofocus>Réserver <em>l'atelier</em></h2>
+      <p class="fenetre__atelier"><strong data-reservation-atelier></strong><br><span data-reservation-date></span></p>
+
+      <form class="fenetre__form" method="post" novalidate data-endpoint="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="6547c5ad-184c-4a59-aaf7-eecded6ebd37">
+        <input type="hidden" name="subject" value="Réservation d'atelier depuis le site Ju&amp;Jum's">
+        <input type="hidden" name="from_name" value="Site Ju&amp;Jum's">
+
+        <p class="form__intro">Les champs marqués d'un astérisque (<span class="req" aria-hidden="true">*</span>) sont obligatoires.</p>
+
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="reservation-nom">Nom <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="reservation-nom" name="nom" maxlength="80" autocomplete="family-name" required aria-describedby="reservation-nom-error">
+            <p class="field__error" id="reservation-nom-error"></p>
+          </div>
+          <div class="field">
+            <label for="reservation-prenom">Prénom <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="reservation-prenom" name="prenom" maxlength="80" autocomplete="given-name" required aria-describedby="reservation-prenom-error">
+            <p class="field__error" id="reservation-prenom-error"></p>
+          </div>
+        </div>
+
+        <div class="places" role="group" aria-labelledby="reservation-places-label">
+          <div>
+            <p class="field__label" id="reservation-places-label">Nombre de places</p>
+            <p class="places__total" data-reservation-total aria-live="polite"></p>
+          </div>
+          <div class="places__choix">
+            <button class="places__bouton" type="button" data-pas="-1" aria-label="Enlever une place"><span aria-hidden="true">−</span></button>
+            <input class="places__nombre" type="text" name="places" value="1" readonly tabindex="-1" aria-labelledby="reservation-places-label">
+            <button class="places__bouton" type="button" data-pas="1" aria-label="Ajouter une place"><span aria-hidden="true">+</span></button>
+          </div>
+        </div>
+
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="reservation-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="email" id="reservation-email" name="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="reservation-email-error">
+            <p class="field__error" id="reservation-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="reservation-telephone">Téléphone <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="tel" id="reservation-telephone" name="telephone" maxlength="30" autocomplete="tel" inputmode="tel" required aria-describedby="reservation-telephone-error">
+            <p class="field__error" id="reservation-telephone-error"></p>
+          </div>
+        </div>
+
+        <!-- Pot de miel anti-spam : ne pas supprimer, ne pas afficher -->
+        <div class="hp" aria-hidden="true">
+          <label for="reservation-website">Ne pas remplir ce champ</label>
+          <input type="text" id="reservation-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-alert" role="alert" hidden data-reservation-alerte></p>
+
+        <p class="fenetre__paiement">Aucun paiement en ligne&nbsp;: vous réglez sur place, le jour de l'atelier.</p>
+        <button class="btn fenetre__valider" type="submit">Valider ma réservation</button>
+        <p class="form__legal">Vos données servent uniquement à gérer votre réservation&nbsp;: <a href="confidentialite.html">politique de confidentialité</a>.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Petite fenêtre affichée une fois la réservation validée -->
+  <dialog class="fenetre fenetre--merci" data-merci aria-labelledby="merci-title" aria-describedby="merci-detail">
+    <div class="fenetre__contenu">
+      <h2 class="fenetre__titre" id="merci-title" tabindex="-1" autofocus>Merci d'avoir <em>réservé</em></h2>
+      <p id="merci-detail" data-merci-detail></p>
+      <p>Je vous recontacte sous 48&nbsp;h ouvrées pour tout confirmer. Vous réglerez sur place, le jour de l'atelier.</p>
+      <button class="btn" type="button" data-fermer>Fermer</button>
+    </div>
+  </dialog>
 </body>
 </html>

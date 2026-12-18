@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mes créations — Entremets, tartes &amp; gâteaux de fête | Ju&amp;Jum's</title>
-  <meta name="description" content="Entremets, tartes, grands classiques revisités, gâteaux de fête et petites douceurs : des exemples de créations Ju&amp;Jum's pour vous inspirer. Tout est réalisé à la demande, sur devis.">
-  <link rel="canonical" href="https://www.votre-domaine.fr/creations.html">
+  <title>Gâteaux d'anniversaire et entremets sur commande | Ju&amp;Jum's</title>
+  <meta name="description" content="Layer cakes, number cakes, entremets et tartes : des idées pour votre gâteau d'anniversaire sur commande, près de Saint-Girons et Saint-Gaudens. Sur devis.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://juandjums.fr/creations.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
-  <meta property="og:title" content="Mes créations | Ju&amp;Jum's">
-  <meta property="og:description" content="Entremets, tartes, classiques revisités, gâteaux de fête et petites douceurs, réalisés à la demande et sur devis.">
-  <meta property="og:url" content="https://www.votre-domaine.fr/creations.html">
-  <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
+  <meta property="og:title" content="Gâteaux d'anniversaire et entremets sur commande | Ju&amp;Jum's">
+  <meta property="og:description" content="Layer cakes, number cakes, entremets et tartes : des idées pour votre gâteau d'anniversaire sur commande, près de Saint-Girons et Saint-Gaudens. Sur devis.">
+  <meta property="og:url" content="https://juandjums.fr/creations.html">
+  <meta property="og:image" content="https://juandjums.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="[ALT À COMPLÉTER] Une création de Ju&amp;Jum's">
+  <meta property="og:image:alt" content="Logo Ju&amp;Jum's à côté d'un entremets individuel framboise et pistache">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#faf8f5">
@@ -29,6 +30,14 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
+
+  <!-- Fil d'Ariane pour Google (Accueil > Mes créations) -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://juandjums.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "Mes créations", "item": "https://juandjums.fr/creations.html" }
+  ] }
+  </script>
 </head>
 <body class="theme-accueil page-creations">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -36,8 +45,8 @@
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="index.html" data-brand>
-        <!-- LOGO couleur : assets/images/logo/logo.png (si le fichier manque, le nom s'affiche en texte). -->
-        <img class="brand__logo" src="assets/images/logo/logo.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+        <!-- LOGO couleur : assets/images/logo/logo.webp (si le fichier manque, le nom s'affiche en texte). -->
+        <img class="brand__logo" src="assets/images/logo/logo.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
         <span class="brand__wordmark">Ju&amp;Jum's</span>
         <span class="brand__tagline">Pâtisserie artisanale</span>
       </a>
@@ -68,7 +77,7 @@
     <section class="page-hero" aria-labelledby="page-title">
       <div class="container page-hero__inner">
         <h1 id="page-title">Mes <em>créations</em></h1>
-        <p class="lead page-hero__lead">Je travaille à la demande, sans liste de gâteaux ni tarifs fixes. Ces réalisations sont là pour vous inspirer&nbsp;: dites-moi ce qui vous ferait plaisir, je m'adapte dans la limite du possible et je vous envoie un devis.</p>
+        <p class="lead page-hero__lead">Gâteaux d'anniversaire personnalisés, entremets, tartes&nbsp;: je travaille à la demande, sans liste de gâteaux ni tarifs fixes. Ces réalisations sont là pour vous inspirer&nbsp;: dites-moi ce qui vous ferait plaisir, je m'adapte dans la limite du possible et je vous envoie un devis.</p>
         <!-- Menu des catégories : un lien par partie de la page (l'adresse après # = l'id de la <section>) -->
         <nav class="categories" aria-label="Catégories de créations">
           <ul class="categories__list">
@@ -95,7 +104,10 @@
           <!-- Composition déduite de la photo à la coupe : à faire valider par Laurie (aussi dans index.html, section 3) -->
           <article class="creation reveal" id="la-noisette">
             <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/accueil/coupe-3-entier.jpg" alt="Deux entremets en forme de noisette, entiers : coque couleur noisette striée et base claire au relief irrégulier, posés sur un plateau en bois" width="1080" height="1080" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/coupe-3-entier-500.avif 500w, assets/images/web/accueil/coupe-3-entier-800.avif 800w, assets/images/web/accueil/coupe-3-entier.avif 1080w" sizes="(min-width: 75em) 490px, (min-width: 48em) 56vw, (min-width: 40em) 112vw, 38vw">
+                <img src="assets/images/accueil/coupe-3-entier.jpg" alt="Deux entremets en forme de noisette, entiers : coque couleur noisette striée et base claire au relief irrégulier, posés sur un plateau en bois" width="1080" height="1080" fetchpriority="high">
+              </picture>
             </figure>
             <h3 class="creation__title">La noisette, <em>chocolat noisette</em></h3>
             <p class="creation__desc">Un entremets en trompe-l'œil&nbsp;: on croirait une vraie noisette, jusqu'à la première cuillère.</p>
@@ -115,7 +127,10 @@
                Si la recette contient du rhum, indiquez-le. -->
           <article class="creation reveal" id="le-citron" style="--d:1">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/accueil/coupe-4-entier.jpg" alt="Entremets en forme de citron, entier : coque jaune perlée de gouttelettes, posée sur un biscuit croustillant doré" width="1080" height="1080" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/coupe-4-entier-500.avif 500w, assets/images/web/accueil/coupe-4-entier-800.avif 800w, assets/images/web/accueil/coupe-4-entier.avif 1080w" sizes="(min-width: 75em) 490px, (min-width: 48em) 56vw, (min-width: 40em) 112vw, 38vw">
+                <img src="assets/images/accueil/coupe-4-entier.jpg" alt="Entremets en forme de citron, entier : coque jaune perlée de gouttelettes, posée sur un biscuit croustillant doré" width="1080" height="1080" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le citron, <em>façon mojito</em></h3>
             <p class="creation__desc">Un citron plus vrai que nature, à la fraîcheur d'un mojito&nbsp;: acidulé, léger et surprenant à la coupe.</p>
@@ -134,7 +149,10 @@
           <!-- Composition déduite de la photo à la coupe : à faire valider par Laurie (aussi dans index.html, section 3) -->
           <article class="creation reveal" id="la-framboise" style="--d:2">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/accueil/coupe-5-portrait.jpg" alt="Entremets en forme de framboise, entier : coque veloutée rose framboise, posée sur un support noir" width="800" height="1000" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/coupe-5-portrait-500.avif 500w, assets/images/web/accueil/coupe-5-portrait.avif 800w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/coupe-5-portrait.jpg" alt="Entremets en forme de framboise, entier : coque veloutée rose framboise, posée sur un support noir" width="800" height="1000" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">La framboise, <em>pistache framboise</em></h3>
             <p class="creation__desc">Sous sa robe veloutée, la douceur de la pistache et un cœur de framboise bien fruité.</p>
@@ -168,7 +186,10 @@
 
           <article class="creation reveal" id="poire-caramel-pecan">
             <figure class="media media--square" data-tone="vanille">
-              <img src="assets/images/accueil/coupe-2-entier.jpg" alt="Entremets poire, caramel et noix de pécan, entier, habillé de mousse cannelée et décoré de noix de pécan et d'une pensée violette" width="1200" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/coupe-2-entier-500.avif 500w, assets/images/web/accueil/coupe-2-entier-800.avif 800w, assets/images/web/accueil/coupe-2-entier.avif 1200w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/coupe-2-entier.jpg" alt="Entremets poire, caramel et noix de pécan, entier, habillé de mousse cannelée et décoré de noix de pécan et d'une pensée violette" width="1200" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Poire, caramel <em>et noix de pécan</em></h3>
             <p class="creation__desc">Un mariage réconfortant entre la douceur de la poire, l'intensité du caramel et la gourmandise de la noix de pécan.</p>
@@ -187,7 +208,10 @@
 
           <article class="creation reveal" id="caramel-banane-speculoos" style="--d:1">
             <figure class="media media--square" data-tone="caramel">
-              <img src="assets/images/accueil/coupe-1-entier.jpg" alt="Entremets caramel, banane et spéculoos, entier : glaçage caramel strié, chantilly mascarpone et éclats de spéculoos" width="1200" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/coupe-1-entier-500.avif 500w, assets/images/web/accueil/coupe-1-entier-800.avif 800w, assets/images/web/accueil/coupe-1-entier.avif 1200w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/coupe-1-entier.jpg" alt="Entremets caramel, banane et spéculoos, entier : glaçage caramel strié, chantilly mascarpone et éclats de spéculoos" width="1200" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Caramel, banane <em>et spéculoos</em></h3>
             <p class="creation__desc">Un joli mariage de douceur, de caramel et de spéculoos&nbsp;: une petite bombe de gourmandise.</p>
@@ -206,7 +230,10 @@
 
           <article class="creation reveal" id="tartelette-chocolat" style="--d:2">
             <figure class="media media--square" data-tone="chocolat">
-              <img src="assets/images/creations/individuel-tartelette-chocolat.jpg" alt="Tartelettes au chocolat, surmontées d'un ruban de crème ondulé et d'éclats croquants" width="1080" height="1080" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/individuel-tartelette-chocolat-500.avif 500w, assets/images/web/creations/individuel-tartelette-chocolat-800.avif 800w, assets/images/web/creations/individuel-tartelette-chocolat.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/individuel-tartelette-chocolat.jpg" alt="Tartelettes au chocolat, surmontées d'un ruban de crème ondulé et d'éclats croquants" width="1080" height="1080" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Tartelette chocolat, <em>praliné et vanille</em></h3>
             <p class="creation__desc">Du croquant, du fondant et un ruban de ganache à la vanille&nbsp;: le chocolat en version ultra-gourmande.</p>
@@ -224,7 +251,10 @@
 
           <article class="creation reveal" id="framboise-pistache">
             <figure class="media media--square" data-tone="framboise">
-              <img src="assets/images/creations/individuel-framboise-pistache.jpg" alt="Entremets individuel rouge brillant entre deux sablés, surmonté de rosaces à la pistache, d'une framboise et de pistaches" width="1080" height="1080" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/individuel-framboise-pistache-500.avif 500w, assets/images/web/creations/individuel-framboise-pistache-800.avif 800w, assets/images/web/creations/individuel-framboise-pistache.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/individuel-framboise-pistache.jpg" alt="Entremets individuel rouge brillant entre deux sablés, surmonté de rosaces à la pistache, d'une framboise et de pistaches" width="1080" height="1080" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Framboise <em>et pistache</em></h3>
             <p class="creation__desc">Un équilibre entre le fondant, le fruité et le croquant, avec la pointe d'acidité de la framboise.</p>
@@ -242,7 +272,10 @@
 
           <article class="creation reveal" id="la-pop-tart" style="--d:1">
             <figure class="media media--square" data-tone="vanille">
-              <img src="assets/images/creations/individuel-pop-tart.jpg" alt="Tartelette dorée garnie de crème et couverte de pop-corn, servie sur une assiette à motifs dorés" width="1080" height="1080" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/individuel-pop-tart-500.avif 500w, assets/images/web/creations/individuel-pop-tart-800.avif 800w, assets/images/web/creations/individuel-pop-tart.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/individuel-pop-tart.jpg" alt="Tartelette dorée garnie de crème et couverte de pop-corn, servie sur une assiette à motifs dorés" width="1080" height="1080" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">La <em>Pop'Tart</em></h3>
             <p class="creation__desc">Des saveurs réconfortantes de caramel et de noisette, sous une belle montagne de pop-corn.</p>
@@ -276,7 +309,10 @@
 
           <article class="creation reveal" id="layer-ourson">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/layer-ourson-rose.jpg" alt="Layer cake rose et crème surmonté d'un ourson brun au nœud rose et d'un chiffre 1, décoré de perles dorées et d'un prénom en lettres roses" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-ourson-rose-500.avif 500w, assets/images/web/creations/layer-ourson-rose-800.avif 800w, assets/images/web/creations/layer-ourson-rose.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-ourson-rose.jpg" alt="Layer cake rose et crème surmonté d'un ourson brun au nœud rose et d'un chiffre 1, décoré de perles dorées et d'un prénom en lettres roses" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">L'ourson <em>au nœud rose</em></h3>
             <p class="creation__desc">Un dégradé de rose, des perles dorées et un petit ourson tout doux, pour souffler la première bougie.</p>
@@ -285,7 +321,10 @@
 
           <article class="creation reveal" id="layer-jouets" style="--d:1">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/layer-jouets.jpg" alt="Layer cake blanc à taches noires décoré de figurines de cow-boy, de dinosaure et de cochon tirelire, d'ailes vertes et violettes et d'une étoile de shérif" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-jouets-500.avif 500w, assets/images/web/creations/layer-jouets-800.avif 800w, assets/images/web/creations/layer-jouets.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-jouets.jpg" alt="Layer cake blanc à taches noires décoré de figurines de cow-boy, de dinosaure et de cochon tirelire, d'ailes vertes et violettes et d'une étoile de shérif" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le coffre <em>à jouets</em></h3>
             <p class="creation__desc">Un cow-boy, un dinosaure et un cochon tirelire réunis sur un gâteau tacheté, avec son étoile de shérif.</p>
@@ -294,7 +333,10 @@
 
           <article class="creation reveal" id="layer-ile-tropicale" style="--d:2">
             <figure class="media media--portrait" data-tone="pistache">
-              <img src="assets/images/creations/layer-ile-tropicale.jpg" alt="Layer cake crème au coulant bleu, décoré de deux petites créatures rose et bleue, de feuilles de monstera et de perles" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-ile-tropicale-500.avif 500w, assets/images/web/creations/layer-ile-tropicale-800.avif 800w, assets/images/web/creations/layer-ile-tropicale.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-ile-tropicale.jpg" alt="Layer cake crème au coulant bleu, décoré de deux petites créatures rose et bleue, de feuilles de monstera et de perles" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">L'île <em>tropicale</em></h3>
             <p class="creation__desc">Un coulant bleu lagon, des perles nacrées et des feuilles de monstera pour un anniversaire au soleil.</p>
@@ -303,7 +345,10 @@
 
           <article class="creation reveal" id="layer-flocons">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/layer-flocons.jpg" alt="Layer cake blanc et bleu glacier décoré de flocons, d'une figurine en robe bleue et d'un bonhomme de neige" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-flocons-500.avif 500w, assets/images/web/creations/layer-flocons-800.avif 800w, assets/images/web/creations/layer-flocons.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-flocons.jpg" alt="Layer cake blanc et bleu glacier décoré de flocons, d'une figurine en robe bleue et d'un bonhomme de neige" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le royaume <em>de glace</em></h3>
             <p class="creation__desc">Des flocons, des rosaces bleu glacier et un bonhomme de neige souriant, pour une fête en plein hiver.</p>
@@ -312,7 +357,10 @@
 
           <article class="creation reveal" id="layer-chateau" style="--d:1">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/layer-chateau.jpg" alt="Layer cake crème au coulant rose, décoré de trois figurines de princesses, d'un château, de papillons et d'un macaron" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-chateau-500.avif 500w, assets/images/web/creations/layer-chateau-800.avif 800w, assets/images/web/creations/layer-chateau.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-chateau.jpg" alt="Layer cake crème au coulant rose, décoré de trois figurines de princesses, d'un château, de papillons et d'un macaron" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le château <em>des princesses</em></h3>
             <p class="creation__desc">Un coulant rose vif, un château, des papillons et un macaron, pour un anniversaire de conte de fées.</p>
@@ -321,7 +369,10 @@
 
           <article class="creation reveal" id="layer-super-heros" style="--d:2">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/layer-super-heros.jpg" alt="Layer cake blanc et rouge décoré de trois figurines de super-héros et de toiles d'araignée noires" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-super-heros-500.avif 500w, assets/images/web/creations/layer-super-heros-800.avif 800w, assets/images/web/creations/layer-super-heros.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-super-heros.jpg" alt="Layer cake blanc et rouge décoré de trois figurines de super-héros et de toiles d'araignée noires" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Les <em>super-héros</em></h3>
             <p class="creation__desc">Des toiles d'araignée, du rouge, du bleu et trois héros prêts à sauver le goûter.</p>
@@ -330,7 +381,10 @@
 
           <article class="creation reveal" id="layer-foret-enneigee">
             <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/creations/layer-foret-enneigee.jpg" alt="Layer cake ivoire décoré de faons et d'une maison façon pain d'épices, de sapins enneigés, de pommes de pin et de flocons" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-foret-enneigee-500.avif 500w, assets/images/web/creations/layer-foret-enneigee-800.avif 800w, assets/images/web/creations/layer-foret-enneigee.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/layer-foret-enneigee.jpg" alt="Layer cake ivoire décoré de faons et d'une maison façon pain d'épices, de sapins enneigés, de pommes de pin et de flocons" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">La forêt <em>enneigée</em></h3>
             <p class="creation__desc">Des faons, des sapins et une petite maison façon pain d'épices, entre flocons et pommes de pin.</p>
@@ -354,7 +408,10 @@
 
           <article class="creation reveal" id="number-5">
             <figure class="media media--9x10" data-tone="chocolat">
-              <img src="assets/images/creations/number-5.jpg" alt="Number cake en forme de 5, crème pochée brune, macarons bleus, étoiles jaunes, billes colorées et prénom en lettres multicolores" width="1080" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/number-5-500.avif 500w, assets/images/web/creations/number-5-800.avif 800w, assets/images/web/creations/number-5.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/number-5.jpg" alt="Number cake en forme de 5, crème pochée brune, macarons bleus, étoiles jaunes, billes colorées et prénom en lettres multicolores" width="1080" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le 5 <em>façon jeu vidéo</em></h3>
             <p class="creation__desc">Des macarons bleus, des étoiles souriantes et des billes de toutes les couleurs sur une crème bien gourmande.</p>
@@ -363,7 +420,10 @@
 
           <article class="creation reveal" id="number-6" style="--d:1">
             <figure class="media media--9x10" data-tone="vanille">
-              <img src="assets/images/creations/number-6.jpg" alt="Number cake en forme de 6, biscuit au chocolat et crème blanche, décoré de chocolats, de biscuits et de papillons roses et dorés" width="1080" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/number-6-500.avif 500w, assets/images/web/creations/number-6-800.avif 800w, assets/images/web/creations/number-6.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/number-6.jpg" alt="Number cake en forme de 6, biscuit au chocolat et crème blanche, décoré de chocolats, de biscuits et de papillons roses et dorés" width="1080" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le 6 <em>aux papillons</em></h3>
             <p class="creation__desc">Biscuit au chocolat et crème vanillée, sous une envolée de papillons roses et dorés et de petits chocolats.</p>
@@ -372,7 +432,10 @@
 
           <article class="creation reveal" id="number-18" style="--d:2">
             <figure class="media media--9x10" data-tone="caramel">
-              <img src="assets/images/creations/number-18.jpg" alt="Number cake en forme de 18, rosaces de crème, noisettes et chocolats, décoré de silhouettes noires sur les thèmes du rugby et de la chasse" width="1080" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/number-18-500.avif 500w, assets/images/web/creations/number-18-800.avif 800w, assets/images/web/creations/number-18.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/number-18.jpg" alt="Number cake en forme de 18, rosaces de crème, noisettes et chocolats, décoré de silhouettes noires sur les thèmes du rugby et de la chasse" width="1080" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le 18 <em>rugby et chasse</em></h3>
             <p class="creation__desc">Deux passions sur un même gâteau, entre rosaces de crème, noisettes et petits chocolats.</p>
@@ -381,7 +444,10 @@
 
           <article class="creation reveal" id="number-50">
             <figure class="media media--9x10" data-tone="framboise">
-              <img src="assets/images/creations/number-50.jpg" alt="Deux number cakes formant le nombre 50 : un 5 à la crème blanche et aux fraises, un 0 à la crème brune, décorés de macarons et de marguerites" width="1080" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/number-50-500.avif 500w, assets/images/web/creations/number-50-800.avif 800w, assets/images/web/creations/number-50.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/number-50.jpg" alt="Deux number cakes formant le nombre 50 : un 5 à la crème blanche et aux fraises, un 0 à la crème brune, décorés de macarons et de marguerites" width="1080" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le 50 <em>en duo</em></h3>
             <p class="creation__desc">Un 5 couvert de fraises, un 0 au décor chocolaté, et des marguerites et des macarons pour les réunir.</p>
@@ -390,7 +456,10 @@
 
           <article class="creation reveal" id="number-8" style="--d:1">
             <figure class="media media--9x10" data-tone="chocolat">
-              <img src="assets/images/creations/number-8.jpg" alt="Number cake en forme de 8, crème pochée brune et blanche, décoré de gerberas fuchsia et orange, de feuilles d'eucalyptus et d'un papillon blanc" width="1080" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/number-8-500.avif 500w, assets/images/web/creations/number-8-800.avif 800w, assets/images/web/creations/number-8.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/number-8.jpg" alt="Number cake en forme de 8, crème pochée brune et blanche, décoré de gerberas fuchsia et orange, de feuilles d'eucalyptus et d'un papillon blanc" width="1080" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le 8 <em>aux gerberas</em></h3>
             <p class="creation__desc">De grandes fleurs fuchsia et orange, un peu d'eucalyptus et un papillon posé sur les rosaces de crème.</p>
@@ -399,7 +468,10 @@
 
           <article class="creation reveal" id="number-30" style="--d:2">
             <figure class="media media--9x10" data-tone="caramel">
-              <img src="assets/images/creations/number-30.jpg" alt="Deux number cakes formant le nombre 30, crème pochée brune, noisettes, macarons, chocolats et touches dorées" width="1080" height="1200" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/number-30-500.avif 500w, assets/images/web/creations/number-30-800.avif 800w, assets/images/web/creations/number-30.avif 1080w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/number-30.jpg" alt="Deux number cakes formant le nombre 30, crème pochée brune, noisettes, macarons, chocolats et touches dorées" width="1080" height="1200" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le 30 <em>aux noisettes</em></h3>
             <p class="creation__desc">Des noisettes, des macarons et des touches dorées sur une crème pochée en vagues régulières.</p>
@@ -416,15 +488,18 @@
         <div class="section-head">
           <h2 class="section-title" id="autres-title">Les autres <em>créations.</em></h2>
         </div>
-        <!-- CRÉATIONS : les mêmes photos et descriptions que la page d'accueil (galerie,
-             gâteaux « à la coupe » et grille Instagram), chaque gâteau une seule fois.
+        <!-- CRÉATIONS : photos de galerie (assets/images/accueil/galerie-*.jpg),
+             de la grille Instagram de l'accueil et de creations/, chaque gâteau une seule fois.
              Les noms des photos Instagram sont proposés d'après la photo : adaptez-les.
              Les seize dernières cartes (à partir du fraisier) ont leurs propres photos, dans assets/images/creations/. -->
         <div class="creations-grid">
 
           <article class="creation reveal" id="fruits-rouges-fleurs">
             <figure class="media media--portrait" data-tone="griotte">
-              <img src="assets/images/accueil/galerie-3.jpg" alt="Gâteau glacé rouge, couronné de rosaces de crème et de fleurs" width="800" height="1000" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/galerie-3-500.avif 500w, assets/images/web/accueil/galerie-3.avif 800w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/galerie-3.jpg" alt="Gâteau glacé rouge, couronné de rosaces de crème et de fleurs" width="800" height="1000" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Fruits rouges &amp; fleurs</h3>
             <p class="creation__desc">Un gâteau glacé rouge, couronné de rosaces de crème et de fleurs.</p>
@@ -433,7 +508,10 @@
 
           <article class="creation reveal" id="rouge-framboise" style="--d:1">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/instagram/insta-2.jpg" alt="Entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises" width="800" height="800" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/instagram/insta-2-500.avif 500w, assets/images/web/instagram/insta-2.avif 800w" sizes="(min-width: 75em) 490px, (min-width: 48em) 56vw, (min-width: 40em) 112vw, 38vw">
+                <img src="assets/images/instagram/insta-2.jpg" alt="Entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises" width="800" height="800" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Rouge framboise</h3>
             <p class="creation__desc">Un entremets framboise et pistache au glaçage rouge brillant, à la fois acidulé, doux et gourmand.</p>
@@ -442,7 +520,10 @@
 
           <article class="creation reveal" id="couronne-fruits-frais" style="--d:2">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/accueil/galerie-2.jpg" alt="Gâteau aux fruits frais et rosaces de crème, noué d'un ruban rouge" width="800" height="1000" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/galerie-2-500.avif 500w, assets/images/web/accueil/galerie-2.avif 800w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/galerie-2.jpg" alt="Gâteau aux fruits frais et rosaces de crème, noué d'un ruban rouge" width="800" height="1000" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Couronne de fruits frais</h3>
             <p class="creation__desc">Un gâteau aux fruits frais et rosaces de crème, noué d'un ruban rouge.</p>
@@ -451,7 +532,10 @@
 
           <article class="creation reveal" id="gateau-figue">
             <figure class="media media--portrait" data-tone="pistache">
-              <img src="assets/images/accueil/galerie-1.jpg" alt="Entremets figue et noisette, crème striée de violet, surmonté d'une figue fraîche et d'une noisette" width="800" height="1000" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/galerie-1-500.avif 500w, assets/images/web/accueil/galerie-1.avif 800w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/galerie-1.jpg" alt="Entremets figue et noisette, crème striée de violet, surmonté d'une figue fraîche et d'une noisette" width="800" height="1000" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Entremets figue &amp; noisette</h3>
             <p class="creation__desc">Un mariage automnal, doux et fruité, sous une crème striée de violet et une figue fraîche.</p>
@@ -460,7 +544,10 @@
 
           <article class="creation reveal" id="renard-automne" style="--d:1">
             <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/accueil/galerie-6.jpg" alt="Gâteau d'automne décoré de renards, de feuilles et de glands en sucre" width="800" height="1000" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/galerie-6-500.avif 500w, assets/images/web/accueil/galerie-6.avif 800w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/galerie-6.jpg" alt="Gâteau d'automne décoré de renards, de feuilles et de glands en sucre" width="800" height="1000" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le renard d'automne</h3>
             <p class="creation__desc">Un gâteau d'automne décoré de renards, de feuilles et de glands en sucre.</p>
@@ -469,7 +556,10 @@
 
           <article class="creation reveal" id="coeur-just-married" style="--d:2">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/accueil/galerie-5.jpg" alt="Gâteau en forme de cœur « Just Married », décoré de rosaces de crème" width="800" height="1000" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/galerie-5-500.avif 500w, assets/images/web/accueil/galerie-5.avif 800w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/accueil/galerie-5.jpg" alt="Gâteau en forme de cœur « Just Married », décoré de rosaces de crème" width="800" height="1000" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Cœur Just Married</h3>
             <p class="creation__desc">Un gâteau en forme de cœur «&nbsp;Just Married&nbsp;», décoré de rosaces de crème.</p>
@@ -478,7 +568,10 @@
 
           <article class="creation reveal" id="eclairs-chocolat-cafe">
             <figure class="media media--portrait" data-tone="chocolat">
-              <img src="assets/images/instagram/insta-5.jpg" alt="Éclairs au chocolat et au café coupés, laissant voir leur crème" width="800" height="800" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/instagram/insta-5-500.avif 500w, assets/images/web/instagram/insta-5.avif 800w" sizes="(min-width: 75em) 490px, (min-width: 48em) 56vw, (min-width: 40em) 112vw, 38vw">
+                <img src="assets/images/instagram/insta-5.jpg" alt="Éclairs au chocolat et au café coupés, laissant voir leur crème" width="800" height="800" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Éclairs chocolat &amp; café</h3>
             <p class="creation__desc">Une pâte à choux généreuse et des ganaches montées aériennes, au chocolat au lait ou au café.</p>
@@ -487,7 +580,10 @@
 
           <article class="creation reveal" id="buffet-douceurs" style="--d:1">
             <figure class="media media--portrait" data-tone="chocolat">
-              <img src="assets/images/instagram/insta-1.jpg" alt="Assortiment de verrines, tartelettes meringuées et petits gâteaux au chocolat" width="800" height="800" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/instagram/insta-1-500.avif 500w, assets/images/web/instagram/insta-1.avif 800w" sizes="(min-width: 75em) 490px, (min-width: 48em) 56vw, (min-width: 40em) 112vw, 38vw">
+                <img src="assets/images/instagram/insta-1.jpg" alt="Assortiment de verrines, tartelettes meringuées et petits gâteaux au chocolat" width="800" height="800" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Buffet de douceurs</h3>
             <p class="creation__desc">Un assortiment de verrines, de tartelettes meringuées et de petits gâteaux au chocolat.</p>
@@ -496,7 +592,10 @@
 
           <article class="creation reveal" id="pieces-montees-macarons" style="--d:2">
             <figure class="media media--portrait" data-tone="pistache">
-              <img src="assets/images/instagram/insta-8.jpg" alt="Deux pièces montées de macarons roses, verts et ivoire" width="800" height="800" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/instagram/insta-8-500.avif 500w, assets/images/web/instagram/insta-8.avif 800w" sizes="(min-width: 75em) 490px, (min-width: 48em) 56vw, (min-width: 40em) 112vw, 38vw">
+                <img src="assets/images/instagram/insta-8.jpg" alt="Deux pièces montées de macarons roses, verts et ivoire" width="800" height="800" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Pièces montées de macarons</h3>
             <p class="creation__desc">Deux pièces montées de macarons aux parfums vanille, chocolat et café.</p>
@@ -505,7 +604,10 @@
 
           <article class="creation reveal" id="fraisier">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/autre-fraisier.jpg" alt="Fraisier entouré de fraises coupées, crème blanche pochée en vagues et fraises fraîches au centre" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-fraisier-500.avif 500w, assets/images/web/creations/autre-fraisier-800.avif 800w, assets/images/web/creations/autre-fraisier.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-fraisier.jpg" alt="Fraisier entouré de fraises coupées, crème blanche pochée en vagues et fraises fraîches au centre" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Le fraisier</h3>
             <p class="creation__desc">Une ronde de fraises, une crème pochée en vagues et quelques fruits frais au centre.</p>
@@ -514,7 +616,10 @@
 
           <article class="creation reveal" id="tarte-citron-meringuee" style="--d:1">
             <figure class="media media--portrait" data-tone="citron">
-              <img src="assets/images/creations/autre-tarte-citron.jpg" alt="Tarte à la pâte dorée couverte de meringue, de zestes de citron et de pétales de rose" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-tarte-citron-500.avif 500w, assets/images/web/creations/autre-tarte-citron-800.avif 800w, assets/images/web/creations/autre-tarte-citron.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-tarte-citron.jpg" alt="Tarte à la pâte dorée couverte de meringue, de zestes de citron et de pétales de rose" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Tarte citron meringuée</h3>
             <p class="creation__desc">Une pâte bien dorée, une meringue généreuse, des zestes de citron et des pétales de rose.</p>
@@ -523,7 +628,10 @@
 
           <article class="creation reveal" id="tarte-fruits" style="--d:2">
             <figure class="media media--portrait" data-tone="pistache">
-              <img src="assets/images/creations/autre-tarte-fruits.jpg" alt="Grande tarte couverte de figues, de raisins, de framboises, de myrtilles et de fruits jaunes" width="590" height="738" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-tarte-fruits-500.avif 500w, assets/images/web/creations/autre-tarte-fruits.avif 590w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-tarte-fruits.jpg" alt="Grande tarte couverte de figues, de raisins, de framboises, de myrtilles et de fruits jaunes" width="590" height="738" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Tarte aux fruits frais</h3>
             <p class="creation__desc">Figues, raisins, framboises, myrtilles et fruits jaunes, sur une pâte bien dorée.</p>
@@ -532,7 +640,10 @@
 
           <article class="creation reveal" id="saint-honore">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/autre-saint-honore.jpg" alt="Grand gâteau rectangulaire bordé de choux craquelin, crème blanche pochée en pétales, perles et message d'anniversaire dorés" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-saint-honore-500.avif 500w, assets/images/web/creations/autre-saint-honore-800.avif 800w, assets/images/web/creations/autre-saint-honore.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-saint-honore.jpg" alt="Grand gâteau rectangulaire bordé de choux craquelin, crème blanche pochée en pétales, perles et message d'anniversaire dorés" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Saint-honoré à partager</h3>
             <p class="creation__desc">Des choux craquelin tout autour d'une crème pochée en pétales, avec un message doré à votre image.</p>
@@ -541,7 +652,10 @@
 
           <article class="creation reveal" id="chocolat-noisettes" style="--d:1">
             <figure class="media media--portrait" data-tone="chocolat">
-              <img src="assets/images/creations/autre-chocolat-noisettes.jpg" alt="Gâteau à deux étages de biscuit brun et de crème blanche, décoré de barres chocolatées, de noisettes et de billes dorées" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-chocolat-noisettes-500.avif 500w, assets/images/web/creations/autre-chocolat-noisettes-800.avif 800w, assets/images/web/creations/autre-chocolat-noisettes.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-chocolat-noisettes.jpg" alt="Gâteau à deux étages de biscuit brun et de crème blanche, décoré de barres chocolatées, de noisettes et de billes dorées" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Chocolat &amp; noisettes</h3>
             <p class="creation__desc">Un biscuit brun, des dômes de crème, des barres chocolatées et des noisettes entières.</p>
@@ -550,7 +664,10 @@
 
           <article class="creation reveal" id="coeur-vingtaine" style="--d:2">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/autre-coeur-vingtaine.jpg" alt="Gâteau en forme de cœur à la crème grise, bordé de rosaces, décoré de fleurs et de l'inscription noire « RIP 20s »" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-coeur-vingtaine-500.avif 500w, assets/images/web/creations/autre-coeur-vingtaine-800.avif 800w, assets/images/web/creations/autre-coeur-vingtaine.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-coeur-vingtaine.jpg" alt="Gâteau en forme de cœur à la crème grise, bordé de rosaces, décoré de fleurs et de l'inscription noire « RIP 20s »" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Adieu la vingtaine</h3>
             <p class="creation__desc">Un cœur gris orage piqué de fleurs, pour fêter ses trente ans avec humour.</p>
@@ -559,7 +676,10 @@
 
           <article class="creation reveal" id="framboises-en-fleurs">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/autre-framboises-fleurs.jpg" alt="Gâteau entouré de framboises, couvert de rosaces de crème et décoré de roses fuchsia et d'un gerbera orange" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-framboises-fleurs-500.avif 500w, assets/images/web/creations/autre-framboises-fleurs-800.avif 800w, assets/images/web/creations/autre-framboises-fleurs.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-framboises-fleurs.jpg" alt="Gâteau entouré de framboises, couvert de rosaces de crème et décoré de roses fuchsia et d'un gerbera orange" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Framboises en fleurs</h3>
             <p class="creation__desc">Des framboises tout autour, des rosaces de crème et un bouquet de roses et de gerbera.</p>
@@ -568,7 +688,10 @@
 
           <article class="creation reveal" id="caramel-noisettes" style="--d:1">
             <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/creations/autre-caramel-noisettes.jpg" alt="Gâteau lisse couleur caramel, couronné de crème et d'éclats de noisette, décoré de feuilles en chocolat et de pensées jaunes et violettes" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-caramel-noisettes-500.avif 500w, assets/images/web/creations/autre-caramel-noisettes-800.avif 800w, assets/images/web/creations/autre-caramel-noisettes.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-caramel-noisettes.jpg" alt="Gâteau lisse couleur caramel, couronné de crème et d'éclats de noisette, décoré de feuilles en chocolat et de pensées jaunes et violettes" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Caramel &amp; noisettes</h3>
             <p class="creation__desc">Une robe couleur caramel, des éclats de noisette, des feuilles en chocolat et des pensées.</p>
@@ -577,7 +700,10 @@
 
           <article class="creation reveal" id="saint-honore-framboise" style="--d:2">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/autre-saint-honore-framboise.jpg" alt="Saint-honoré rond : choux au craquelin rouge, crème blanche pochée en pétales, framboises et éclats de pistache" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-saint-honore-framboise-500.avif 500w, assets/images/web/creations/autre-saint-honore-framboise-800.avif 800w, assets/images/web/creations/autre-saint-honore-framboise.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-saint-honore-framboise.jpg" alt="Saint-honoré rond : choux au craquelin rouge, crème blanche pochée en pétales, framboises et éclats de pistache" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Saint-honoré framboise</h3>
             <p class="creation__desc">Des choux au craquelin rouge, une crème pochée en pétales, des framboises et des pistaches.</p>
@@ -586,7 +712,10 @@
 
           <article class="creation reveal" id="charlotte-fruits">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/autre-charlotte-fruits.jpg" alt="Charlotte entourée de biscuits à la cuillère, garnie de crème, de cerises, de fraises, de raisins et d'abricots" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-charlotte-fruits-500.avif 500w, assets/images/web/creations/autre-charlotte-fruits-800.avif 800w, assets/images/web/creations/autre-charlotte-fruits.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-charlotte-fruits.jpg" alt="Charlotte entourée de biscuits à la cuillère, garnie de crème, de cerises, de fraises, de raisins et d'abricots" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Charlotte aux fruits</h3>
             <p class="creation__desc">Des biscuits à la cuillère, une couronne de crème, des cerises, des fraises, du raisin et des abricots.</p>
@@ -595,7 +724,10 @@
 
           <article class="creation reveal" id="entremets-poire-pecan" style="--d:1">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/autre-poire-pecan.jpg" alt="Entremets couvert de rosaces de crème, décoré de noix de pécan, de pétales rouges en forme de cœur et de deux fleurs" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-poire-pecan-500.avif 500w, assets/images/web/creations/autre-poire-pecan-800.avif 800w, assets/images/web/creations/autre-poire-pecan.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-poire-pecan.jpg" alt="Entremets couvert de rosaces de crème, décoré de noix de pécan, de pétales rouges en forme de cœur et de deux fleurs" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Entremets poire &amp; pécan</h3>
             <p class="creation__desc">Biscuit pécan, croustillant praliné pécan, insert caramel et mousse légère à la poire.</p>
@@ -604,7 +736,10 @@
 
           <article class="creation reveal" id="tarte-citron-meringue-doree" style="--d:2">
             <figure class="media media--portrait" data-tone="citron">
-              <img src="assets/images/creations/autre-citron-flambe.jpg" alt="Tarte couverte d'une meringue en vagues dorée à la flamme, de quartiers de citron et de pétales bleus" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-citron-flambe-500.avif 500w, assets/images/web/creations/autre-citron-flambe-800.avif 800w, assets/images/web/creations/autre-citron-flambe.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-citron-flambe.jpg" alt="Tarte couverte d'une meringue en vagues dorée à la flamme, de quartiers de citron et de pétales bleus" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Tarte citron, meringue dorée</h3>
             <p class="creation__desc">Une meringue en vagues, dorée à la flamme, avec des quartiers de citron et des pétales bleus.</p>
@@ -613,7 +748,10 @@
 
           <article class="creation reveal" id="biscuit-creme-caramel">
             <figure class="media media--portrait" data-tone="caramel">
-              <img src="assets/images/creations/autre-caramel-fleuri.jpg" alt="Gâteau à la croûte de biscuit doré, garni de dômes de crème, de touches de caramel et de pétales bleus" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-caramel-fleuri-500.avif 500w, assets/images/web/creations/autre-caramel-fleuri-800.avif 800w, assets/images/web/creations/autre-caramel-fleuri.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-caramel-fleuri.jpg" alt="Gâteau à la croûte de biscuit doré, garni de dômes de crème, de touches de caramel et de pétales bleus" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Biscuit, crème &amp; caramel</h3>
             <p class="creation__desc">Une croûte de biscuit doré, des dômes de crème, des touches de caramel et des pétales bleus.</p>
@@ -622,7 +760,10 @@
 
           <article class="creation reveal" id="grand-saint-honore" style="--d:1">
             <figure class="media media--portrait" data-tone="framboise">
-              <img src="assets/images/creations/autre-grand-saint-honore.jpg" alt="Grand saint-honoré rectangulaire : choux au craquelin rouge, crème pochée en pétales, framboises, pistaches et fleurs jaunes" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-grand-saint-honore-500.avif 500w, assets/images/web/creations/autre-grand-saint-honore-800.avif 800w, assets/images/web/creations/autre-grand-saint-honore.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-grand-saint-honore.jpg" alt="Grand saint-honoré rectangulaire : choux au craquelin rouge, crème pochée en pétales, framboises, pistaches et fleurs jaunes" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Grand saint-honoré fleuri</h3>
             <p class="creation__desc">Une version rectangulaire à partager&nbsp;: choux rouges, framboises, pistaches et fleurs jaunes.</p>
@@ -631,7 +772,10 @@
 
           <article class="creation reveal" id="gateau-photo" style="--d:2">
             <figure class="media media--portrait" data-tone="chocolat">
-              <img src="assets/images/creations/autre-gateau-photo.jpg" alt="Gâteau rectangulaire portant une photo de joueur de rugby vu de dos et la mention « 18 ans », bordé de rosaces de crème, de noisettes et de chocolats" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-gateau-photo-500.avif 500w, assets/images/web/creations/autre-gateau-photo-800.avif 800w, assets/images/web/creations/autre-gateau-photo.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-gateau-photo.jpg" alt="Gâteau rectangulaire portant une photo de joueur de rugby vu de dos et la mention « 18 ans », bordé de rosaces de crème, de noisettes et de chocolats" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Gâteau photo</h3>
             <p class="creation__desc">Une photo au centre, entourée de rosaces de crème, de biscuits, de chocolat et de noisettes.</p>
@@ -640,7 +784,10 @@
 
           <article class="creation reveal" id="mignardises">
             <figure class="media media--portrait" data-tone="vanille">
-              <img src="assets/images/creations/autre-mignardises.jpg" alt="Assortiment de choux craquelin, de petites meringues aux framboises, de tartelettes aux fraises et de bouchées au chocolat et aux noisettes" width="1000" height="1250" loading="lazy">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-mignardises-500.avif 500w, assets/images/web/creations/autre-mignardises-800.avif 800w, assets/images/web/creations/autre-mignardises.avif 1000w" sizes="(min-width: 75em) 390px, (min-width: 48em) 45vw, (min-width: 40em) 90vw, 31vw">
+                <img src="assets/images/creations/autre-mignardises.jpg" alt="Assortiment de choux craquelin, de petites meringues aux framboises, de tartelettes aux fraises et de bouchées au chocolat et aux noisettes" width="1000" height="1250" loading="lazy">
+              </picture>
             </figure>
             <h3 class="creation__title">Boîte de mignardises</h3>
             <p class="creation__desc">Choux craquelin, meringues aux framboises, tartelettes aux fraises et bouchées au chocolat.</p>
@@ -656,7 +803,7 @@
       <div class="container bespoke">
         <div class="reveal" style="--d:1">
           <h2 class="section-title" id="bespoke-title">Vous avez une idée <em>bien précise&nbsp;?</em></h2>
-          <p class="lead">Un thème, une couleur ou un parfum d'enfance&nbsp;: je m'adapte à toutes les demandes, dans la limite du possible. Décrivez votre projet dans le formulaire, je vous réponds avec un devis. Je livre gratuitement dans un rayon de 40&nbsp;km autour de Betchat&nbsp;; sinon, le retrait se fait à mon atelier.</p>
+          <p class="lead">Un thème, une couleur ou un parfum d'enfance&nbsp;: je m'adapte à toutes les demandes, dans la limite du possible. Décrivez votre projet dans le formulaire, je vous réponds avec un devis. Je livre gratuitement dans un rayon de 40&nbsp;km autour de Betchat, par exemple à Saint-Girons, Salies-du-Salat, Cazères ou Saint-Gaudens&nbsp;; sinon, le retrait se fait à mon atelier.</p>
           <ul class="bespoke__list">
             <li>Gâteaux d'anniversaire à thème, pour petits et grands</li>
             <li>Gâteaux de baptême, aux couleurs de votre fête</li>
@@ -677,18 +824,22 @@
         <div class="note">
           <h2 class="note__title" id="allergens-title">Les allergènes <em>en pâtisserie</em></h2>
           <p>Mes créations sont préparées dans un atelier où les allergènes suivants peuvent être utilisés&nbsp;:</p>
-          <dl class="allergenes">
-            <div><dt>Gluten</dt><dd>Blé, seigle, orge, avoine, épeautre</dd></div>
-            <div><dt>Œufs</dt><dd>Blancs, jaunes, œufs entiers</dd></div>
-            <div><dt>Lait</dt><dd>Beurre, crème, lait, mascarpone, fromage blanc</dd></div>
-            <div><dt>Fruits à coque</dt><dd>Amandes, noisettes, pistaches, noix, noix de pécan, noix de cajou, noix de macadamia</dd></div>
-            <div><dt>Arachides</dt><dd>Cacahuètes, beurre de cacahuète</dd></div>
-            <div><dt>Soja</dt><dd>Lécithine de soja, chocolat</dd></div>
-            <div><dt>Sésame</dt><dd>Graines et pâte de sésame</dd></div>
-            <div><dt>Lupin</dt><dd>Farine de lupin</dd></div>
-            <div><dt>Sulfites</dt><dd>Certains fruits secs, fruits confits, préparations de fruits</dd></div>
-          </dl>
-          <p>Malgré tout le soin apporté, la présence de traces ne peut être exclue. La liste détaillée des allergènes de chaque création vous est communiquée avec le devis et reste disponible sur simple demande.</p>
+          <!-- Sur téléphone, ce bouton « + » déroule la liste ; ailleurs, elle est toujours affichée -->
+          <button class="note__bouton" type="button" data-deplier aria-expanded="false" aria-controls="allergenes-liste">Liste des allergènes</button>
+          <div class="note__suite" id="allergenes-liste">
+            <dl class="allergenes">
+              <div><dt>Gluten</dt><dd>Blé, seigle, orge, avoine, épeautre</dd></div>
+              <div><dt>Œufs</dt><dd>Blancs, jaunes, œufs entiers</dd></div>
+              <div><dt>Lait</dt><dd>Beurre, crème, lait, mascarpone, fromage blanc</dd></div>
+              <div><dt>Fruits à coque</dt><dd>Amandes, noisettes, pistaches, noix, noix de pécan, noix de cajou, noix de macadamia</dd></div>
+              <div><dt>Arachides</dt><dd>Cacahuètes, beurre de cacahuète</dd></div>
+              <div><dt>Soja</dt><dd>Lécithine de soja, chocolat</dd></div>
+              <div><dt>Sésame</dt><dd>Graines et pâte de sésame</dd></div>
+              <div><dt>Lupin</dt><dd>Farine de lupin</dd></div>
+              <div><dt>Sulfites</dt><dd>Certains fruits secs, fruits confits, préparations de fruits</dd></div>
+            </dl>
+            <p>Malgré tout le soin apporté, la présence de traces ne peut être exclue. La liste détaillée des allergènes de chaque création vous est communiquée avec le devis et reste disponible sur simple demande.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -700,8 +851,8 @@
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <a class="brand brand--footer" href="index.html" data-brand>
-            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.png -->
-            <img class="brand__logo" src="assets/images/logo/logo-footer.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.webp -->
+            <img class="brand__logo" src="assets/images/logo/logo-footer.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
             <span class="brand__wordmark">Ju&amp;Jum's</span>
             <span class="brand__tagline">Pâtisserie artisanale</span>
           </a>
@@ -742,5 +893,13 @@
       </div>
     </div>
   </footer>
+
+  <!-- ============ FICHE D'UNE CRÉATION (téléphone) ============
+       Sur téléphone, les créations sont par 3 : photo et nom seulement. En toucher une ouvre cette fenêtre
+       avec sa fiche complète. main.js la remplit tout seul à partir de la carte : rien à modifier ici. -->
+  <dialog class="fenetre fenetre--fiche" data-fiche>
+    <button class="fenetre__fermer" type="button" data-fermer aria-label="Fermer la fenêtre"><span aria-hidden="true">×</span></button>
+    <div class="fenetre__fiche" data-fiche-contenu></div>
+  </dialog>
 </body>
 </html>

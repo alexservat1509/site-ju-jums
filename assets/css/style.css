@@ -186,6 +186,7 @@ body {
 body.nav-open { overflow: hidden; }
 
 img, svg, video { display: block; max-width: 100%; height: auto; }
+picture { display: contents; }     /* la photo se place comme si elle était seule dans son cadre */
 
 h1, h2, h3, h4 {
   margin: 0 0 .5em;
@@ -285,13 +286,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Titres de toutes les pages (classe theme-accueil sur <body>, ou en-tête et texte des pages légales) :
    police Bagel Fat One, proche du lettrage du logo ; la partie accentuée passe au rose du logo,
    sans italique (la police n'en a pas). */
-:is(.theme-accueil main, .page-hero--legal, .prose) :is(h1, h2, h3) {
+:is(.theme-accueil main, .fenetre--fiche, .page-hero--legal, .prose) :is(h1, h2, h3) {
   font-family: var(--font-logo);
   font-weight: 400;
   letter-spacing: .01em;
   line-height: 1.12;
 }
-:is(.theme-accueil main, .page-hero--legal, .prose) :is(h1, h2, h3) em { font-style: normal; color: var(--logo-pink); }   /* contraste ≈ 4,7:1 sur le fond */
+:is(.theme-accueil main, .fenetre--fiche, .page-hero--legal, .prose) :is(h1, h2, h3) em { font-style: normal; color: var(--logo-pink); }   /* contraste ≈ 4,7:1 sur le fond */
 .theme-accueil .section-title,
 .theme-accueil .showcase__title { font-size: clamp(1.9rem, 1.35rem + 2.2vw, 3.1rem); }
 .page-home .cake-gallery__title,
@@ -850,6 +851,25 @@ figcaption.caption {
 .allergenes > div { padding-top: .75rem; border-top: 1px dashed var(--line-strong); }
 .allergenes dt { margin-bottom: .15rem; font-weight: 600; color: var(--rose-ink); }
 .allergenes dd { margin: 0; line-height: 1.55; color: var(--ink-soft); }
+.note__suite { display: grid; gap: .5rem; }
+/* Sur téléphone, la liste est repliée : le bouton « + » la déroule (main.js, module 12). Sans JavaScript, elle reste affichée. */
+.note__bouton { display: none; }
+@media (max-width: 39.99em) {
+  .js .note__bouton {
+    display: inline-flex; align-items: center; justify-self: start; gap: .6rem;
+    min-height: 2.75rem; margin-top: .5rem; padding: .4rem 1.15rem .4rem .55rem;
+    border: 1.5px solid var(--logo-pink); border-radius: 999px;
+    background: var(--paper); color: var(--logo-pink);
+    font: 500 .92rem/1.2 var(--font-body); cursor: pointer;
+  }
+  .note__bouton::before {   /* même pastille « + » que sur les créations ; « − » quand la liste est ouverte */
+    content: "+";
+    display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+    border-radius: 50%; background: var(--btn-color); color: var(--btn-text); font-size: 1.25rem; line-height: 1;
+  }
+  .note__bouton[aria-expanded="true"]::before { content: "−"; }
+  .js .note__bouton[aria-expanded="false"] + .note__suite { display: none; }
+}
 
 /* Vidéo pleine largeur (accueil, section 1)
    Format 16:9, limité à la hauteur de l'écran sous l'en-tête ; la vidéo est recadrée
@@ -876,7 +896,7 @@ figcaption.caption {
   pointer-events: none;             /* pas de menu « Pause » au clic droit */
   transition: opacity .8s var(--ease);
 }
-.js .video-hero__media { opacity: 0; }
+.js .video-hero__media:not([poster]) { opacity: 0; }   /* avec une image d'attente, rien à masquer */
 .js .video-hero.is-loaded .video-hero__media { opacity: 1; }
 
 /* Emplacement tant que la vidéo n'est pas fournie */
@@ -1119,19 +1139,19 @@ figcaption.caption {
 .showcase__title { margin-bottom: 1rem; font-size: var(--step-4); }
 .showcase__text p { margin-bottom: 1.75rem; }
 .showcase__text .showcase__intro { margin-bottom: 1.1rem; }
-/* Liste des couches (texte à puces) : bloc aligné à gauche, centré dans la colonne */
+/* Liste des couches (texte à puces) : chaque ligne est centrée, avec sa puce juste devant */
 .showcase__list {
   display: grid;
-  width: fit-content;
+  justify-items: center;
   gap: .35rem;
   margin: 0 auto 1.9rem;
   padding: 0;
   list-style: none;
-  text-align: left;
+  text-align: center;
 }
 .showcase__list li {
   position: relative;
-  padding-left: 1.4rem;
+  padding-inline: 1.4rem;   /* même marge des deux côtés : le texte reste au milieu malgré la puce */
   font-size: .95rem;
   line-height: 1.5;
 }
@@ -1284,15 +1304,23 @@ figcaption.caption {
   user-select: none;
 }
 
-/* Qui suis-je ? (accueil, section 5) : texte à gauche, portrait à droite */
-.about-teaser__grid { display: grid; gap: var(--space-xl); align-items: center; }
-@media (min-width: 56em) {
-  .about-teaser__grid { grid-template-columns: 1.05fr .95fr; gap: clamp(3rem, 2rem + 4vw, 6.5rem); }
-}
+/* Qui suis-je ? (accueil, section 5) : texte à gauche, portrait à droite.
+   Sur téléphone et tablette : titre, photo, puis texte. Sur ordinateur, le titre revient au-dessus du texte
+   et les deux restent centrés ensemble, en face de la photo (lignes 1 et 4 : espace restant). */
+.about-teaser__grid { display: grid; row-gap: var(--space-l); align-items: center; }
+.about-teaser__title { margin: 0; text-align: center; }
 .about-teaser__text { max-width: 36rem; justify-self: center; text-align: center; }   /* texte centré */
-.about-teaser__text .section-title { margin-bottom: 1.5rem; }
+@media (min-width: 56em) {
+  .about-teaser__grid { grid-template: 1fr auto auto 1fr / 1.05fr .95fr; gap: 0 clamp(3rem, 2rem + 4vw, 6.5rem); }
+  .about-teaser__title { grid-area: 2 / 1; margin-bottom: 1.5rem; }
+  .about-teaser__text { grid-area: 3 / 1; }
+  .about-teaser__visual { grid-area: 1 / 2 / -1 / 3; }
+}
 .about-teaser__text .lead { margin-bottom: 1.1rem; color: var(--ink); }
 .about-teaser__body { color: var(--ink-soft); }
+/* Ateliers pour un événement (accueil, section 6) : encadré sous le texte */
+.about-teaser__event { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border: 1.5px solid var(--logo-pink); border-radius: 16px; background: var(--paper); }
+.about-teaser__event strong { display: block; font-weight: 600; }
 
 .about-teaser__signature {
   display: flex;
@@ -1349,7 +1377,8 @@ figcaption.caption {
 .about-teaser--atelier { background: var(--creme); }   /* fonds en quinconce sur l'accueil : clair (Qui suis-je), crème (Atelier), clair (Avis) */
 @media (min-width: 56em) {
   .about-teaser--atelier .about-teaser__grid { grid-template-columns: .95fr 1.05fr; }
-  .about-teaser--atelier .about-teaser__visual { order: -1; }
+  .about-teaser--atelier :is(.about-teaser__title, .about-teaser__text) { grid-column: 2; }
+  .about-teaser--atelier .about-teaser__visual { grid-column: 1; }
 }
 .about-teaser--atelier .about-teaser__visual::after { top: auto; bottom: -28px; left: auto; right: -24px; animation-direction: reverse; }
 @media (max-width: 39.99em) {
@@ -1669,6 +1698,11 @@ figcaption.caption {
 @media (min-width: 60em) {
   .story { grid-template-columns: 5fr 7fr; gap: var(--space-xl); }
   .story__aside { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+}
+@media (max-width: 59.99em) {   /* téléphone et tablette : titre, texte, puis la photo du diplôme, centrée */
+  .story__aside { display: contents; }
+  .story__visual { order: 1; justify-self: center; width: 100%; max-width: 21rem; }
+  .story__visual .story__photo { margin-top: 0; }
 }
 .story__aside h2 { font-size: var(--step-4); font-weight: 400; }
 /* À propos : photo du diplôme sous le titre de l'histoire */
@@ -2262,7 +2296,7 @@ main > .cta-band:last-child::after { display: none; }
 .theme-accueil .contact-card--praline dt { color: var(--rose-ink); }   /* ≈ 6,8:1 sur le praline */
 .theme-accueil .contact-card--praline a { color: var(--ink); }
 .theme-accueil .contact-card--praline .delays li { border-bottom-color: rgba(43, 33, 28, .28); }
-.theme-accueil .input { border-color: var(--line-strong); border-radius: 12px; background: #fff; }
+.theme-accueil .input { border-color: var(--line-strong); border-radius: 12px; background-color: #fff; }   /* background-color : garde la flèche des menus */
 .theme-accueil .input:focus-visible { outline-color: var(--rose-ink); border-color: var(--rose-ink); }
 .theme-accueil .check input { accent-color: var(--rose-ink); }
 
@@ -2345,6 +2379,54 @@ main > .cta-band:last-child::after { display: none; }
 .autres-creations { background: var(--creme); }
 .page-creations .section-head { margin-inline: 0; text-align: left; }   /* titres alignés à gauche, au bord des photos */
 .page-creations :is(.individuels, .number-cakes) .creations-grid::before { display: none; }   /* fleur seulement sur les grilles à fond crème */
+/* Sur téléphone : 3 créations par ligne, avec la photo et le nom. Toucher une création ouvre sa fiche
+   complète dans une fenêtre (main.js, module 11). Sans JavaScript, les cartes restent entières, une par ligne. */
+.creation__ouvrir { display: none; }
+@media (max-width: 39.99em) {
+  .js .page-creations .creations-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem .5rem; }
+  .js .page-creations .creations-grid::before { --fleur: 48px; top: -24px; right: -14px; }
+  .js .page-creations .creations-grid .creation { position: relative; border-radius: 14px; }
+  .js .page-creations .creations-grid .media { margin: 0; border-radius: 14px 14px 0 0; }
+  .js .page-creations .creations-grid .creation__title {
+    margin: .55rem .35rem .65rem;
+    font-size: .8rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .js .page-creations .creations-grid :is(.creation__desc, .creation__compo, .link-arrow) { display: none; }
+  /* Petit « + » orange sur la photo : il y a une fiche à ouvrir */
+  .js .page-creations .creations-grid .media:not(.is-missing)::after {
+    content: "+";
+    position: absolute;
+    right: .35rem;
+    bottom: .35rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--btn-color);
+    color: var(--btn-text);
+    font: 500 1.1rem/1 var(--font-body);
+  }
+  /* Toute la carte se touche */
+  .js .page-creations .creation__ouvrir {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .creation__ouvrir:focus-visible { outline: 3px solid var(--logo-pink); outline-offset: -3px; }
+}
 .page-creations .bespoke__list::after { --fleur: 54px; z-index: 1; top: -18px; right: -44px; }
 @media (max-width: 47.99em) {   /* petit écran : pas de place à côté de la liste, cette fleur est masquée */
   .page-creations .bespoke__list::after { display: none; }
@@ -2363,6 +2445,10 @@ main > .cta-band:last-child::after { display: none; }
   transition: background-color .25s ease, color .25s ease;
 }
 .categories__link:hover, .categories__link:focus-visible { background: var(--logo-pink); color: #fff; }
+@media (max-width: 39.99em) {   /* téléphone : taille réglée sur la largeur de l'écran, pour tenir sur 2 lignes (3 + 2) */
+  .categories__list { gap: .5rem .3rem; }
+  .categories__link { min-height: 2.5rem; padding-inline: clamp(.35rem, 8vw - 19px, 1.15rem); font-size: clamp(.75rem, 3.5vw, .92rem); }
+}
 /* À l'arrivée, le haut de la partie se place juste sous l'en-tête */
 .page-creations :is(.trompe-loeil, .individuels, .layer-cakes, .number-cakes, .autres-creations) { scroll-margin-top: -1.5rem; }
 
@@ -2372,13 +2458,11 @@ main > .cta-band:last-child::after { display: none; }
 .page-apropos #timeline-title { display: inline-block; }
 .page-apropos #timeline-title em { display: block; }   /* « une même passion. » sur sa propre ligne, la fleur reste près du titre */
 .page-apropos .page-hero__visual,
+.page-apropos .story__visual,
 .page-apropos .gallery__item { position: relative; }
-@media (max-width: 59.99em) {   /* au-delà, la colonne est déjà « sticky », ce qui suffit à placer la fleur */
-  .page-apropos .story__aside { position: relative; }
-}
 .page-apropos #timeline-title { position: relative; isolation: isolate; }
 .page-apropos .page-hero__visual::after,
-.page-apropos .story__aside:has(.story__photo)::after,
+.page-apropos .story__visual::after,
 .page-apropos #timeline-title::before,
 .page-apropos .gallery__item:last-child::after {
   content: "";
@@ -2394,38 +2478,83 @@ main > .cta-band:last-child::after { display: none; }
 @media (max-width: 39.99em) {   /* petit écran : la photo touche presque le bord, la fleur rentre un peu */
   .page-apropos .page-hero__visual::after { left: -12px; }
 }
-/* la photo du diplôme est le dernier élément de la colonne : la fleur se pose sur son coin bas droit */
-.page-apropos .story__aside:has(.story__photo)::after { --fleur: 64px; bottom: -26px; left: calc(min(100%, 21rem) - 44px); animation-direction: reverse; }
+/* photo du diplôme : la fleur se pose sur son coin bas droit */
+.page-apropos .story__visual::after { --fleur: 64px; bottom: -26px; left: calc(min(100%, 21rem) - 44px); animation-direction: reverse; }
 .page-apropos #timeline-title::before { --fleur: 1.4em; z-index: -1; top: -.4em; left: -1.65em; }
 @media (max-width: 47.99em) {   /* petit écran : le titre passe sur deux lignes, la fleur se pose au-dessus, centrée */
   .page-apropos #timeline-title::before { top: -1.6em; left: 50%; translate: -50% 0; }
 }
 .page-apropos .gallery__item:last-child::after { --fleur: 62px; top: -26px; right: -14px; animation-direction: reverse; }
 
-/* Atelier : programme des ateliers (cartes à photo carrée, date et tarif bien visibles),
-   informations pratiques et trois fleurs du logo en décor.
+/* Atelier : programme des ateliers (grandes cartes : photo, date, recette, prix), infos pratiques
+   et trois fleurs du logo en décor.
    1. au bout du titre de la page  2. au coin du programme  3. devant « Comment ça se passe ? » */
 .page-atelier main { overflow-x: clip; }
-.page-atelier #programme,
-.page-atelier #atelier-prive { scroll-margin-top: var(--header-h); }
+.page-atelier #programme { scroll-margin-top: var(--header-h); }
+.page-atelier #atelier-prive { scroll-margin-top: -1.5rem; }   /* le haut de la bande crème arrive juste sous l'en-tête */
 .page-atelier .section-head { margin-bottom: var(--space-l); }
+
+/* Un ou deux ateliers : cartes compactes, centrées, qui tiennent presque entières à l'écran.
+   À partir de trois, elles se répartissent sur toute la largeur */
+.ateliers-grid:not(:has(> :nth-child(3))),
+.ateliers-grid:not(:has(> :nth-child(3))) + .atelier-infos { max-width: 54rem; margin-inline: auto; }
+@media (min-width: 48em) { .page-atelier .ateliers-grid { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); } }
+.atelier-card .media { --ratio: 8 / 5; }
+.atelier-card .media img { object-position: 50% 85%; }   /* les tartes sont dans le bas des photos */
+.atelier-card .badge {   /* places restantes, à droite : la fleur est au coin gauche */
+  left: auto;
+  right: .85rem;
+  background: var(--logo-pink);
+  color: #fff;   /* ≈ 5,2:1 sur le rose du logo */
+  font-size: .7rem;
+  font-weight: 500;
+}
 .theme-accueil .atelier-card .creation__meta { color: var(--rose-ink); font-weight: 500; }
-.atelier-card__facts {
+.theme-accueil .atelier-card .creation__title { margin-bottom: .25rem; font-size: clamp(1.45rem, 1.35rem + .4vw, 1.7rem); }
+.atelier-card__date { margin-bottom: .8rem; font-size: .95rem; }
+.atelier-card__date strong { font-weight: 600; }
+.atelier-card__label { margin: 0 0 .25rem; font-weight: 500; }
+.theme-accueil .atelier-card .media { margin-bottom: .9rem; }
+.theme-accueil .atelier-card .creation__desc { margin-bottom: .9rem; font-size: .9rem; }
+.theme-accueil .atelier-card .creation__compo { margin-bottom: .6rem; font-size: .9rem; }
+.atelier-card__foot {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: .9rem 1rem;
   margin-top: auto;
-  margin-bottom: 1.25rem;
   padding-top: .9rem;
   border-top: 1px dashed var(--line-strong);
 }
-.atelier-card__facts > div:last-child { text-align: right; }
-.atelier-card__facts dt,
-.atelier-infos dt { font-size: .8rem; color: var(--ink-soft); }
-.atelier-card__facts dd { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
-.page-atelier .atelier-card .link-arrow { align-self: stretch; justify-content: center; margin-top: 0; }
+.atelier-card__prix { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+.atelier-card__prix strong { font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.page-atelier .atelier-card .link-arrow { margin-top: 0; }
+/* Atelier complet (ou passé) : carte assombrie, message sur la photo, bouton inactif */
+.theme-accueil .atelier-card.is-closed { background: #d3c2ad; }
+.atelier-card.is-closed .media img,
+.creation.atelier-card.is-closed:hover .media img { filter: grayscale(.6) brightness(.42); transform: none; }
+.atelier-card__complet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  color: #fff;
+  font-family: var(--font-logo);
+  font-size: clamp(1.35rem, 1.2rem + .6vw, 1.65rem);
+  line-height: 1.2;
+  text-align: center;
+}
+.atelier-card.is-closed :is(.creation__desc, .atelier-card__prix) { color: var(--ink); }
+.atelier-card.is-closed .atelier-card__foot { border-top-color: #a39079; }
+.page-atelier .atelier-card .link-arrow { font-family: var(--font-body); cursor: pointer; }
+.page-atelier .atelier-card .link-arrow:disabled { background: #8a7a69; color: #fff; cursor: not-allowed; }
+.page-atelier .atelier-card .link-arrow:disabled::after { content: none; }
 
+/* Informations pratiques, sous les cartes */
 .atelier-infos {
   display: grid;
   gap: 1.1rem var(--space-m);
@@ -2435,11 +2564,167 @@ main > .cta-band:last-child::after { display: none; }
   background: var(--lin);
 }
 @media (min-width: 40em) { .atelier-infos { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 64em) { .atelier-infos { grid-template-columns: 1.3fr 1.3fr 1fr 1fr; } }
-.section-head ~ .atelier-infos { margin-top: 0; }   /* sans cartes d'ateliers au-dessus */
-.creations-grid ~ .atelier-infos { margin-top: var(--space-l); }
+@media (min-width: 64em) { .atelier-infos { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+.atelier-infos dt { font-size: .8rem; color: var(--ink-soft); }
 .atelier-infos dd { margin: .15rem 0 0; font-weight: 500; line-height: 1.5; }
-.atelier-note { margin: var(--space-s) auto 0; max-width: none; text-align: center; font-size: .92rem; color: var(--ink-soft); }
+
+/* Fenêtres : réservation et « Merci d'avoir réservé » (page Atelier), fiche d'une création (Mes créations) */
+html:has(.fenetre[open]) { overflow: hidden; scrollbar-gutter: stable; }   /* la page ne défile pas derrière */
+.fenetre {
+  width: min(36rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 0;
+  border-radius: 24px;
+  background: var(--creme);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(43, 33, 28, .55);
+}
+.fenetre::backdrop { background: rgba(43, 33, 28, .6); }
+.fenetre__contenu { position: relative; padding: clamp(1.4rem, 1rem + 2vw, 2.25rem); }
+.fenetre__titre {
+  font-family: var(--font-logo);
+  margin: 0 3rem .6rem 0;
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+  font-weight: 400;
+}
+.fenetre__titre:focus { outline: none; }   /* reçoit la position du clavier à l'ouverture, sans être un bouton */
+.fenetre__titre em { font-style: normal; color: var(--logo-pink); }
+.fenetre__atelier { margin: 0 0 .9rem; line-height: 1.5; }
+.fenetre__atelier strong { font-weight: 600; }
+.fenetre__fermer {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lin);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.fenetre__fermer:hover { background: var(--btn-hover); color: var(--on-dark); }
+.fenetre__form { display: grid; gap: 1.2rem; }
+.fenetre__form .form__row { gap: 1.2rem; }
+.fenetre__form .form-alert { margin: 0; }
+.fenetre__paiement { margin: 0; font-size: .9rem; font-weight: 500; text-align: center; text-wrap: balance; }
+.fenetre__valider { width: 100%; }
+
+/* Nombre de places : bouton moins, nombre, bouton plus */
+.places {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--lin);
+}
+.places p { margin: 0; }
+.places__total { font-size: .85rem; color: var(--ink-soft); }
+.places__choix { display: flex; align-items: center; gap: .2rem; }
+.places__nombre {
+  width: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+.places__bouton {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--btn-color);
+  color: var(--btn-text);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;   /* deux appuis rapides ne zooment pas sur mobile */
+  transition: background-color .3s var(--ease);
+}
+.places__bouton:hover { background: var(--btn-hover); }
+.places__bouton[aria-disabled="true"] { background: var(--line-strong); color: var(--ink); opacity: .55; cursor: not-allowed; }
+
+.fenetre--merci { width: min(27rem, 100% - 2rem); text-align: center; }
+.fenetre--merci .fenetre__titre { margin-right: 0; }
+.fenetre--merci p { text-wrap: balance; }
+.fenetre--merci .btn { margin-top: .4rem; }
+/* Fiche d'une création (Mes créations, sur téléphone) : la carte entière ; la croix reste visible quand on fait défiler */
+.fenetre--fiche { width: min(26rem, 100% - 2rem); overflow: hidden; background: var(--paper); }
+.fenetre__fiche { max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.theme-accueil .fenetre--fiche .creation { translate: none; scale: none; border-radius: 0; box-shadow: none; }
+.theme-accueil .fenetre--fiche .media { border-radius: 0; }
+.fenetre--fiche .creation:hover .media img { transform: none; }
+.fenetre--fiche .creation__title:focus { outline: none; }   /* reçoit la position du clavier à l'ouverture */
+
+@media (prefers-reduced-motion: no-preference) {
+  .fenetre[open] { animation: fenetre .3s var(--ease-out); }
+  .fenetre[open]::backdrop { animation: fondu .3s var(--ease-out); }
+}
+@keyframes fenetre { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fondu { from { opacity: 0; } }
+
+/* Ateliers privés (événements particuliers) : bande crème, quatre cartes cliquables */
+.evenements { background: var(--creme); }
+.evenements .lead { text-wrap: balance; }
+.evenements__list {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40em) { .evenements__list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64em) { .evenements__list { grid-template-columns: repeat(4, 1fr); } }
+.evenement {
+  display: block;
+  height: 100%;
+  padding: clamp(1.4rem, 1.1rem + 1.2vw, 2rem) 1.25rem;
+  border: 1.5px solid transparent;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color .25s ease, translate .25s ease;
+}
+.evenement:hover, .evenement:focus-visible { border-color: var(--logo-pink); translate: 0 -4px; }
+.evenement__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  padding: .8rem;
+  border-radius: 50%;
+  background: var(--creme);
+  fill: none;
+  stroke: var(--logo-pink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-accueil .evenement__title { margin: 0 0 .5rem; font-size: 1.35rem; }
+.evenement p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+.evenements__actions { margin-top: var(--space-l); text-align: center; }
+.evenements__actions p { margin: .9rem 0 0; color: var(--ink-soft); }
 
 .page-atelier .page-hero h1,
 .page-atelier #deroule-title { position: relative; display: inline-block; isolation: isolate; }

@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ju&amp;Jum's — Pâtisserie artisanale sur commande</title>
-  <meta name="description" content="Entremets, tartes et gâteaux de fête faits main, sur commande, au rythme des saisons. Découvrez les créations de Ju&amp;Jum's et demandez votre devis.">
-  <!-- Remplacez https://www.votre-domaine.fr par votre adresse définitive (voir README) -->
-  <link rel="canonical" href="https://www.votre-domaine.fr/">
+  <title>Pâtisserie sur commande &amp; ateliers à Betchat (09) | Ju&amp;Jum's</title>
+  <meta name="description" content="Gâteaux d'anniversaire, entremets et ateliers de pâtisserie à Betchat (09), près de Saint-Girons et Saint-Gaudens. Livraison gratuite jusqu'à 40 km.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://juandjums.fr/">
 
   <!-- Open Graph / réseaux sociaux -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Ju&amp;Jum's">
-  <meta property="og:title" content="Ju&amp;Jum's — Pâtisserie artisanale sur commande">
-  <meta property="og:description" content="Entremets, tartes et gâteaux de fête faits main, sur commande, au rythme des saisons.">
-  <meta property="og:url" content="https://www.votre-domaine.fr/">
-  <meta property="og:image" content="https://www.votre-domaine.fr/assets/images/og/og-image.jpg">
+  <meta property="og:title" content="Pâtisserie sur commande &amp; ateliers à Betchat (09) | Ju&amp;Jum's">
+  <meta property="og:description" content="Gâteaux d'anniversaire, entremets et ateliers de pâtisserie à Betchat (09), près de Saint-Girons et Saint-Gaudens. Livraison gratuite jusqu'à 40 km.">
+  <meta property="og:url" content="https://juandjums.fr/">
+  <meta property="og:image" content="https://juandjums.fr/assets/images/og/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="[ALT À COMPLÉTER] Une création de Ju&amp;Jum's">
+  <meta property="og:image:alt" content="Logo Ju&amp;Jum's à côté d'un entremets individuel framboise et pistache">
   <meta name="twitter:card" content="summary_large_image">
 
   <meta name="theme-color" content="#faf8f5">
@@ -32,33 +32,71 @@
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js" defer></script>
 
-  <!-- Données structurées (référencement local) — à compléter -->
+  <!-- Données structurées (référencement local) : pensez à changer les horaires ici s'ils changent sur la page Contact -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Bakery",
-    "name": "Ju&Jum's",
-    "description": "Pâtisserie artisanale sur commande : entremets, tartes et gâteaux de fête.",
-    "url": "https://www.votre-domaine.fr/",
-    "logo": "https://www.votre-domaine.fr/assets/images/logo/logo.png",
-    "image": "https://www.votre-domaine.fr/assets/images/og/og-image.jpg",
-    "telephone": "+33671606707",
-    "email": "juandjums@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "175 rue du Pujoou",
-      "postalCode": "09160",
-      "addressLocality": "Betchat",
-      "addressRegion": "Ariège",
-      "addressCountry": "FR"
-    },
-    "priceRange": "Sur devis",
-    "areaServed": {
-      "@type": "GeoCircle",
-      "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 43.086, "longitude": 1.0312 },
-      "geoRadius": 40000
-    },
-    "sameAs": ["https://www.instagram.com/juandjums.patisserie/", "https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://juandjums.fr/#site",
+        "url": "https://juandjums.fr/",
+        "name": "Ju&Jum's",
+        "alternateName": ["Ju and Jum's", "Ju & Jum's", "juandjums.fr"],
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://juandjums.fr/#patisserie" }
+      },
+      {
+        "@type": "Bakery",
+        "@id": "https://juandjums.fr/#patisserie",
+        "name": "Ju&Jum's",
+        "alternateName": "Ju and Jum's",
+        "description": "Pâtisserie artisanale sur commande à Betchat, en Ariège : gâteaux d'anniversaire personnalisés, entremets, tartes et ateliers de pâtisserie.",
+        "url": "https://juandjums.fr/",
+        "logo": "https://juandjums.fr/assets/images/logo/logo.png",
+        "image": [
+          "https://juandjums.fr/assets/images/og/og-image.jpg",
+          "https://juandjums.fr/assets/images/creations/individuel-framboise-pistache.jpg",
+          "https://juandjums.fr/assets/images/creations/layer-foret-enneigee.jpg"
+        ],
+        "founder": { "@type": "Person", "name": "Laurie", "jobTitle": "Pâtissière" },
+        "telephone": "+33671606707",
+        "email": "juandjums@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "175 rue du Pujoou",
+          "postalCode": "09160",
+          "addressLocality": "Betchat",
+          "addressRegion": "Ariège",
+          "addressCountry": "FR"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 43.0958318, "longitude": 1.0117828 },
+        "hasMap": "https://www.google.com/maps/place/Ju+and+Jum's/data=!4m8!3m7!1s0x12a8d9f6ddd0086b:0x905746aa0c268557!8m2!3d43.0958318!4d1.0117828!9m1!1b1!16s%2Fg%2F11yw5nrz2m?hl=fr",
+        "priceRange": "Sur devis",
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:30" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Saturday"], "opens": "09:00", "closes": "12:30" }
+        ],
+        "areaServed": [
+          {
+            "@type": "GeoCircle",
+            "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 43.086, "longitude": 1.0312 },
+            "geoRadius": 40000
+          },
+          { "@type": "City", "name": "Saint-Girons" },
+          { "@type": "City", "name": "Salies-du-Salat" },
+          { "@type": "City", "name": "Cazères" },
+          { "@type": "City", "name": "Martres-Tolosane" },
+          { "@type": "City", "name": "Saint-Gaudens" }
+        ],
+        "makesOffer": [
+          { "@type": "Offer", "url": "https://juandjums.fr/creations.html", "itemOffered": { "@type": "Service", "name": "Gâteaux d'anniversaire personnalisés, layer cakes et number cakes" } },
+          { "@type": "Offer", "url": "https://juandjums.fr/creations.html", "itemOffered": { "@type": "Service", "name": "Entremets, tartes et desserts sur commande" } },
+          { "@type": "Offer", "url": "https://juandjums.fr/atelier.html", "itemOffered": { "@type": "Service", "name": "Cours et ateliers de pâtisserie" } }
+        ],
+        "sameAs": ["https://www.instagram.com/juandjums.patisserie/", "https://www.facebook.com/people/Ju-Jums-P%C3%A2tisseries-Artisanales/61568349512569/"]
+      }
+    ]
   }
   </script>
 </head>
@@ -69,10 +107,10 @@
   <header class="site-header site-header--over-video" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="index.html" data-brand>
-        <!-- LOGO couleur : assets/images/logo/logo.png (si le fichier manque, le nom s'affiche en texte). -->
-        <img class="brand__logo" src="assets/images/logo/logo.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+        <!-- LOGO couleur : assets/images/logo/logo.webp (si le fichier manque, le nom s'affiche en texte). -->
+        <img class="brand__logo" src="assets/images/logo/logo.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
         <!-- LOGO clair, affiché seulement tant que l'en-tête est posé sur la vidéo -->
-        <img class="brand__logo brand__logo--light" src="assets/images/logo/logo-light.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+        <img class="brand__logo brand__logo--light" src="assets/images/logo/logo-light.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
         <span class="brand__wordmark">Ju&amp;Jum's</span>
         <span class="brand__tagline">Pâtisserie artisanale</span>
       </a>
@@ -104,17 +142,22 @@
          Vidéo : assets/images/accueil/video-accueil.mp4
          (vidéo provisoire : « Los Muertos Crew » sur Pexels, licence Pexels — à remplacer
          idéalement par une vidéo de vos propres créations, en gardant le même nom de fichier).
-         Image d'attente facultative : ajoutez poster="assets/images/accueil/video-accueil-poster.jpg"
-         sur la balise <video> si vous fournissez cette image (voir README). -->
+         Image affichée pendant le chargement : assets/images/accueil/video-accueil-poster.jpg.
+         SI VOUS REMPLACEZ LA VIDÉO : remplacez aussi cette image et la version légère,
+         ou supprimez la ligne « video-accueil-legere.mp4 » ci-dessous (voir README). -->
     <section class="video-hero" id="section-1" aria-label="Vidéo de présentation de Ju&amp;Jum's" data-video>
       <video class="video-hero__media" autoplay muted loop playsinline preload="auto"
+             poster="assets/images/accueil/video-accueil-poster.jpg"
              aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        <!-- Même vidéo en format AV1, bien plus légère ; les appareils qui ne la lisent pas prennent la suivante -->
+        <source src="assets/images/accueil/video-accueil-legere.mp4" type='video/mp4; codecs="av01.0.05M.10"'>
         <source src="assets/images/accueil/video-accueil.mp4" type="video/mp4">
       </video>
       <!-- Logo en filigrane et accroche au centre de la vidéo
            (le logo est décoratif : celui de l'en-tête porte déjà le nom) -->
+      <h1 class="visually-hidden">Ju&amp;Jum's, pâtisserie artisanale sur commande et ateliers à Betchat, en Ariège</h1>
       <div class="video-hero__brand">
-        <img class="video-hero__logo" src="assets/images/logo/logo.png" alt="" aria-hidden="true" width="471" height="292">
+        <img class="video-hero__logo" src="assets/images/logo/logo.webp" alt="" aria-hidden="true" width="471" height="292">
         <p class="video-hero__tagline">Pâtisseries artisanales</p>
       </div>
     </section>
@@ -123,51 +166,24 @@
          Sur ordinateur : mosaïque asymétrique, le titre en haut à gauche. Au survol d'un gâteau,
          la photo remonte et découvre son nom et un bouton « Demander un devis » (vers le formulaire).
          Sur mobile et tablette : grille de cartes, nom et bouton toujours visibles sous la photo.
-         Photos du compte @juandjums.patisserie, recadrées en portrait 4:5 sur le gâteau :
-         assets/images/accueil/galerie-1.jpg à galerie-6.jpg (800 × 1000 px).
-         NOMS : les catégories (gallery-card__tag) et les noms (gallery-card__name) décrivent les
-         photos ; remplacez-les par les vrais noms de vos créations. -->
+         Les six gâteaux sont repris de la page Mes créations, dans cet ordre : tartelette chocolat,
+         framboise et pistache, La Pop'Tart, la forêt enneigée, rouge framboise, tarte citron meringue dorée.
+         NOMS : gardez les mêmes noms et les mêmes photos que sur creations.html. Les deux plus grandes cases
+         de la mosaïque sont la 2e et la 6e : mettez-y les photos les plus belles. -->
     <section class="section cake-gallery" id="section-2" aria-labelledby="cake-gallery-title">
       <div class="container">
         <div class="cake-gallery__grid">
           <header class="cake-gallery__intro reveal">
             <h2 class="cake-gallery__title" id="cake-gallery-title">L'atelier de <em>Ju&amp;Jum's</em></h2>
-            <p class="cake-gallery__lead">Gâteaux de fête, entremets et douceurs du quotidien, faits main à votre demande, à Betchat.</p>
+            <p class="cake-gallery__lead">Gâteaux d'anniversaire, entremets et douceurs du quotidien, faits main à votre demande à Betchat, près de Salies-du-Salat et de Saint-Girons.</p>
           </header>
 
           <figure class="gallery-card reveal">
-            <div class="media media--portrait gallery-card__photo" data-tone="griotte">
-              <img src="assets/images/accueil/galerie-3.jpg" alt="Gâteau glacé rouge, couronné de rosaces de crème et de fleurs" width="800" height="1000" loading="lazy">
-            </div>
-            <figcaption class="gallery-card__info">
-              <span class="gallery-card__text"><span class="gallery-card__tag">Entremets</span><span class="gallery-card__name">Fruits rouges &amp; fleurs</span></span>
-              <a class="gallery-card__btn" href="contact.html?creation=Fruits%20rouges%20%26%20fleurs"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : fruits rouges et fleurs</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-card reveal" style="--d:1">
-            <div class="media media--portrait gallery-card__photo" data-tone="framboise">
-              <img src="assets/images/accueil/galerie-2.jpg" alt="Gâteau aux fruits frais et rosaces de crème, noué d'un ruban rouge" width="800" height="1000" loading="lazy">
-            </div>
-            <figcaption class="gallery-card__info">
-              <span class="gallery-card__text"><span class="gallery-card__tag">Gâteau de fête</span><span class="gallery-card__name">Couronne de fruits frais</span></span>
-              <a class="gallery-card__btn" href="contact.html?creation=Couronne%20de%20fruits%20frais"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : couronne de fruits frais</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-card reveal" style="--d:2">
-            <div class="media media--portrait gallery-card__photo" data-tone="pistache">
-              <img src="assets/images/accueil/galerie-1.jpg" alt="Entremets figue et noisette, crème striée de violet, surmonté d'une figue fraîche et d'une noisette" width="800" height="1000" loading="lazy">
-            </div>
-            <figcaption class="gallery-card__info">
-              <span class="gallery-card__text"><span class="gallery-card__tag">Gâteau de fête</span><span class="gallery-card__name">Entremets figue &amp; noisette</span></span>
-              <a class="gallery-card__btn" href="contact.html?creation=Entremets%20figue%20et%20noisette"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : entremets figue et noisette</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-card reveal" style="--d:1">
-            <div class="media media--portrait gallery-card__photo" data-tone="caramel">
-              <img src="assets/images/accueil/galerie-4.jpg" alt="Tartelettes au chocolat, surmontées d'un ruban de ganache à la vanille et d'éclats croquants" width="800" height="1000" loading="lazy">
+            <div class="media media--portrait gallery-card__photo" data-tone="chocolat">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/accueil/galerie-4-500.avif 500w, assets/images/web/accueil/galerie-4.avif 800w" sizes="(min-width: 56em) 30vw, 45vw">
+                <img src="assets/images/accueil/galerie-4.jpg" alt="Tartelettes au chocolat, surmontées d'un ruban de ganache à la vanille et d'éclats croquants" width="800" height="1000" loading="lazy">
+              </picture>
             </div>
             <figcaption class="gallery-card__info">
               <span class="gallery-card__text"><span class="gallery-card__tag">Individuel</span><span class="gallery-card__name">Tartelette chocolat &amp; praliné</span></span>
@@ -175,23 +191,68 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-card reveal" style="--d:2">
-            <div class="media media--portrait gallery-card__photo" data-tone="caramel">
-              <img src="assets/images/accueil/galerie-6.jpg" alt="Gâteau d'automne décoré de renards, de feuilles et de glands en sucre" width="800" height="1000" loading="lazy">
+          <figure class="gallery-card reveal" style="--d:1">
+            <div class="media media--portrait gallery-card__photo" data-tone="framboise">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/individuel-framboise-pistache-500.avif 500w, assets/images/web/creations/individuel-framboise-pistache-800.avif 800w, assets/images/web/creations/individuel-framboise-pistache.avif 1080w" sizes="(min-width: 100em) 614px, (min-width: 56em) 39vw, 56vw">
+                <img src="assets/images/creations/individuel-framboise-pistache.jpg" alt="Entremets individuel rouge brillant entre deux sablés, surmonté de rosaces à la pistache, d'une framboise et de pistaches" width="1080" height="1080" loading="lazy">
+              </picture>
             </div>
             <figcaption class="gallery-card__info">
-              <span class="gallery-card__text"><span class="gallery-card__tag">Anniversaire</span><span class="gallery-card__name">Le renard d'automne</span></span>
-              <a class="gallery-card__btn" href="contact.html?creation=Le%20renard%20d'automne"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : le renard d'automne</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
+              <span class="gallery-card__text"><span class="gallery-card__tag">Individuel</span><span class="gallery-card__name">Framboise et pistache</span></span>
+              <a class="gallery-card__btn" href="contact.html?creation=Framboise%20et%20pistache"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : framboise et pistache</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" style="--d:2">
+            <div class="media media--portrait gallery-card__photo" data-tone="vanille">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/individuel-pop-tart-500.avif 500w, assets/images/web/creations/individuel-pop-tart-800.avif 800w, assets/images/web/creations/individuel-pop-tart.avif 1080w" sizes="(min-width: 100em) 614px, (min-width: 56em) 39vw, 56vw">
+                <img src="assets/images/creations/individuel-pop-tart.jpg" alt="Tartelette dorée garnie de crème et couverte de pop-corn, servie sur une assiette à motifs dorés" width="1080" height="1080" loading="lazy">
+              </picture>
+            </div>
+            <figcaption class="gallery-card__info">
+              <span class="gallery-card__text"><span class="gallery-card__tag">Individuel</span><span class="gallery-card__name">La Pop'Tart</span></span>
+              <a class="gallery-card__btn" href="contact.html?creation=La%20Pop'Tart"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : la Pop'Tart</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" style="--d:1">
+            <div class="media media--portrait gallery-card__photo" data-tone="caramel">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/layer-foret-enneigee-500.avif 500w, assets/images/web/creations/layer-foret-enneigee-800.avif 800w, assets/images/web/creations/layer-foret-enneigee.avif 1000w" sizes="(min-width: 56em) 30vw, 45vw">
+                <img src="assets/images/creations/layer-foret-enneigee.jpg" alt="Layer cake ivoire décoré de faons et d'une maison façon pain d'épices, de sapins enneigés, de pommes de pin et de flocons" width="1000" height="1250" loading="lazy">
+              </picture>
+            </div>
+            <figcaption class="gallery-card__info">
+              <span class="gallery-card__text"><span class="gallery-card__tag">Layer cake</span><span class="gallery-card__name">La forêt enneigée</span></span>
+              <a class="gallery-card__btn" href="contact.html?creation=La%20for%C3%AAt%20enneig%C3%A9e"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : la forêt enneigée</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" style="--d:2">
+            <div class="media media--portrait gallery-card__photo" data-tone="framboise">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/instagram/insta-2-500.avif 500w, assets/images/web/instagram/insta-2.avif 800w" sizes="(min-width: 100em) 614px, (min-width: 56em) 39vw, 56vw">
+                <img src="assets/images/instagram/insta-2.jpg" alt="Entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises" width="800" height="800" loading="lazy">
+              </picture>
+            </div>
+            <figcaption class="gallery-card__info">
+              <span class="gallery-card__text"><span class="gallery-card__tag">Entremets</span><span class="gallery-card__name">Rouge framboise</span></span>
+              <a class="gallery-card__btn" href="contact.html?creation=Rouge%20framboise"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : rouge framboise</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
             </figcaption>
           </figure>
 
           <figure class="gallery-card reveal" style="--d:3">
-            <div class="media media--portrait gallery-card__photo" data-tone="vanille">
-              <img src="assets/images/accueil/galerie-5.jpg" alt="Gâteau en forme de cœur « Just Married », décoré de rosaces de crème" width="800" height="1000" loading="lazy">
+            <div class="media media--portrait gallery-card__photo" data-tone="citron">
+              <picture>
+                <source type="image/avif" srcset="assets/images/web/creations/autre-citron-flambe-500.avif 500w, assets/images/web/creations/autre-citron-flambe-800.avif 800w, assets/images/web/creations/autre-citron-flambe.avif 1000w" sizes="(min-width: 56em) 39vw, 45vw">
+                <img src="assets/images/creations/autre-citron-flambe.jpg" alt="Tarte couverte d'une meringue en vagues dorée à la flamme, de quartiers de citron et de pétales bleus" width="1000" height="1250" loading="lazy">
+              </picture>
             </div>
             <figcaption class="gallery-card__info">
-              <span class="gallery-card__text"><span class="gallery-card__tag">Mariage</span><span class="gallery-card__name">Cœur Just Married</span></span>
-              <a class="gallery-card__btn" href="contact.html?creation=C%C5%93ur%20Just%20Married"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : cœur Just Married</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
+              <span class="gallery-card__text"><span class="gallery-card__tag">À partager</span><span class="gallery-card__name">Tarte citron, meringue dorée</span></span>
+              <a class="gallery-card__btn" href="contact.html?creation=Tarte%20citron%2C%20meringue%20dor%C3%A9e"><span class="gallery-card__btn-label">Demander un devis</span><span class="visually-hidden"> : tarte citron, meringue dorée</span><svg class="gallery-card__btn-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"/></svg></a>
             </figcaption>
           </figure>
         </div>
@@ -221,10 +282,16 @@
           <div class="showcase__visual reveal">
             <div class="compare" data-compare>
               <figure class="media compare__media" data-tone="vanille">
-                <img src="assets/images/accueil/coupe-4-entier.jpg" alt="Entremets en forme de citron, entier : coque jaune perlée de gouttelettes, posée sur un biscuit croustillant doré" width="1080" height="1080" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/accueil/coupe-4-entier-500.avif 500w, assets/images/web/accueil/coupe-4-entier-800.avif 800w, assets/images/web/accueil/coupe-4-entier.avif 1080w" sizes="(min-width: 80em) 566px, (min-width: 56em) 43vw, (min-width: 40em) 576px, 90vw">
+                  <img src="assets/images/accueil/coupe-4-entier.jpg" alt="Entremets en forme de citron, entier : coque jaune perlée de gouttelettes, posée sur un biscuit croustillant doré" width="1080" height="1080" loading="lazy">
+                </picture>
               </figure>
               <figure class="media compare__media compare__media--after" data-tone="vanille">
-                <img src="assets/images/accueil/coupe-4-tranche.jpg" alt="Le même entremets à la coupe : mousse blanche, insert jaune au citron et biscuit moelleux, sur un biscuit croustillant" width="1080" height="1080" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/accueil/coupe-4-tranche-500.avif 500w, assets/images/web/accueil/coupe-4-tranche-800.avif 800w, assets/images/web/accueil/coupe-4-tranche.avif 1080w" sizes="(min-width: 80em) 566px, (min-width: 56em) 43vw, (min-width: 40em) 576px, 90vw">
+                  <img src="assets/images/accueil/coupe-4-tranche.jpg" alt="Le même entremets à la coupe : mousse blanche, insert jaune au citron et biscuit moelleux, sur un biscuit croustillant" width="1080" height="1080" loading="lazy">
+                </picture>
               </figure>
               <input class="compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Glisser pour comparer l'entremets citron entier et à la coupe" data-compare-range>
               <span class="compare__handle" aria-hidden="true"><span class="compare__knob"><svg class="compare__grip" focusable="false"><use href="#icon-grip"/></svg></span></span>
@@ -249,10 +316,16 @@
           <div class="showcase__visual reveal">
             <div class="compare" data-compare>
               <figure class="media compare__media" data-tone="caramel">
-                <img src="assets/images/accueil/coupe-3-entier.jpg" alt="Deux entremets en forme de noisette, entiers : coque couleur noisette striée et base claire au relief irrégulier, posés sur un plateau en bois" width="1080" height="1080" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/accueil/coupe-3-entier-500.avif 500w, assets/images/web/accueil/coupe-3-entier-800.avif 800w, assets/images/web/accueil/coupe-3-entier.avif 1080w" sizes="(min-width: 80em) 566px, (min-width: 56em) 43vw, (min-width: 40em) 576px, 90vw">
+                  <img src="assets/images/accueil/coupe-3-entier.jpg" alt="Deux entremets en forme de noisette, entiers : coque couleur noisette striée et base claire au relief irrégulier, posés sur un plateau en bois" width="1080" height="1080" loading="lazy">
+                </picture>
               </figure>
               <figure class="media compare__media compare__media--after" data-tone="vanille">
-                <img src="assets/images/accueil/coupe-3-tranche.jpg" alt="Le même entremets à la coupe : mousse claire, insert au chocolat, couche croustillante et biscuit moelleux" width="1080" height="1080" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/accueil/coupe-3-tranche-500.avif 500w, assets/images/web/accueil/coupe-3-tranche-800.avif 800w, assets/images/web/accueil/coupe-3-tranche.avif 1080w" sizes="(min-width: 80em) 566px, (min-width: 56em) 43vw, (min-width: 40em) 576px, 90vw">
+                  <img src="assets/images/accueil/coupe-3-tranche.jpg" alt="Le même entremets à la coupe : mousse claire, insert au chocolat, couche croustillante et biscuit moelleux" width="1080" height="1080" loading="lazy">
+                </picture>
               </figure>
               <input class="compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Glisser pour comparer l'entremets noisette entier et à la coupe" data-compare-range>
               <span class="compare__handle" aria-hidden="true"><span class="compare__knob"><svg class="compare__grip" focusable="false"><use href="#icon-grip"/></svg></span></span>
@@ -277,10 +350,16 @@
           <div class="showcase__visual reveal">
             <div class="compare" data-compare>
               <figure class="media compare__media" data-tone="framboise">
-                <img src="assets/images/accueil/coupe-5-entier.jpg" alt="Entremets en forme de framboise, entier : coque veloutée rose framboise, posée sur un support noir" width="1080" height="1080" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/accueil/coupe-5-entier-500.avif 500w, assets/images/web/accueil/coupe-5-entier-800.avif 800w, assets/images/web/accueil/coupe-5-entier.avif 1080w" sizes="(min-width: 80em) 566px, (min-width: 56em) 43vw, (min-width: 40em) 576px, 90vw">
+                  <img src="assets/images/accueil/coupe-5-entier.jpg" alt="Entremets en forme de framboise, entier : coque veloutée rose framboise, posée sur un support noir" width="1080" height="1080" loading="lazy">
+                </picture>
               </figure>
               <figure class="media compare__media compare__media--after" data-tone="framboise">
-                <img src="assets/images/accueil/coupe-5-tranche.jpg" alt="Le même entremets à la coupe : mousse claire, insert à la framboise, fine couche croustillante et biscuit moelleux" width="1080" height="1080" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/accueil/coupe-5-tranche-500.avif 500w, assets/images/web/accueil/coupe-5-tranche-800.avif 800w, assets/images/web/accueil/coupe-5-tranche.avif 1080w" sizes="(min-width: 80em) 566px, (min-width: 56em) 43vw, (min-width: 40em) 576px, 90vw">
+                  <img src="assets/images/accueil/coupe-5-tranche.jpg" alt="Le même entremets à la coupe : mousse claire, insert à la framboise, fine couche croustillante et biscuit moelleux" width="1080" height="1080" loading="lazy">
+                </picture>
               </figure>
               <!-- value="35" : la poignée part un peu à gauche pour laisser voir l'insert à la framboise -->
               <input class="compare__range" type="range" min="0" max="100" step="1" value="35" aria-label="Glisser pour comparer l'entremets framboise entier et à la coupe" data-compare-range>
@@ -309,22 +388,38 @@
          recadrée en 1290 × 538 px. -->
     <section class="banner" id="section-4">
       <figure class="media media--banner" data-tone="framboise">
-        <img src="assets/images/accueil/banniere.jpg" alt="Gros plan sur un gâteau de Laurie : rosaces de crème, framboises, fleurs jaunes, pistaches et éclats de feuille d'or" width="1290" height="538" loading="lazy">
+        <picture>
+          <source type="image/avif" srcset="assets/images/web/accueil/banniere-500.avif 500w, assets/images/web/accueil/banniere-800.avif 800w, assets/images/web/accueil/banniere.avif 1290w" sizes="100vw">
+          <img src="assets/images/accueil/banniere.jpg" alt="Gros plan sur un gâteau de Laurie : rosaces de crème, framboises, fleurs jaunes, pistaches et éclats de feuille d'or" width="1290" height="538" loading="lazy">
+        </picture>
       </figure>
       <!-- Logo centré sur la photo (décoratif : le nom est déjà dans l'en-tête) -->
-      <img class="banner__logo" src="assets/images/logo/logo.png" alt="" width="471" height="292" loading="lazy">
+      <img class="banner__logo" src="assets/images/logo/logo.webp" alt="" width="471" height="292" loading="lazy">
     </section>
 
     <!-- ============ SECTION 5 : QUI SUIS-JE ? ============
          Texte à gauche, portrait à droite (assets/images/accueil/portrait.jpg, format 4:5).
+         Sur téléphone et tablette : le titre, puis la photo, puis le texte.
          TEXTES : résumé du texte de présentation de Laurie (page À propos). -->
     <section class="section about-teaser" id="section-5" aria-labelledby="about-teaser-title">
       <div class="container about-teaser__grid">
 
+        <h2 class="section-title about-teaser__title reveal" id="about-teaser-title">Qui <em>suis-je&nbsp;?</em></h2>
+
+        <div class="about-teaser__visual reveal" style="--d:2">
+          <!-- IMAGE : assets/images/accueil/portrait.jpg — issue d'Instagram (512 × 640) ; idéalement à remplacer par l'original 1000 × 1250 px -->
+          <figure class="media media--portrait about-teaser__photo" data-tone="vanille">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/accueil/portrait-500.avif 500w, assets/images/web/accueil/portrait.avif 512w" sizes="(min-width: 75em) 464px, (min-width: 56em) 41vw, (min-width: 34em) 464px, 88vw">
+              <img src="assets/images/accueil/portrait.jpg" alt="Portrait de la pâtissière de Ju&amp;Jum's, souriante, en veste de cheffe dans sa cuisine" width="512" height="640" loading="lazy">
+            </picture>
+          </figure>
+        </div>
+
         <div class="about-teaser__text reveal">
-          <h2 class="section-title" id="about-teaser-title">Qui <em>suis-je&nbsp;?</em></h2>
           <p class="lead">Je suis Laurie, pâtissière passionnée et créatrice de Ju&amp;Jum's. Tout a commencé en 2014, avec un gâteau d'anniversaire pour les 2&nbsp;ans de mes jumelles. Depuis ce jour, je n'ai jamais arrêté de pâtisser&nbsp;!</p>
           <p class="about-teaser__body">En 2018, j'ai eu la chance de participer à l'émission <cite>Le Meilleur Pâtissier</cite>. Aujourd'hui, je vous propose des créations artisanales, des grands classiques revisités aux gâteaux personnalisés, imaginées pour vos envies et vos événements.</p>
+          <p class="about-teaser__body">Je livre gratuitement autour de Betchat, jusqu'à Saint-Girons, Salies-du-Salat, Cazères, Martres-Tolosane et Saint-Gaudens.</p>
 
           <p class="about-teaser__signature">
             <span class="about-teaser__role">Laurie</span>
@@ -335,40 +430,39 @@
           </div>
         </div>
 
-        <div class="about-teaser__visual reveal" style="--d:2">
-          <!-- IMAGE : assets/images/accueil/portrait.jpg — issue d'Instagram (512 × 640) ; idéalement à remplacer par l'original 1000 × 1250 px -->
-          <figure class="media media--portrait about-teaser__photo" data-tone="vanille">
-            <img src="assets/images/accueil/portrait.jpg" alt="Portrait de la pâtissière de Ju&amp;Jum's, souriante, en veste de cheffe dans sa cuisine" width="512" height="640" loading="lazy">
-          </figure>
-        </div>
-
       </div>
     </section>
 
     <!-- ============ SECTION 6 : L'ATELIER ============
          Photo à gauche, texte à droite : l'inverse de la section 5.
+         Sur téléphone et tablette : le titre, puis la photo, puis le texte.
          TEXTES : résumé de la page Atelier (atelier.html). Si le groupe, le public ou le programme
          changent là-bas, mettez aussi ce résumé à jour. -->
     <section class="section about-teaser about-teaser--atelier" id="section-6" aria-labelledby="atelier-teaser-title">
       <div class="container about-teaser__grid">
 
-        <div class="about-teaser__text reveal">
-          <h2 class="section-title" id="atelier-teaser-title">Pâtissez <em>avec moi.</em></h2>
-          <p class="lead">Entre adultes ou en duo parent-enfant, je vous ouvre les portes de mon atelier de Betchat, le temps d'une recette.</p>
-          <p class="about-teaser__body">En petit groupe de 6&nbsp;personnes maximum, je vous montre chaque geste et vous le refaites à votre rythme. Les débutants sont les bienvenus, et chacun repart avec sa création et la recette. Un anniversaire ou une sortie entre amis&nbsp;? J'organise aussi des ateliers privés, sur devis.</p>
-
-          <div class="about-teaser__actions">
-            <a class="btn" href="atelier.html">Découvrir l'atelier</a>
-          </div>
-        </div>
+        <h2 class="section-title about-teaser__title reveal" id="atelier-teaser-title">Pâtissez <em>avec moi.</em></h2>
 
         <div class="about-teaser__visual reveal" style="--d:2">
           <!-- IMAGE : assets/images/accueil/atelier.jpg — carré 1:1, 1100 × 1100 px.
                Photo provisoire : ANTONI SHKRABA production, via Pexels (licence Pexels), crédit dans les mentions légales.
                À remplacer par une photo d'un atelier de Laurie, avec l'accord des personnes visibles. -->
           <figure class="media media--square about-teaser__photo" data-tone="caramel">
-            <img src="assets/images/accueil/atelier.jpg" alt="Cours de pâtisserie : deux personnes en tablier garnissent des petites tartes de fruits, autour d'une table farinée" width="1100" height="1100" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/accueil/atelier-500.avif 500w, assets/images/web/accueil/atelier-800.avif 800w, assets/images/web/accueil/atelier.avif 1100w" sizes="(min-width: 75em) 464px, (min-width: 56em) 41vw, (min-width: 34em) 464px, 88vw">
+              <img src="assets/images/accueil/atelier.jpg" alt="Cours de pâtisserie : deux personnes en tablier garnissent des petites tartes de fruits, autour d'une table farinée" width="1100" height="1100" loading="lazy">
+            </picture>
           </figure>
+        </div>
+
+        <div class="about-teaser__text reveal">
+          <p class="lead">Des cours de pâtisserie entre adultes ou en duo parent-enfant&nbsp;: je vous ouvre les portes de mon atelier de Betchat, le temps d'une recette.</p>
+          <p class="about-teaser__body">En petit groupe de 6&nbsp;personnes maximum, je vous montre chaque geste et vous le refaites à votre rythme. Les débutants sont les bienvenus, et chacun repart avec sa création et la recette.</p>
+          <p class="about-teaser__event"><strong>Un anniversaire, une sortie entre amis ou entre collègues&nbsp;?</strong> Contactez-moi&nbsp;: j'organise aussi <a href="atelier.html#atelier-prive">des ateliers rien que pour vous</a>.</p>
+
+          <div class="about-teaser__actions">
+            <a class="btn" href="atelier.html">Découvrir les ateliers</a>
+          </div>
         </div>
 
       </div>
@@ -409,7 +503,10 @@
           <li class="review reveal" style="--d:1">
             <article class="review__card">
               <div class="media review__photo" data-tone="griotte">
-                <img src="assets/images/avis/avis-2.jpg" alt="" width="240" height="240" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/avis/avis-2.avif">
+                  <img src="assets/images/avis/avis-2.jpg" alt="" width="240" height="240" loading="lazy">
+                </picture>
               </div>
               <header class="review__head">
                 <p class="review__name">Elodie R.</p>
@@ -432,7 +529,10 @@
           <li class="review review--featured reveal" style="--d:2">
             <article class="review__card">
               <div class="media review__photo" data-tone="caramel">
-                <img src="assets/images/avis/avis-1.jpg" alt="" width="240" height="240" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/avis/avis-1.avif">
+                  <img src="assets/images/avis/avis-1.jpg" alt="" width="240" height="240" loading="lazy">
+                </picture>
               </div>
               <header class="review__head">
                 <p class="review__name">Colette G.</p>
@@ -455,7 +555,10 @@
           <li class="review reveal" style="--d:3">
             <article class="review__card">
               <div class="media review__photo" data-tone="caramel">
-                <img src="assets/images/avis/avis-3.jpg" alt="" width="240" height="240" loading="lazy">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/web/avis/avis-3.avif">
+                  <img src="assets/images/avis/avis-3.jpg" alt="" width="240" height="240" loading="lazy">
+                </picture>
               </div>
               <header class="review__head">
                 <p class="review__name">Adeux Atrois</p>
@@ -497,49 +600,73 @@
       <div class="insta__grid">
         <a class="insta__tile" href="https://www.instagram.com/p/DfwPec4hoKQ/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="caramel">
-            <img src="assets/images/instagram/insta-1.jpg" alt="Assortiment de verrines, tartelettes meringuées et petits gâteaux au chocolat" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-1-500.avif 500w, assets/images/web/instagram/insta-1.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-1.jpg" alt="Assortiment de verrines, tartelettes meringuées et petits gâteaux au chocolat" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/DfaecFliFw5/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="griotte">
-            <img src="assets/images/instagram/insta-2.jpg" alt="Entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-2-500.avif 500w, assets/images/web/instagram/insta-2.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-2.jpg" alt="Entremets au glaçage rouge brillant, couronné de rosaces de crème et de framboises" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/DfXUtaLiDy9/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="vanille">
-            <img src="assets/images/instagram/insta-3.jpg" alt="Gâteau à la crème entamé, une part découpée au premier plan, décoré de cœurs rouges et de noix de pécan" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-3-500.avif 500w, assets/images/web/instagram/insta-3.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-3.jpg" alt="Gâteau à la crème entamé, une part découpée au premier plan, décoré de cœurs rouges et de noix de pécan" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/DfUzT_uiOqR/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="vanille">
-            <img src="assets/images/instagram/insta-4.jpg" alt="Gâteau blanc aux plis de crème, décoré de noix de pécan et d'une fleur violette" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-4-500.avif 500w, assets/images/web/instagram/insta-4.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-4.jpg" alt="Gâteau blanc aux plis de crème, décoré de noix de pécan et d'une fleur violette" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/DfPvxMKoV5k/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="chocolat">
-            <img src="assets/images/instagram/insta-5.jpg" alt="Éclairs au chocolat et au café coupés, laissant voir leur crème" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-5-500.avif 500w, assets/images/web/instagram/insta-5.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-5.jpg" alt="Éclairs au chocolat et au café coupés, laissant voir leur crème" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/DfNUvoSkf4F/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="caramel">
-            <img src="assets/images/instagram/insta-6.jpg" alt="Gâteau au caramel aux stries régulières, surmonté d'un dôme de crème et d'éclats de noisette" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-6-500.avif 500w, assets/images/web/instagram/insta-6.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-6.jpg" alt="Gâteau au caramel aux stries régulières, surmonté d'un dôme de crème et d'éclats de noisette" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/De_FuaViET8/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="framboise">
-            <img src="assets/images/instagram/insta-7.jpg" alt="Gâteau aux framboises, rosaces de crème et framboises fraîches" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-7-500.avif 500w, assets/images/web/instagram/insta-7.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-7.jpg" alt="Gâteau aux framboises, rosaces de crème et framboises fraîches" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
         <a class="insta__tile" href="https://www.instagram.com/p/De6M0Csjct2/" target="_blank" rel="noopener">
           <figure class="media media--square" data-tone="pistache">
-            <img src="assets/images/instagram/insta-8.jpg" alt="Deux pièces montées de macarons roses, verts et ivoire" width="800" height="800" loading="lazy">
+            <picture>
+              <source type="image/avif" srcset="assets/images/web/instagram/insta-8-500.avif 500w, assets/images/web/instagram/insta-8.avif 800w" sizes="(min-width: 56em) 25vw, 50vw">
+              <img src="assets/images/instagram/insta-8.jpg" alt="Deux pièces montées de macarons roses, verts et ivoire" width="800" height="800" loading="lazy">
+            </picture>
           </figure>
           <span class="visually-hidden"> — voir la publication sur Instagram (nouvel onglet)</span>
         </a>
@@ -567,8 +694,8 @@
       <div class="site-footer__top">
         <div class="site-footer__brand">
           <a class="brand brand--footer" href="index.html" data-brand>
-            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.png -->
-            <img class="brand__logo" src="assets/images/logo/logo-footer.png" alt="Ju&amp;Jum's — accueil" width="471" height="292">
+            <!-- LOGO bordeaux (pied de page rose) : assets/images/logo/logo-footer.webp -->
+            <img class="brand__logo" src="assets/images/logo/logo-footer.webp" alt="Ju&amp;Jum's — accueil" width="471" height="292">
             <span class="brand__wordmark">Ju&amp;Jum's</span>
             <span class="brand__tagline">Pâtisserie artisanale</span>
           </a>

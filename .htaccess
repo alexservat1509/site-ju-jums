@@ -1,0 +1,45 @@
+# ============================================================================
+#  Ju&Jum's : réglages de vitesse et d'adresse pour un hébergement Apache
+#  À déposer à la racine du site, à côté de index.html.
+#  Si le site affiche « Erreur 500 » après l'envoi, retirez ce fichier :
+#  le site fonctionne aussi sans lui, seulement un peu moins vite.
+# ============================================================================
+
+# Types de fichiers récents, parfois inconnus des serveurs
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType video/mp4  .mp4
+</IfModule>
+
+# Compression des textes pendant l'envoi (style.css : 98 Ko deviennent 22 Ko)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/xml text/plain
+</IfModule>
+
+# Durée pendant laquelle le navigateur garde les fichiers sans les redemander
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 hour"
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType text/css                  "access plus 1 day"
+  ExpiresByType text/javascript           "access plus 1 day"
+  ExpiresByType application/javascript    "access plus 1 day"
+  ExpiresByType image/jpeg                "access plus 1 month"
+  ExpiresByType image/png                 "access plus 1 month"
+  ExpiresByType image/webp                "access plus 1 month"
+  ExpiresByType image/avif                "access plus 1 month"
+  ExpiresByType image/svg+xml             "access plus 1 month"
+  ExpiresByType video/mp4                 "access plus 1 month"
+  ExpiresByType font/woff2                "access plus 1 year"
+</IfModule>
+
+# Une seule adresse pour Google : https://juandjums.fr (sans www, toujours en https)
+# À ACTIVER une fois le certificat SSL en place : retirez le « # » des six lignes ci-dessous.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off [OR]
+#   RewriteCond %{HTTP_HOST} ^www\. [NC]
+#   RewriteRule ^ https://juandjums.fr%{REQUEST_URI} [L,R=301]
+# </IfModule>
