@@ -17,8 +17,8 @@
     cookieKey: 'consentement-cookies',
     cookieMaxAgeDays: 182, // la CNIL recommande de redemander le choix au bout de 6 mois
     // Réservations des ateliers : adresse du script Google Sheets (finit par /exec).
-    // Tant qu'elle est vide, les réservations arrivent par e-mail et les places se baissent à la main (voir README).
-    reservationsUrl: '',
+    // Si on la vide, les réservations arrivent par e-mail et les places se baissent à la main (voir README).
+    reservationsUrl: 'https://script.google.com/macros/s/AKfycbzAtpLdY2HNwSjnaGFKqgW7WRbuwCeBWPZLvpySjZPu3Mrc87hlHJyfcKGrheGbOHQ7/exec',
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -252,11 +252,14 @@
       past: card.dataset.date <= today,
     }));
 
+    // Avec le tableau, la carte garde « 6 places maximum » tant qu'il n'a pas répondu : jamais de faux nombre
+    let placesKnown = !CONFIG.reservationsUrl;
+
     const showPlaces = (a) => {
       const closed = a.past || a.left <= 0;
       const badge = $('[data-places-restantes]', a.card);
       const message = $('[data-complet]', a.card);
-      badge.textContent = `${plural(a.left, 'place')} ${a.left > 1 ? 'disponibles' : 'disponible'}`;
+      if (placesKnown) badge.textContent = `${plural(a.left, 'place')} ${a.left > 1 ? 'disponibles' : 'disponible'}`;
       badge.hidden = closed;
       message.textContent = a.past ? 'Atelier terminé' : 'Plus de place disponible';
       message.hidden = !closed;
@@ -361,6 +364,7 @@
         .then((response) => response.json())
         .then((result) => {
           if (!result.ok) return;
+          placesKnown = true;
           ateliers.forEach((a) => {
             a.left = Math.max(0, Math.min(a.left, result.max - (result.prises[a.name] || 0)));
             showPlaces(a);
@@ -406,6 +410,7 @@
       try {
         const { left, full } = await send(a, places);
         a.left = left;
+        placesKnown = true;
         showPlaces(a);
         if (full) {
           setPlaces(places);

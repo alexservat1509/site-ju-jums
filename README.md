@@ -161,24 +161,26 @@ La page `atelier.html` présente les prochains ateliers, les informations pratiq
 
 Le bouton « Réserver » ouvre une fenêtre (nom, prénom, nombre de places avec les boutons − et +, e-mail, téléphone). Tous ces champs sont obligatoires : la réservation ne part pas s'il en manque un. Une fois la réservation validée, une petite fenêtre affiche « Merci d'avoir réservé » et le nombre de places baisse sur la carte. À 0, la carte s'assombrit, affiche « Plus de place disponible » et le bouton ne fonctionne plus. Les deux fenêtres sont en bas de `atelier.html`.
 
-Le site est fait de simples pages : seul, il ne peut pas retenir combien de personnes ont déjà réservé. Deux fonctionnements sont prévus :
+Le site est fait de simples pages : seul, il ne peut pas retenir combien de personnes ont déjà réservé. **C'est un tableau Google Sheets qui le fait, en service depuis le 23/12/2026.** Son adresse est dans `reservationsUrl`, en haut de `assets/js/main.js`.
 
-| | Par e-mail (**en place aujourd'hui**) | Avec un tableau Google Sheets (**conseillé, à mettre en service**) |
+| | Avec le tableau Google Sheets (**en place aujourd'hui**) | Par e-mail (secours, si `reservationsUrl` est vide) |
 |---|---|---|
-| Ce que Laurie reçoit | Un e-mail par réservation, envoyé par Web3Forms | Une ligne par réservation dans un tableau, et un e-mail d'alerte |
-| Places restantes | Elles baissent seulement dans la page du visiteur qui vient de réserver. **Laurie ou Weblx doit baisser `data-places` sur la carte et remettre la page en ligne** | Elles baissent toutes seules, pour tous les visiteurs |
-| Plus de 6 réservations | Possible, si deux personnes réservent avant la mise à jour | Impossible : la réservation est refusée |
+| Ce qui arrive | Une ligne par réservation dans le tableau, et un e-mail d'alerte à son propriétaire | Un e-mail par réservation, envoyé par Web3Forms |
+| Places restantes | Elles baissent toutes seules, pour tous les visiteurs, et ne remontent pas au rechargement de la page | Elles baissent seulement dans la page du visiteur qui vient de réserver : il faut baisser `data-places` sur la carte et remettre la page en ligne |
+| Plus de 6 réservations | Impossible : la réservation est refusée | Possible, si deux personnes réservent avant la mise à jour |
+
+Pendant le chargement, ou si le tableau ne répond pas, la carte affiche « 6 places maximum » au lieu d'un nombre faux.
 
 #### Mettre en service le tableau des réservations
 
-Environ 10 minutes, une seule fois, avec le compte Google de Laurie :
+C'est déjà fait. À refaire seulement pour changer de compte Google (environ 10 minutes) :
 1. Créez un tableau Google Sheets et nommez-le « Réservations ateliers ».
 2. Ouvrez « Extensions » > « Apps Script », effacez ce qui s'y trouve, collez tout le contenu de `outils/reservations-ateliers.gs`, puis enregistrez.
 3. Cliquez sur « Déployer » > « Nouveau déploiement », choisissez le type « Application Web », « Exécuter en tant que : Moi », « Qui a accès : Tout le monde », puis « Déployer ».
 4. Google demande une autorisation (lire le tableau et envoyer l'e-mail d'alerte). Comme le script est personnel, il affiche un avertissement : « Paramètres avancés », puis « Accéder à… », puis « Autoriser ».
 5. Copiez l'adresse de l'application Web (elle finit par `/exec`) entre les guillemets de `reservationsUrl`, en haut de `assets/js/main.js`.
 6. Remettez `data-places="6"` sur les cartes. Si des réservations sont déjà arrivées par e-mail, ajoutez-les dans le tableau.
-7. Dans `confidentialite.html`, ajoutez au même moment dans la section 5 : « tableau des réservations d'ateliers : Google Sheets (Google) », et dans la section 4 la durée de conservation choisie.
+7. Dans `confidentialite.html` (section 5), corrigez au besoin qui gère le tableau.
 8. Faites une réservation d'essai, vérifiez la ligne et l'e-mail d'alerte, puis supprimez la ligne.
 
 Au quotidien, dans le tableau :
@@ -257,8 +259,8 @@ Le site vise en priorité les **gâteaux d'anniversaire**, les **entremets et de
 
 ## Informations à compléter
 
-Tout ce qui reste à fournir est balisé. Faites une recherche sur :
-- `[À CONFIRMER]` dans les CGV (article 16) : médiateur de la consommation. CM2C est proposé ; Laurie doit y adhérer avant la mise en ligne (https://www.cm2c.net/inscription-professionnel.php), puis il faut retirer la mention surlignée.
+Il reste un point à régler :
+- **Médiateur de la consommation**, avant la mise en ligne : une fois l'adhésion faite, remettez l'article correspondant dans `cgv.html` avec les coordonnées du médiateur (articles L612-1 et L616-1 du Code de la consommation). Un texte prêt à reprendre est dans l'historique Git, version `d8d9d4e`, article 16 des CGV.
 
 Déjà renseignés : le nom de domaine (`https://juandjums.fr`, dans les balises canonical et Open Graph, les données structurées, `robots.txt` et `sitemap.xml`), le téléphone (06 71 60 67 07), l'e-mail `juandjums@gmail.com`, l'adresse de l'atelier (175 rue du Pujoou, 09160 Betchat) et les horaires (blocs `hours`), dans le pied de page, la page Contact et les pages légales ; le SIRET (811 217 959 00030) et la forme juridique (entreprise individuelle) dans les mentions légales et les CGV, le SIREN dans la politique de confidentialité ; la TVA (« TVA non applicable, article 293 B du CGI », franchise en base) dans les mentions légales et les CGV (début de page et article 5). Si Laurie devient un jour redevable de la TVA, remplacez ces trois mentions par son numéro de TVA et indiquez des prix taxes comprises.
 
